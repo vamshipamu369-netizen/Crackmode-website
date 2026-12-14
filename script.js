@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       .from('Jobs')
       .select('*')
       .eq('Status', 'published')
-      .order('application_end', { ascending: true });
+      .eq('Status', 'published');
 
     if (error) throw error;
 
