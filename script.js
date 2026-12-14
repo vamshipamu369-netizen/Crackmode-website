@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const { data: jobs, error } = await supabase
       .from('Jobs')
       .select('*')
-      .eq('Status', 'published')
       .eq('Status', 'published');
+    
 
     if (error) throw error;
 
