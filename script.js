@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   } catch (error) {
     console.error('Could not load jobs:', error);
+alert(error.message);
     jobGrid.textContent = 'Unable to load job notifications. Please try again later.';
   }
 });
