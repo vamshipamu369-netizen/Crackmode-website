@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       card.dataset.category = category;
 
       const title = document.createElement('h3');
-      title.textContent = job.title || 'Government Job';
+      title.textContent = job.Title || 'Government Job';
 
       const department = document.createElement('p');
       department.className = 'job-org';
