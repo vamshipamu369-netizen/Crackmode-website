@@ -12,59 +12,70 @@ document.addEventListener('DOMContentLoaded', async () => {
       .from('Jobs')
       .select('*')
       .eq('Status', 'published');
-    
 
     if (error) throw error;
 
     jobGrid.innerHTML = '';
 
     if (!jobs || jobs.length === 0) {
-      jobGrid.innerHTML = '<p>No published job notifications available.</p>';
+      jobGrid.textContent = 'No published job notifications available.';
       return;
     }
 
     jobs.forEach(job => {
-      const category = (job.Category|| '').toLowerCase();
       const card = document.createElement('article');
       card.className = 'job-card';
-      card.dataset.category = category;
+
+      card.dataset.category = (job['Category'] || '').toLowerCase();
 
       const title = document.createElement('h3');
-      title.textContent = job.Title || 'Government Job';
+      title.textContent = job['Title'] || 'Government Job';
 
       const department = document.createElement('p');
       department.className = 'job-org';
-      department.textContent =  job.Department|| '';
+      department.textContent = job['Department'] || '';
 
       const location = document.createElement('p');
-      location.textContent = job.Location || '';
+      location.textContent = job['Location'] || '';
 
       const qualification = document.createElement('p');
-      qualification.textContent = job.qualification || '';
+      qualification.textContent = job['Qualification'] || '';
 
-      const deadline = document.createElement('p');
-      deadline.textContent = job.application_end
-        ? `Last date: ${job.application_end}`
+      const vacancies = document.createElement('p');
+      vacancies.textContent = job['Vacancies']
+        ? `Vacancies: ${job['Vacancies']}`
         : '';
 
-      card.append(title, department, location, qualification, deadline);
+      const deadline = document.createElement('p');
+      deadline.textContent = job['Application end']
+        ? `Last date: ${job['Application end']}`
+        : '';
 
-      if (job.notification_url) {
-        const link = document.createElement('a');
-        link.href = job.notification_url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'Official notification';
-        card.append(link);
+      card.append(
+        title,
+        department,
+        location,
+        qualification,
+        vacancies,
+        deadline
+      );
+
+      if (job['Notification url']) {
+        const notificationLink = document.createElement('a');
+        notificationLink.href = job['Notification url'];
+        notificationLink.target = '_blank';
+        notificationLink.rel = 'noopener noreferrer';
+        notificationLink.textContent = 'Official notification';
+        card.append(notificationLink);
       }
 
-      if (job.apply_url) {
-        const link = document.createElement('a');
-        link.href = job.apply_url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = 'Apply online';
-        card.append(link);
+      if (job['Apply url']) {
+        const applyLink = document.createElement('a');
+        applyLink.href = job['Apply url'];
+        applyLink.target = '_blank';
+        applyLink.rel = 'noopener noreferrer';
+        applyLink.textContent = 'Apply online';
+        card.append(applyLink);
       }
 
       jobGrid.append(card);
@@ -72,8 +83,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   } catch (error) {
     console.error('Could not load jobs:', error);
-alert(error.message);
-    jobGrid.textContent = 'Unable to load job notifications. Please try again later.';
+    jobGrid.textContent =
+      'Unable to load job notifications. Please try again later.';
   }
 });
-
