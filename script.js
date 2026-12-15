@@ -84,6 +84,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (error) {
     console.error('Could not load jobs:', error);
     jobGrid.textContent =
+
       'Unable to load job notifications. Please try again later.';
   }
+});
+// Job category filter
+document.addEventListener('click', function (event) {
+  const filter = event.target.closest('.filter');
+
+  if (!filter) return;
+
+  const category = filter.dataset.filter;
+  const jobCards = document.querySelectorAll('.job-card');
+
+  jobCards.forEach(card => {
+    const jobCategory = card.dataset.category;
+
+    if (category === 'all' || jobCategory === category) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  document.querySelectorAll('.filter').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  filter.classList.add('active');
 });
