@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     jobs.forEach(job => {
-      const category = (job.category || '').toLowerCase();
+      const category = (job.Category|| '').toLowerCase();
       const card = document.createElement('article');
       card.className = 'job-card';
       card.dataset.category = category;
