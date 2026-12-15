@@ -113,3 +113,23 @@ document.addEventListener('click', function (event) {
 
   filter.classList.add('active');
 });
+// Job category filter
+document.addEventListener('click', function (event) {
+  const filter = event.target.closest('.filter');
+  if (!filter) return;
+
+  const category = filter.dataset.filter;
+
+  document.querySelectorAll('.job-card').forEach(card => {
+    const jobCategory = card.dataset.category;
+
+    card.style.display =
+      category === 'all' || jobCategory === category ? '' : 'none';
+  });
+
+  document.querySelectorAll('.filter').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  filter.classList.add('active');
+});
