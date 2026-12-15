@@ -1,100 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CrackMode - Government job updates, application guidance, live classes and recorded exam preparation.">
-  <title>CrackMode | Telangana Govt Jobs & Exam Prep</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="topbar"><div class="container topbar-inner"><span>Telangana government jobs · Exam prep · Online classes</span><span class="topbar-right">Built for Telangana aspirants</span></div></div>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#home" aria-label="CrackMode home"><span class="brand-mark">CM</span><span>Crack<span class="brand-accent">Mode</span><small>TELANGANA · JOBS · PREP</small></span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
-      <nav id="mainNav">
-        <a href="#jobs">Government Jobs</a><a href="#classes">Online Classes</a><a href="#resources">Study Resources</a><a href="#about">About</a>
-        <button class="btn btn-outline nav-login" data-open-modal="loginModal">Student Login</button>
-      </nav>
+
+<section class="section" id="jobs">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">OPPORTUNITIES</div>
+        <h2>Government job updates</h2>
+        <p>Track Telangana recruitment updates and central opportunities, with official-notification checks before applying.</p>
+      </div>
+      <a class="text-link" href="#job-notice">
+        How applications work <span>→</span>
+      </a>
     </div>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> TELANGANA ASPIRANTS, THIS IS YOUR MOVE</div>
-          <h1>Switch on your prep.<br><em>Crack your next</em> big goal.</h1>
-          <p class="hero-lead">Your Telangana government job updates, application guidance and exam preparation classes, all in one place.</p>
-          <div class="hero-actions"><a class="btn btn-primary" href="#jobs">Explore Job Alerts <span>↗</span></a><a class="btn btn-light" href="#classes">Explore Classes</a></div>
-          <div class="hero-note"><span class="check">✓</span> Switch on. Prep hard. Crack it.</div>
-        </div>
-        <div class="hero-visual">
-          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-          <div class="hero-card main-visual-card">
-            <div class="visual-card-top"><span class="mini-label">YOUR NEXT STEP</span><span class="live-pill"><i></i> LEARN</span></div>
-            <div class="visual-icon">✦</div>
-            <h3>Make your preparation<br>count every day.</h3>
-            <p>Jobs, classes and resources designed around your goals.</p>
-            <div class="progress-label"><span>Learning journey</span><strong>Start today</strong></div><div class="progress-track"><span></span></div>
-          </div>
-          <div class="floating-note note-top"><span class="note-icon">▤</span><span><b>Job updates</b><small>Stay informed</small></span></div>
-          <div class="floating-note note-bottom"><span class="note-icon note-purple">▶</span><span><b>Online classes</b><small>Learn at your pace</small></span></div>
-          <div class="hero-spark">✳</div>
-        </div>
+    <div class="filter-row">
+      <div class="filter-tabs" role="group" aria-label="Filter jobs">
+        <button class="filter active" data-filter="all">All jobs</button>
+        <button class="filter" data-filter="telangana">Telangana</button>
+        <button class="filter" data-filter="central">Central government</button>
       </div>
-      <div class="hero-bottom container"><span>BUILT FOR ASPIRANTS</span><div><span>Telangana job alerts</span><b>·</b><span>Exam preparation</span><b>·</b><span>Student support</span></div></div>
-    </section>
+      <span class="sample-note">Latest published job notifications</span>
+    </div>
 
-    <section class="quick-strip"><div class="container quick-grid">
-      <div><span class="quick-icon">⌕</span><span><b>Find your next exam</b><small>Browse government notifications</small></span></div>
-      <div><span class="quick-icon">▣</span><span><b>Apply with guidance</b><small>Understand application steps</small></span></div>
-      <div><span class="quick-icon">▶</span><span><b>Learn online</b><small>Live and recorded classes</small></span></div>
-      <div><span class="quick-icon">✓</span><span><b>Track your progress</b><small>Build a consistent routine</small></span></div>
-    </div></section>
+    <!-- Supabase jobs will appear here -->
+    <div class="job-grid" id="jobGrid">
+    </div>
 
-    <section class="section" id="jobs">
-      <div class="container">
-        <div class="section-heading"><div><div class="eyebrow">OPPORTUNITIES</div><h2>Government job updates</h2><p>Track Telangana recruitment updates and central opportunities, with official-notification checks before applying.</p></div><a class="text-link" href="#job-notice">How applications work <span>→</span></a></div>
-        <div class="filter-row"><div class="filter-tabs" role="group" aria-label="Filter jobs"><button class="filter active" data-filter="all">All jobs</button><button class="filter" data-filter="telangana">Telangana</button><button class="filter" data-filter="central">Central government</button></div><span class="sample-note">Demo listings · Always verify official notifications</span></div>
-        <div class="job-grid" id="jobGrid">
-          <article class="job-card" data-category="telangana"><div class="job-card-head"><span class="job-tag tag-green">TELANGANA</span><span class="bookmark" aria-label="Sample listing">☆</span></div><h3>State Government Recruitment</h3><p class="job-org">Telangana · Recruitment information</p><div class="job-meta"><span>⌁ Eligibility varies</span><span>▦ Check notification</span></div><div class="job-card-foot"><span class="status status-info">Notification to verify</span><button class="small-link" data-job="State Government Recruitment">View details →</button></div></article>
-          <article class="job-card" data-category="central"><div class="job-card-head"><span class="job-tag tag-blue">CENTRAL</span><span class="bookmark">☆</span></div><h3>Staff Selection & Other Exams</h3><p class="job-org">Central Government · Exam updates</p><div class="job-meta"><span>⌁ Post-wise eligibility</span><span>▦ Check notification</span></div><div class="job-card-foot"><span class="status status-info">Notification to verify</span><button class="small-link" data-job="Staff Selection & Other Exams">View details →</button></div></article>
-          <article class="job-card" data-category="telangana"><div class="job-card-head"><span class="job-tag tag-green">TELANGANA</span><span class="bookmark">☆</span></div><h3>District-Level Recruitment</h3><p class="job-org">Telangana districts · Vacancy updates</p><div class="job-meta"><span>⌁ District-specific</span><span>▦ Check notification</span></div><div class="job-card-foot"><span class="status status-info">Notification to verify</span><button class="small-link" data-job="District-Level Recruitment">View details →</button></div></article>
-        </div>
-        <div class="notice-box" id="job-notice"><span class="notice-symbol">!</span><div><b>Important application note</b><p>CrackMode is an independent information and assistance platform, not a government authority. Always confirm vacancies, eligibility, dates, fees and application links on the official recruiting body's website before applying.</p></div></div>
+    <div class="notice-box" id="job-notice">
+      <span class="notice-symbol">!</span>
+      <div>
+        <b>Important application note</b>
+        <p>
+          CrackMode is an independent information and assistance platform,
+          not a government authority. Always confirm vacancies, eligibility,
+          dates, fees and application links on the official recruiting body's
+          website before applying.
+        </p>
       </div>
-    </section>
+    </div>
 
-    <section class="section classes-section" id="classes"><div class="container">
-      <div class="section-heading"><div><div class="eyebrow">LEARN YOUR WAY</div><h2>Online classes for your goals</h2><p>Build knowledge with flexible learning options and structured practice.</p></div><span class="section-pill">LIVE + RECORDED</span></div>
-      <div class="class-grid">
-        <article class="class-card class-live"><div class="class-art art-live"><span class="art-kicker">LEARN TOGETHER</span><div class="art-big">LIVE<br>CLASS<span>●</span></div><div class="art-lines"></div></div><div class="class-content"><div class="class-label"><span class="dot-live"></span> LIVE SESSIONS</div><h3>Interactive online classes</h3><p>Join scheduled classes, ask questions and learn with a teacher.</p><div class="class-bottom"><span>Schedule announced by instructor</span><button class="small-link" data-open-modal="enrollModal" data-course="Live Online Classes">Enquire →</button></div></div></article>
-        <article class="class-card"><div class="class-art art-recorded"><span class="art-kicker">LEARN ANYTIME</span><div class="art-big">WATCH.<br>REVISE.<span>↗</span></div><div class="play-disc">▶</div></div><div class="class-content"><div class="class-label"><span class="dot-recorded"></span> RECORDED LESSONS</div><h3>Learn at your own pace</h3><p>Revisit lessons and revise topics when it suits your schedule.</p><div class="class-bottom"><span>On-demand learning</span><button class="small-link" data-open-modal="enrollModal" data-course="Recorded Classes">Explore →</button></div></div></article>
-      </div>
-      <div class="feature-row"><div><span class="feature-icon">▤</span><b>Study materials</b><small>Notes and downloadable resources</small></div><div><span class="feature-icon">◷</span><b>Practice tests</b><small>Test your understanding</small></div><div><span class="feature-icon">▣</span><b>Progress tracking</b><small>Keep learning consistently</small></div></div>
-    </div></section>
-
-    <section class="section resources-section" id="resources"><div class="container resources-grid">
-      <div><div class="eyebrow">PREPARE SMARTER</div><h2>Small steps.<br><em>Steady progress.</em></h2><p>Use a focused routine to strengthen your preparation. New learning resources can be added by the CrackMode team.</p><a class="btn btn-primary" href="#contact">Ask about resources <span>→</span></a></div>
-      <div class="resource-list"><div class="resource-item"><span class="resource-no">01</span><span><b>Exam syllabus & topic guides</b><small>Know what to prepare for each exam.</small></span><span class="resource-arrow">↗</span></div><div class="resource-item"><span class="resource-no">02</span><span><b>Practice questions</b><small>Strengthen concepts with regular practice.</small></span><span class="resource-arrow">↗</span></div><div class="resource-item"><span class="resource-no">03</span><span><b>Previous question papers</b><small>Understand exam patterns where available.</small></span><span class="resource-arrow">↗</span></div><div class="resource-item"><span class="resource-no">04</span><span><b>Application checklists</b><small>Prepare documents before starting an application.</small></span><span class="resource-arrow">↗</span></div></div>
-    </div></section>
-
-    <section class="cta-section" id="about"><div class="container cta-inner"><div><div class="eyebrow eyebrow-light">YOUR NEXT CHAPTER</div><h2>Make your ambition<br>your daily plan.</h2><p>Start exploring government job information and online learning with CrackMode.</p></div><a class="btn btn-white" href="#contact">Get in touch <span>↗</span></a></div></section>
-    <section class="section contact-section" id="contact"><div class="container contact-grid"><div><div class="eyebrow">WE'RE HERE TO HELP</div><h2>Talk to CrackMode</h2><p>Have a question about a class or application guidance? Send an enquiry.</p><div class="contact-detail"><span>✉</span><div><b>Email</b><small>Replace this with your official support email</small></div></div><div class="contact-detail"><span>☎</span><div><b>Phone / WhatsApp</b><small>Add your business contact number</small></div></div></div>
-      <form class="contact-form" id="contactForm"><label>Your name<input required name="name" placeholder="Enter your name"></label><label>Email or phone<input required name="contact" placeholder="How can we reach you?"></label><label>What do you need help with?<select name="topic"><option>Government job application guidance</option><option>Live online classes</option><option>Recorded classes</option><option>Study materials</option><option>Other enquiry</option></select></label><label>Message<textarea name="message" rows="3" placeholder="Write your question..."></textarea></label><button class="btn btn-primary" type="submit">Prepare enquiry <span>→</span></button><p class="form-hint">Demo form: connect an email or form service before publishing.</p></form>
-    </div></section>
-  </main>
-
-  <footer class="footer"><div class="container footer-top"><a class="brand brand-footer" href="#home"><span class="brand-mark">CM</span><span>Crack<span class="brand-accent">Mode</span><small>TELANGANA · JOBS · PREP</small></span></a><p>Helping aspirants move forward with information, guidance and learning.</p><div class="footer-links"><a href="#jobs">Government Jobs</a><a href="#classes">Classes</a><a href="#resources">Resources</a><a href="#contact">Contact</a></div></div><div class="container footer-bottom"><span>© <span id="year"></span> CrackMode. All rights reserved.</span><span>Independent educational and application assistance platform. Not affiliated with any government department.</span></div></footer>
-
-  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle"><div class="modal"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="eyebrow">STUDENT AREA</div><h2 id="loginTitle">Student login</h2><p>This is a front-end preview. Secure accounts will be enabled after backend setup.</p><form id="loginForm"><label>Email<input type="email" required placeholder="you@example.com"></label><label>Password<input type="password" required placeholder="Enter password"></label><button class="btn btn-primary full" type="submit">Continue</button></form><small class="form-hint">Demo only. Do not enter a real password.</small></div></div>
-  <div class="modal-backdrop" id="enrollModal" role="dialog" aria-modal="true" aria-labelledby="enrollTitle"><div class="modal"><button class="modal-close" data-close-modal aria-label="Close">×</button><div class="eyebrow">COURSE ENQUIRY</div><h2 id="enrollTitle">Interested in a class?</h2><p id="courseName">Tell us how to contact you about this course.</p><form id="enrollForm"><input type="hidden" name="course"><label>Your name<input required name="name" placeholder="Enter your name"></label><label>Phone or email<input required name="contact" placeholder="Your contact details"></label><button class="btn btn-primary full" type="submit">Submit enquiry</button></form><small class="form-hint">Demo only. Enquiries are not sent until a backend is connected.</small></div></div>
-  <div class="toast" id="toast" role="status"></div>
-  <script type="module" src="script.js"></script>
-</body>
-</html>
+  </div>
+</section>
