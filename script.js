@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       department.textContent =  job.Department|| '';
 
       const location = document.createElement('p');
-      location.textContent = job.location || '';
+      location.textContent = job.Location || '';
 
       const qualification = document.createElement('p');
       qualification.textContent = job.qualification || '';
