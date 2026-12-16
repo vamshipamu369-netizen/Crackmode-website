@@ -131,5 +131,21 @@ document.addEventListener('click', function (event) {
     button.classList.remove('active');
   });
 
+
   filter.classList.add('active');
 });
+// Mobile navigation menu
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', function () {
+    mainNav.classList.toggle('active');
+  });
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function () {
+      mainNav.classList.remove('active');
+    });
+  });
+}
