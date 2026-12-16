@@ -1,21 +1,58 @@
 
-// CrackMode website JavaScript
-
 import { supabase } from './supabase-config.js';
+
+// =====================================
+// CRACKMODE WEBSITE
+// =====================================
 
 document.addEventListener('DOMContentLoaded', () => {
 
-  // =====================================
-  // 1. MOBILE NAVIGATION MENU
-  // =====================================
-
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
+
+  const loginModal = document.getElementById('loginModal');
+  const enrollModal = document.getElementById('enrollModal');
+
+  const loginForm = document.getElementById('loginForm');
+  const registerForm = document.getElementById('registerForm');
+
+  const showRegister = document.getElementById('showRegister');
+  const showLogin = document.getElementById('showLogin');
+
+  const authDescription = document.getElementById('authDescription');
+  const authSwitchText = document.getElementById('authSwitchText');
+  const authMessage = document.getElementById('authMessage');
+
+  const toast = document.getElementById('toast');
+
+  // =====================================
+  // TOAST MESSAGE
+  // =====================================
+
+  let toastTimer;
+
+  function showToast(message) {
+    if (!toast) return;
+
+    toast.textContent = message;
+    toast.classList.add('show');
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3500);
+  }
+
+  // =====================================
+  // MOBILE MENU
+  // =====================================
 
   if (menuToggle && mainNav) {
 
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('open');
+
       menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
@@ -25,32 +62,17 @@ document.addEventListener('DOMContentLoaded', () => {
         menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
-
   }
 
-
   // =====================================
-  // 2. MODAL OPEN AND CLOSE
+  // MODAL OPEN AND CLOSE
   // =====================================
 
-  function openModal(modalId) {
-    const modal = document.getElementById(modalId);
+  function openModal(modal) {
+    if (!modal) return;
 
-    if (!modal) {
-      console.error('Modal not found:', modalId);
-      return;
-    }
-
-    modal.classList.add('active', 'open');
+    modal.classList.add('active');
     modal.setAttribute('aria-hidden', 'false');
-
-    const firstInput = modal.querySelector(
-      'input:not([type="hidden"]), button'
-    );
-
-    if (firstInput) {
-      firstInput.focus();
-    }
   }
 
   function closeModal(modal) {
@@ -60,16 +82,16 @@ document.addEventListener('DOMContentLoaded', () => {
     modal.setAttribute('aria-hidden', 'true');
   }
 
-  // Open buttons
   document.querySelectorAll('[data-open-modal]').forEach(button => {
 
     button.addEventListener('click', event => {
       event.preventDefault();
 
       const modalId = button.dataset.openModal;
-      openModal(modalId);
+      const modal = document.getElementById(modalId);
 
-      // Course enquiry details
+      openModal(modal);
+
       if (modalId === 'enrollModal') {
         const course = button.dataset.course || '';
         const courseInput = document.querySelector(
@@ -86,51 +108,201 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
-
   });
 
-  // Close buttons
   document.querySelectorAll('[data-close-modal]').forEach(button => {
-
     button.addEventListener('click', () => {
       closeModal(button.closest('.modal-backdrop'));
     });
-
   });
 
-  // Close by clicking the dark background
   document.querySelectorAll('.modal-backdrop').forEach(modal => {
-
     modal.addEventListener('click', event => {
       if (event.target === modal) {
         closeModal(modal);
       }
     });
-
   });
 
-  // Close modal with Escape key
   document.addEventListener('keydown', event => {
-
     if (event.key === 'Escape') {
-      document.querySelectorAll('.modal-backdrop').forEach(modal => {
-        closeModal(modal);
-      });
+      document.querySelectorAll('.modal-backdrop').forEach(closeModal);
 
-      if (mainNav) {
-        mainNav.classList.remove('open');
-      }
+      if (mainNav) mainNav.classList.remove('open');
 
       if (menuToggle) {
         menuToggle.setAttribute('aria-expanded', 'false');
       }
     }
-
   });
 
+  // =====================================
+  // LOGIN / REGISTRATION FORM SWITCH
+  // =====================================
+
+  function displayLogin() {
+    loginForm.style.display = 'grid';
+    registerForm.style.display = 'none';
+
+    showRegister.style.display = 'inline-block';
+    showLogin.style.display = 'none';
+
+    authDescription.textContent =
+      'Login to your CrackMode student account.';
+
+    authSwitchText.textContent = 'New to CrackMode?';
+    authMessage.textContent = '';
+    document.getElementById('loginTitle').textContent = 'Student login';
+  }
+
+  function displayRegistration() {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'grid';
+
+    showRegister.style.display = 'none';
+    showLogin.style.display = 'inline-block';
+
+    authDescription.textContent =
+      'Create your free CrackMode student account.';
+
+    authSwitchText.textContent = 'Already registered?';
+    authMessage.textContent = '';
+    document.getElementById('loginTitle').textContent =
+      'Create student account';
+  }
+
+  showRegister.addEventListener('click', displayRegistration);
+  showLogin.addEventListener('click', displayLogin);
 
   // =====================================
-  // 3. JOB CATEGORY FILTER
+  // STUDENT REGISTRATION WITH SUPABASE
+  // =====================================
+
+  registerForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const name = registerForm.elements.name.value.trim();
+    const email = registerForm.elements.email.value.trim();
+    const password = registerForm.elements.password.value;
+    const confirmPassword =
+      registerForm.elements.confirmPassword.value;
+
+    if (name.length < 2) {
+      authMessage.textContent = 'Please enter your full name.';
+      return;
+    }
+
+    if (password.length < 8) {
+      authMessage.textContent =
+        'Password must contain at least 8 characters.';
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      authMessage.textContent = 'Passwords do not match.';
+      return;
+    }
+
+    const submitButton =
+      document.getElementById('registerSubmit');
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Creating account...';
+    authMessage.textContent = '';
+
+    try {
+
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: name
+          }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        registerForm.reset();
+        closeModal(loginModal);
+        showToast('Registration successful. Welcome to CrackMode!');
+      } else {
+        registerForm.reset();
+
+        authMessage.textContent =
+          'Registration received. Please check your email for a verification link before logging in.';
+      }
+
+    } catch (error) {
+
+      console.error('Registration error:', error);
+
+      authMessage.textContent =
+        error.message || 'Registration failed. Please try again.';
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Create account';
+
+    }
+  });
+
+  // =====================================
+  // STUDENT LOGIN WITH SUPABASE
+  // =====================================
+
+  loginForm.addEventListener('submit', async event => {
+    event.preventDefault();
+
+    const email = loginForm.elements.email.value.trim();
+    const password = loginForm.elements.password.value;
+
+    const submitButton =
+      document.getElementById('loginSubmit');
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Logging in...';
+    authMessage.textContent = '';
+
+    try {
+
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      if (!data.session) {
+        throw new Error('Login could not be completed. Please try again.');
+      }
+
+      loginForm.reset();
+      closeModal(loginModal);
+
+      showToast('Login successful. Welcome to CrackMode!');
+
+    } catch (error) {
+
+      console.error('Login error:', error);
+
+      authMessage.textContent =
+        error.message || 'Login failed. Check your email and password.';
+
+    } finally {
+
+      submitButton.disabled = false;
+      submitButton.textContent = 'Login';
+
+    }
+  });
+
+  // =====================================
+  // JOB CATEGORY FILTER
   // =====================================
 
   document.querySelectorAll('.filter').forEach(filter => {
@@ -157,21 +329,60 @@ document.addEventListener('DOMContentLoaded', () => {
       filter.classList.add('active');
 
     });
-
   });
 
-
   // =====================================
-  // 4. LOAD JOBS FROM SUPABASE
+  // LOAD JOBS FROM SUPABASE
   // =====================================
 
   loadJobs();
+
+  // =====================================
+  // FOOTER YEAR
+  // =====================================
+
+  const year = document.getElementById('year');
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+  // =====================================
+  // DEMO ENQUIRY FORMS
+  // =====================================
+
+  const enrollForm = document.getElementById('enrollForm');
+
+  if (enrollForm) {
+    enrollForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      showToast(
+        'This enquiry form is not connected to a submission service yet.'
+      );
+
+      enrollForm.reset();
+      closeModal(enrollModal);
+    });
+  }
+
+  const contactForm = document.getElementById('contactForm');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+
+      showToast(
+        'This contact form is not connected to a submission service yet.'
+      );
+    });
+  }
 
 });
 
 
 // =====================================
-// 5. SUPABASE JOB LOADING FUNCTION
+// SUPABASE JOB LOADING FUNCTION
 // =====================================
 
 async function loadJobs() {
@@ -237,7 +448,6 @@ async function loadJobs() {
         deadline
       );
 
-      // Official notification
       if (job['Notification url']) {
 
         const notificationLink = document.createElement('a');
@@ -250,7 +460,6 @@ async function loadJobs() {
         card.append(notificationLink);
       }
 
-      // Apply online
       if (job['Apply url']) {
 
         const applyLink = document.createElement('a');
@@ -275,5 +484,4 @@ async function loadJobs() {
       'Unable to load job notifications. Please try again later.';
 
   }
-
 }
