@@ -140,8 +140,15 @@ const mainNav = document.getElementById('mainNav');
 
 if (menuToggle && mainNav) {
   menuToggle.addEventListener('click', function () {
-    mainNav.classList.toggle('active');
+    mainNav.classList.toggle('open');
   });
+
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function () {
+      mainNav.classList.remove('open');
+    });
+  });
+}
 
   mainNav.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', function () {
