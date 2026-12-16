@@ -67,6 +67,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // =====================================
+  // STUDENT LOGIN AND MODAL CONTROLS
+  // =====================================
+
+  document.addEventListener('click', event => {
+    const openButton = event.target.closest('[data-open-modal]');
+    const closeButton = event.target.closest('[data-close-modal]');
+
+    if (openButton) {
+      const modalId = openButton.dataset.openModal;
+      const modal = document.getElementById(modalId);
+
+      if (modal) {
+        modal.classList.add('active');
+      }
+    }
+
+    if (closeButton) {
+      const modal = closeButton.closest('.modal-backdrop');
+
+      if (modal) {
+        modal.classList.remove('active');
+      }
+    }
+
+    if (event.target.classList.contains('modal-backdrop')) {
+      event.target.classList.remove('active');
+    }
+  });
+
+  // =====================================
   // 3. LOAD JOBS FROM SUPABASE
   // =====================================
 
