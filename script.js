@@ -16,11 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('open');
-
       menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
-    // Close menu after clicking a navigation link
     mainNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mainNav.classList.remove('open');
@@ -28,76 +26,143 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Close menu when pressing Escape
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
   }
 
 
   // =====================================
-  // 2. JOB CATEGORY FILTER
+  // 2. MODAL OPEN AND CLOSE
   // =====================================
 
-  document.addEventListener('click', event => {
-    const filter = event.target.closest('.filter');
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
 
-    if (!filter) return;
+    if (!modal) {
+      console.error('Modal not found:', modalId);
+      return;
+    }
 
-    const category = filter.dataset.filter;
+    modal.classList.add('active', 'open');
+    modal.setAttribute('aria-hidden', 'false');
 
-    document.querySelectorAll('.job-card').forEach(card => {
-      const jobCategory = card.dataset.category;
+    const firstInput = modal.querySelector(
+      'input:not([type="hidden"]), button'
+    );
 
-      card.style.display =
-        category === 'all' || jobCategory === category
-          ? ''
-          : 'none';
+    if (firstInput) {
+      firstInput.focus();
+    }
+  }
+
+  function closeModal(modal) {
+    if (!modal) return;
+
+    modal.classList.remove('active', 'open');
+    modal.setAttribute('aria-hidden', 'true');
+  }
+
+  // Open buttons
+  document.querySelectorAll('[data-open-modal]').forEach(button => {
+
+    button.addEventListener('click', event => {
+      event.preventDefault();
+
+      const modalId = button.dataset.openModal;
+      openModal(modalId);
+
+      // Course enquiry details
+      if (modalId === 'enrollModal') {
+        const course = button.dataset.course || '';
+        const courseInput = document.querySelector(
+          '#enrollForm input[name="course"]'
+        );
+        const courseName = document.getElementById('courseName');
+
+        if (courseInput) courseInput.value = course;
+
+        if (courseName) {
+          courseName.textContent = course
+            ? `Tell us how to contact you about ${course}.`
+            : 'Tell us how to contact you about this course.';
+        }
+      }
     });
 
-    document.querySelectorAll('.filter').forEach(button => {
-      button.classList.remove('active');
+  });
+
+  // Close buttons
+  document.querySelectorAll('[data-close-modal]').forEach(button => {
+
+    button.addEventListener('click', () => {
+      closeModal(button.closest('.modal-backdrop'));
     });
 
-    filter.classList.add('active');
+  });
+
+  // Close by clicking the dark background
+  document.querySelectorAll('.modal-backdrop').forEach(modal => {
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        closeModal(modal);
+      }
+    });
+
+  });
+
+  // Close modal with Escape key
+  document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+      document.querySelectorAll('.modal-backdrop').forEach(modal => {
+        closeModal(modal);
+      });
+
+      if (mainNav) {
+        mainNav.classList.remove('open');
+      }
+
+      if (menuToggle) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
   });
 
 
   // =====================================
-  // STUDENT LOGIN AND MODAL CONTROLS
+  // 3. JOB CATEGORY FILTER
   // =====================================
 
-  document.addEventListener('click', event => {
-    const openButton = event.target.closest('[data-open-modal]');
-    const closeButton = event.target.closest('[data-close-modal]');
+  document.querySelectorAll('.filter').forEach(filter => {
 
-    if (openButton) {
-      const modalId = openButton.dataset.openModal;
-      const modal = document.getElementById(modalId);
+    filter.addEventListener('click', () => {
 
-      if (modal) {
-        modal.classList.add('active');
-      }
-    }
+      const category = filter.dataset.filter;
 
-    if (closeButton) {
-      const modal = closeButton.closest('.modal-backdrop');
+      document.querySelectorAll('.job-card').forEach(card => {
 
-      if (modal) {
-        modal.classList.remove('active');
-      }
-    }
+        const jobCategory = card.dataset.category;
 
-    if (event.target.classList.contains('modal-backdrop')) {
-      event.target.classList.remove('active');
-    }
+        card.style.display =
+          category === 'all' || jobCategory === category
+            ? ''
+            : 'none';
+
+      });
+
+      document.querySelectorAll('.filter').forEach(button => {
+        button.classList.remove('active');
+      });
+
+      filter.classList.add('active');
+
+    });
+
   });
 
+
   // =====================================
-  // 3. LOAD JOBS FROM SUPABASE
+  // 4. LOAD JOBS FROM SUPABASE
   // =====================================
 
   loadJobs();
@@ -106,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // =====================================
-// 4. SUPABASE JOB LOADING FUNCTION
+// 5. SUPABASE JOB LOADING FUNCTION
 // =====================================
 
 async function loadJobs() {
@@ -172,7 +237,7 @@ async function loadJobs() {
         deadline
       );
 
-      // Official notification link
+      // Official notification
       if (job['Notification url']) {
 
         const notificationLink = document.createElement('a');
@@ -185,7 +250,7 @@ async function loadJobs() {
         card.append(notificationLink);
       }
 
-      // Online application link
+      // Apply online
       if (job['Apply url']) {
 
         const applyLink = document.createElement('a');
