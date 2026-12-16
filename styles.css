@@ -1363,3 +1363,21 @@ textarea {
   .note-top {
     left: 0;
     t
+/* Mobile navigation menu */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+  }
+
+  #mainNav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+  }
+
+  #mainNav.active {
+    display: flex;
+  }
+}
