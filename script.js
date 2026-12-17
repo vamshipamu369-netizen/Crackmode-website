@@ -2,7 +2,7 @@
 import { supabase } from './supabase-config.js';
 
 // =====================================
-// CRACKMODE WEBSITE CONFIGURATION
+// CRACKMODE CONFIGURATION
 // =====================================
 
 const SITE_URL =
@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let pendingVerificationEmail = '';
 
   // =====================================
-  // TOAST MESSAGE
+  // TOAST AND AUTH MESSAGES
   // =====================================
 
   function showToast(message) {
@@ -95,11 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mainNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mainNav.classList.remove('active');
-
-        menuToggle.setAttribute(
-          'aria-expanded',
-          'false'
-        );
+        menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
@@ -183,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =====================================
-  // LOGIN FORM DISPLAY
+  // DISPLAY LOGIN FORM
   // =====================================
 
   function displayLogin(message = '') {
@@ -198,6 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (forgotPassword) {
       forgotPassword.style.display = 'inline-block';
+      forgotPassword.disabled = false;
+      forgotPassword.textContent = 'Forgot password?';
     }
 
     if (showRegister) {
@@ -233,7 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================
-  // REGISTRATION FORM DISPLAY
+  // DISPLAY REGISTRATION FORM
   // =====================================
 
   function displayRegistration() {
@@ -278,7 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================
-  // PASSWORD RECOVERY FORM DISPLAY
+  // DISPLAY PASSWORD RESET FORM
   // =====================================
 
   function displayPasswordRecovery() {
@@ -306,9 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showLogin.style.display = 'inline-block';
     }
 
-    if (resendVerification) {
-      hideResendButton();
-    }
+    hideResendButton();
 
     if (authDescription) {
       authDescription.textContent =
@@ -326,18 +322,13 @@ document.addEventListener('DOMContentLoaded', () => {
       title.textContent = 'Reset your password';
     }
 
-    showAuthMessage(
-      'Enter your new password below.'
-    );
+    showAuthMessage('Enter your new password below.');
 
     openModal(loginModal);
   }
 
   if (showRegister) {
-    showRegister.addEventListener(
-      'click',
-      displayRegistration
-    );
+    showRegister.addEventListener('click', displayRegistration);
   }
 
   if (showLogin) {
@@ -500,7 +491,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================
 
   if (forgotPassword) {
-    forgotPassword.addEventListener('click', async () => {
+    forgotPassword.addEventListener('click', async event => {
+      event.preventDefault();
+
       const email =
         (loginForm?.elements.email.value || '').trim();
 
@@ -547,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // HANDLE PASSWORD RECOVERY LINK
   // =====================================
 
-  supabase.auth.onAuthStateChange((event) => {
+  supabase.auth.onAuthStateChange(event => {
     if (event === 'PASSWORD_RECOVERY') {
       displayPasswordRecovery();
     }
@@ -558,70 +551,67 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================
 
   if (resetPasswordForm) {
-    resetPasswordForm.addEventListener(
-      'submit',
-      async event => {
-        event.preventDefault();
+    resetPasswordForm.addEventListener('submit', async event => {
+      event.preventDefault();
 
-        const newPassword =
-          resetPasswordForm.elements.password.value;
+      const newPassword =
+        resetPasswordForm.elements.password.value;
 
-        const confirmNewPassword =
-          resetPasswordForm.elements.confirmPassword.value;
+      const confirmNewPassword =
+        resetPasswordForm.elements.confirmPassword.value;
 
-        if (newPassword.length < 8) {
-          showAuthMessage(
-            'Your new password must contain at least 8 characters.'
-          );
-          return;
-        }
+      if (newPassword.length < 8) {
+        showAuthMessage(
+          'Your new password must contain at least 8 characters.'
+        );
+        return;
+      }
 
-        if (newPassword !== confirmNewPassword) {
-          showAuthMessage(
-            'New password and confirmation do not match.'
-          );
-          return;
-        }
+      if (newPassword !== confirmNewPassword) {
+        showAuthMessage(
+          'New password and confirmation do not match.'
+        );
+        return;
+      }
 
-        const submitButton =
-          document.getElementById('resetPasswordSubmit');
+      const submitButton =
+        document.getElementById('resetPasswordSubmit');
 
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Saving password...';
+      }
+
+      showAuthMessage('');
+
+      try {
+        const { error } = await supabase.auth.updateUser({
+          password: newPassword
+        });
+
+        if (error) throw error;
+
+        resetPasswordForm.reset();
+
+        displayLogin(
+          'Your password has been changed successfully. You can now log in with your new password.'
+        );
+
+        showToast('Password updated successfully.');
+      } catch (error) {
+        console.error('Password update error:', error);
+
+        showAuthMessage(
+          error.message ||
+          'Could not update your password. Please open a fresh reset email and try again.'
+        );
+      } finally {
         if (submitButton) {
-          submitButton.disabled = true;
-          submitButton.textContent = 'Saving password...';
-        }
-
-        showAuthMessage('');
-
-        try {
-          const { error } = await supabase.auth.updateUser({
-            password: newPassword
-          });
-
-          if (error) throw error;
-
-          resetPasswordForm.reset();
-
-          displayLogin(
-            'Your password has been changed successfully. You can now log in with your new password.'
-          );
-
-          showToast('Password updated successfully.');
-        } catch (error) {
-          console.error('Password update error:', error);
-
-          showAuthMessage(
-            error.message ||
-            'Could not update your password. Please open a fresh reset email and try again.'
-          );
-        } finally {
-          if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = 'Save new password';
-          }
+          submitButton.disabled = false;
+          submitButton.textContent = 'Save new password';
         }
       }
-    );
+    });
   }
 
   // =====================================
@@ -701,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================
-  // JOB CATEGORY FILTER
+  // JOB CATEGORY FILTERS
   // =====================================
 
   document.querySelectorAll('.filter').forEach(filter => {
@@ -794,7 +784,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (authError) {
     openModal(loginModal);
-
     showAuthMessage(authError);
 
     window.history.replaceState(
@@ -805,26 +794,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-
 // =====================================
-// SUPABASE JOB LOADING FUNCTION
+// SAFE HTML AND URL HELPERS
 // =====================================
 
-async function loadJobs() {
-  const jobGrid = document.getElementById('jobGrid');
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => {
+    const entities = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    };
 
-  if (!jobGrid) return;
+    return entities[character];
+  });
+}
+
+function safeURL(value) {
+  if (!value) return '';
 
   try {
-    const { data: jobs, error } = await supabase
-      .from('Jobs')
-      .select('*')
-      .eq('Status', 'published');
+    const url = new URL(value);
 
-    if (error) throw error;
-
-    jobGrid.innerHTML = '';
-
-    if (!jobs || jobs.length === 0) {
-      jobGrid.textContent =
- 
+    if (url.protocol === 'http:' || url.protocol === 'https:') {
+      return url.href;
+    }
+  } 
