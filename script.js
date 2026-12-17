@@ -17,13 +17,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loginForm = document.getElementById('loginForm');
   const registerForm = document.getElementById('registerForm');
+  const resetPasswordForm =
+    document.getElementById('resetPasswordForm');
+
+  const forgotPassword =
+    document.getElementById('forgotPassword');
 
   const showRegister = document.getElementById('showRegister');
   const showLogin = document.getElementById('showLogin');
 
-  const authDescription = document.getElementById('authDescription');
-  const authSwitchText = document.getElementById('authSwitchText');
-  const authMessage = document.getElementById('authMessage');
+  const authDescription =
+    document.getElementById('authDescription');
+
+  const authSwitchText =
+    document.getElementById('authSwitchText');
+
+  const authMessage =
+    document.getElementById('authMessage');
 
   const resendVerification =
     document.getElementById('resendVerification');
@@ -76,13 +86,20 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('active');
 
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+      );
     });
 
     mainNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mainNav.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
+
+        menuToggle.setAttribute(
+          'aria-expanded',
+          'false'
+        );
       });
     });
   }
@@ -121,7 +138,8 @@ document.addEventListener('DOMContentLoaded', () => {
           '#enrollForm input[name="course"]'
         );
 
-        const courseName = document.getElementById('courseName');
+        const courseName =
+          document.getElementById('courseName');
 
         if (courseInput) {
           courseInput.value = course;
@@ -165,14 +183,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =====================================
-  // LOGIN / REGISTRATION FORM SWITCH
+  // LOGIN FORM DISPLAY
   // =====================================
 
-  function displayLogin() {
+  function displayLogin(message = '') {
     if (!loginForm || !registerForm) return;
 
     loginForm.style.display = 'grid';
     registerForm.style.display = 'none';
+
+    if (resetPasswordForm) {
+      resetPasswordForm.style.display = 'none';
+    }
+
+    if (forgotPassword) {
+      forgotPassword.style.display = 'inline-block';
+    }
 
     if (showRegister) {
       showRegister.style.display = 'inline-block';
@@ -197,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title.textContent = 'Student login';
     }
 
-    showAuthMessage('');
+    showAuthMessage(message);
 
     if (pendingVerificationEmail) {
       showResendButton();
@@ -206,11 +232,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // =====================================
+  // REGISTRATION FORM DISPLAY
+  // =====================================
+
   function displayRegistration() {
     if (!loginForm || !registerForm) return;
 
     loginForm.style.display = 'none';
     registerForm.style.display = 'grid';
+
+    if (resetPasswordForm) {
+      resetPasswordForm.style.display = 'none';
+    }
+
+    if (forgotPassword) {
+      forgotPassword.style.display = 'none';
+    }
 
     if (showRegister) {
       showRegister.style.display = 'none';
@@ -239,12 +277,77 @@ document.addEventListener('DOMContentLoaded', () => {
     hideResendButton();
   }
 
+  // =====================================
+  // PASSWORD RECOVERY FORM DISPLAY
+  // =====================================
+
+  function displayPasswordRecovery() {
+    if (!resetPasswordForm) return;
+
+    if (loginForm) {
+      loginForm.style.display = 'none';
+    }
+
+    if (registerForm) {
+      registerForm.style.display = 'none';
+    }
+
+    resetPasswordForm.style.display = 'grid';
+
+    if (forgotPassword) {
+      forgotPassword.style.display = 'none';
+    }
+
+    if (showRegister) {
+      showRegister.style.display = 'none';
+    }
+
+    if (showLogin) {
+      showLogin.style.display = 'inline-block';
+    }
+
+    if (resendVerification) {
+      hideResendButton();
+    }
+
+    if (authDescription) {
+      authDescription.textContent =
+        'Enter and confirm your new password.';
+    }
+
+    if (authSwitchText) {
+      authSwitchText.textContent =
+        'Choose a strong password for your account.';
+    }
+
+    const title = document.getElementById('loginTitle');
+
+    if (title) {
+      title.textContent = 'Reset your password';
+    }
+
+    showAuthMessage(
+      'Enter your new password below.'
+    );
+
+    openModal(loginModal);
+  }
+
   if (showRegister) {
-    showRegister.addEventListener('click', displayRegistration);
+    showRegister.addEventListener(
+      'click',
+      displayRegistration
+    );
   }
 
   if (showLogin) {
-    showLogin.addEventListener('click', displayLogin);
+    showLogin.addEventListener('click', () => {
+      if (resetPasswordForm) {
+        resetPasswordForm.reset();
+      }
+
+      displayLogin();
+    });
   }
 
   // =====================================
@@ -307,8 +410,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (data.session) {
           pendingVerificationEmail = '';
-          hideResendButton();
 
+          hideResendButton();
           closeModal(loginModal);
 
           showToast(
@@ -327,7 +430,8 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('Registration error:', error);
 
         showAuthMessage(
-          error.message || 'Registration failed. Please try again.'
+          error.message ||
+          'Registration failed. Please try again.'
         );
       } finally {
         if (submitButton) {
@@ -392,6 +496,135 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================
+  // FORGOT PASSWORD
+  // =====================================
+
+  if (forgotPassword) {
+    forgotPassword.addEventListener('click', async () => {
+      const email =
+        (loginForm?.elements.email.value || '').trim();
+
+      if (!email) {
+        showAuthMessage(
+          'Please enter your registered email address first.'
+        );
+
+        loginForm?.elements.email.focus();
+        return;
+      }
+
+      forgotPassword.disabled = true;
+      forgotPassword.textContent = 'Sending reset email...';
+
+      showAuthMessage('');
+
+      try {
+        const { error } =
+          await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: SITE_URL
+          });
+
+        if (error) throw error;
+
+        showAuthMessage(
+          'Password reset email sent. Open your inbox and click the reset link. Check your spam folder too.'
+        );
+      } catch (error) {
+        console.error('Password reset email error:', error);
+
+        showAuthMessage(
+          error.message ||
+          'Could not send the password reset email. Please try again.'
+        );
+      } finally {
+        forgotPassword.disabled = false;
+        forgotPassword.textContent = 'Forgot password?';
+      }
+    });
+  }
+
+  // =====================================
+  // HANDLE PASSWORD RECOVERY LINK
+  // =====================================
+
+  supabase.auth.onAuthStateChange((event) => {
+    if (event === 'PASSWORD_RECOVERY') {
+      displayPasswordRecovery();
+    }
+  });
+
+  // =====================================
+  // SAVE NEW PASSWORD
+  // =====================================
+
+  if (resetPasswordForm) {
+    resetPasswordForm.addEventListener(
+      'submit',
+      async event => {
+        event.preventDefault();
+
+        const newPassword =
+          resetPasswordForm.elements.password.value;
+
+        const confirmNewPassword =
+          resetPasswordForm.elements.confirmPassword.value;
+
+        if (newPassword.length < 8) {
+          showAuthMessage(
+            'Your new password must contain at least 8 characters.'
+          );
+          return;
+        }
+
+        if (newPassword !== confirmNewPassword) {
+          showAuthMessage(
+            'New password and confirmation do not match.'
+          );
+          return;
+        }
+
+        const submitButton =
+          document.getElementById('resetPasswordSubmit');
+
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Saving password...';
+        }
+
+        showAuthMessage('');
+
+        try {
+          const { error } = await supabase.auth.updateUser({
+            password: newPassword
+          });
+
+          if (error) throw error;
+
+          resetPasswordForm.reset();
+
+          displayLogin(
+            'Your password has been changed successfully. You can now log in with your new password.'
+          );
+
+          showToast('Password updated successfully.');
+        } catch (error) {
+          console.error('Password update error:', error);
+
+          showAuthMessage(
+            error.message ||
+            'Could not update your password. Please open a fresh reset email and try again.'
+          );
+        } finally {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = 'Save new password';
+          }
+        }
+      }
+    );
+  }
+
+  // =====================================
   // STUDENT LOGIN
   // =====================================
 
@@ -432,7 +665,6 @@ document.addEventListener('DOMContentLoaded', () => {
         pendingVerificationEmail = '';
 
         hideResendButton();
-
         closeModal(loginModal);
 
         showToast(
@@ -455,7 +687,8 @@ document.addEventListener('DOMContentLoaded', () => {
           );
         } else {
           showAuthMessage(
-            message || 'Login failed. Check your email and password.'
+            message ||
+            'Login failed. Check your email and password.'
           );
         }
       } finally {
@@ -562,10 +795,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (authError) {
     openModal(loginModal);
 
-    // URLSearchParams already decodes the value.
-    showAuthMessage(authError.replace(/\+/g, ' '));
+    showAuthMessage(authError);
 
-    // Remove authentication error parameters from the URL.
     window.history.replaceState(
       {},
       document.title,
@@ -596,111 +827,4 @@ async function loadJobs() {
 
     if (!jobs || jobs.length === 0) {
       jobGrid.textContent =
-        'No published job notifications available.';
-      return;
-    }
-
-    jobs.forEach(job => {
-      const card = document.createElement('article');
-
-      card.className = 'job-card';
-
-      card.dataset.category =
-        (job['Category'] || '').toLowerCase().trim();
-
-      const title = document.createElement('h3');
-      title.textContent = job['Title'] || 'Government Job';
-
-      const department = document.createElement('p');
-      department.className = 'job-org';
-      department.textContent = job['Department'] || '';
-
-      const location = document.createElement('p');
-      location.textContent = job['Location'] || '';
-
-      const qualification = document.createElement('p');
-      qualification.textContent = job['Qualification'] || '';
-
-      const vacancies = document.createElement('p');
-      vacancies.textContent = job['Vacancies']
-        ? `Vacancies: ${job['Vacancies']}`
-        : '';
-
-      const deadline = document.createElement('p');
-      deadline.textContent = job['Application end']
-        ? `Last date: ${job['Application end']}`
-        : '';
-
-      card.append(
-        title,
-        department,
-        location,
-        qualification,
-        vacancies,
-        deadline
-      );
-
-      const notificationUrl = job['Notification url'];
-      const applyUrl = job['Apply url'];
-
-      if (notificationUrl) {
-        try {
-          const url = new URL(notificationUrl);
-
-          if (
-            url.protocol === 'https:' ||
-            url.protocol === 'http:'
-          ) {
-            const notificationLink =
-              document.createElement('a');
-
-            notificationLink.href = url.href;
-            notificationLink.target = '_blank';
-            notificationLink.rel = 'noopener noreferrer';
-            notificationLink.textContent =
-              'Official notification';
-
-            card.append(notificationLink);
-          }
-        } catch {
-          console.warn(
-            'Invalid notification URL:',
-            notificationUrl
-          );
-        }
-      }
-
-      if (applyUrl) {
-        try {
-          const url = new URL(applyUrl);
-
-          if (
-            url.protocol === 'https:' ||
-            url.protocol === 'http:'
-          ) {
-            const applyLink = document.createElement('a');
-
-            applyLink.href = url.href;
-            applyLink.target = '_blank';
-            applyLink.rel = 'noopener noreferrer';
-            applyLink.textContent = 'Apply online';
-
-            card.append(applyLink);
-          }
-        } catch {
-          console.warn(
-            'Invalid application URL:',
-            applyUrl
-          );
-        }
-      }
-
-      jobGrid.append(card);
-    });
-  } catch (error) {
-    console.error('Could not load jobs:', error);
-
-    jobGrid.textContent =
-      'Unable to load job notifications. Please try again later.';
-  }
-              }
+ 
