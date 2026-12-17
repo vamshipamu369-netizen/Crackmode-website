@@ -1381,4 +1381,24 @@ textarea {
   #mainNav.active {
     display: flex;
   }
+   
+/* Authentication button states */
 
+#resendVerification {
+  display: none;
+  text-align: left;
+  margin-top: 8px;
+  padding: 8px 0;
+}
+
+#resendVerification:disabled,
+#registerSubmit:disabled,
+#loginSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#authMessage {
+  overflow-wrap: anywhere;
+}
+   
