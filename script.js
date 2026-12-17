@@ -269,11 +269,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     try {
 
-      const { data, error } =
-        await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
+      const { data, error } = await supabase.auth.signUp({
+  email,
+  password,
+  options: {
+    data: {
+      full_name: name
+    },
+    emailRedirectTo:
+      'https://vamshipamu369-netizen.github.io/Crackmode-website/'
+  }
+});
 
       if (error) throw error;
 
