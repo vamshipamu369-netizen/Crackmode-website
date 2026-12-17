@@ -17,23 +17,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loginForm = document.getElementById('loginForm');
   const registerForm = document.getElementById('registerForm');
-  const resetPasswordForm =
-    document.getElementById('resetPasswordForm');
+  const resetPasswordForm = document.getElementById('resetPasswordForm');
 
-  const forgotPassword =
-    document.getElementById('forgotPassword');
-
+  const forgotPassword = document.getElementById('forgotPassword');
   const showRegister = document.getElementById('showRegister');
   const showLogin = document.getElementById('showLogin');
 
-  const authDescription =
-    document.getElementById('authDescription');
-
-  const authSwitchText =
-    document.getElementById('authSwitchText');
-
-  const authMessage =
-    document.getElementById('authMessage');
+  const authDescription = document.getElementById('authDescription');
+  const authSwitchText = document.getElementById('authSwitchText');
+  const authMessage = document.getElementById('authMessage');
 
   const resendVerification =
     document.getElementById('resendVerification');
@@ -86,10 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('active');
 
-      menuToggle.setAttribute(
-        'aria-expanded',
-        String(isOpen)
-      );
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     mainNav.querySelectorAll('a').forEach(link => {
@@ -134,8 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
           '#enrollForm input[name="course"]'
         );
 
-        const courseName =
-          document.getElementById('courseName');
+        const courseName = document.getElementById('courseName');
 
         if (courseInput) {
           courseInput.value = course;
@@ -183,10 +171,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================
 
   function displayLogin(message = '') {
-    if (!loginForm || !registerForm) return;
-
-    loginForm.style.display = 'grid';
-    registerForm.style.display = 'none';
+    if (loginForm) loginForm.style.display = 'grid';
+    if (registerForm) registerForm.style.display = 'none';
 
     if (resetPasswordForm) {
       resetPasswordForm.style.display = 'none';
@@ -235,10 +221,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================
 
   function displayRegistration() {
-    if (!loginForm || !registerForm) return;
-
-    loginForm.style.display = 'none';
-    registerForm.style.display = 'grid';
+    if (loginForm) loginForm.style.display = 'none';
+    if (registerForm) registerForm.style.display = 'grid';
 
     if (resetPasswordForm) {
       resetPasswordForm.style.display = 'none';
@@ -276,19 +260,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =====================================
-  // DISPLAY PASSWORD RESET FORM
+  // DISPLAY PASSWORD RECOVERY FORM
   // =====================================
 
   function displayPasswordRecovery() {
-    if (!resetPasswordForm) return;
-
-    if (loginForm) {
-      loginForm.style.display = 'none';
+    if (!resetPasswordForm) {
+      showAuthMessage(
+        'Password reset form could not be found. Please refresh the page.'
+      );
+      return;
     }
 
-    if (registerForm) {
-      registerForm.style.display = 'none';
-    }
+    if (loginForm) loginForm.style.display = 'none';
+    if (registerForm) registerForm.style.display = 'none';
 
     resetPasswordForm.style.display = 'grid';
 
@@ -323,7 +307,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     showAuthMessage('Enter your new password below.');
-
     openModal(loginModal);
   }
 
@@ -333,10 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (showLogin) {
     showLogin.addEventListener('click', () => {
-      if (resetPasswordForm) {
-        resetPasswordForm.reset();
-      }
-
+      if (resetPasswordForm) resetPasswordForm.reset();
       displayLogin();
     });
   }
@@ -401,7 +381,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (data.session) {
           pendingVerificationEmail = '';
-
           hideResendButton();
           closeModal(loginModal);
 
@@ -410,7 +389,6 @@ document.addEventListener('DOMContentLoaded', () => {
           );
         } else {
           pendingVerificationEmail = email;
-
           showResendButton();
 
           showAuthMessage(
@@ -421,8 +399,7 @@ document.addEventListener('DOMContentLoaded', () => {
         console.error('Registration error:', error);
 
         showAuthMessage(
-          error.message ||
-          'Registration failed. Please try again.'
+          error.message || 'Registration failed. Please try again.'
         );
       } finally {
         if (submitButton) {
@@ -494,15 +471,15 @@ document.addEventListener('DOMContentLoaded', () => {
     forgotPassword.addEventListener('click', async event => {
       event.preventDefault();
 
-      const email =
-        (loginForm?.elements.email.value || '').trim();
+      const emailInput = loginForm?.elements.email;
+      const email = emailInput?.value.trim() || '';
 
       if (!email) {
         showAuthMessage(
           'Please enter your registered email address first.'
         );
 
-        loginForm?.elements.email.focus();
+        emailInput?.focus();
         return;
       }
 
@@ -534,6 +511,10 @@ document.addEventListener('DOMContentLoaded', () => {
         forgotPassword.textContent = 'Forgot password?';
       }
     });
+  } else {
+    console.error(
+      'Forgot Password button not found. Check the HTML ID: forgotPassword.'
+    );
   }
 
   // =====================================
@@ -669,7 +650,6 @@ document.addEventListener('DOMContentLoaded', () => {
           message.toLowerCase().includes('email not confirmed')
         ) {
           pendingVerificationEmail = email;
-
           showResendButton();
 
           showAuthMessage(
@@ -795,7 +775,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // =====================================
-// SAFE HTML AND URL HELPERS
+// SAFE HTML HELPER
 // =====================================
 
 function escapeHTML(value) {
@@ -812,13 +792,6 @@ function escapeHTML(value) {
   });
 }
 
-function safeURL(value) {
-  if (!value) return '';
-
-  try {
-    const url = new URL(value);
-
-    if (url.protocol === 'http:' || url.protocol === 'https:') {
-      return url.href;
-    }
-  } 
+// =====================================
+// SAFE URL HELPER
+// ===============================
