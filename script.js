@@ -25,7 +25,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const authSwitchText = document.getElementById('authSwitchText');
   const authMessage = document.getElementById('authMessage');
 
-  const resendVerification = document.getElementById('resendVerification');
+  const resendVerification =
+    document.getElementById('resendVerification');
+
   const toast = document.getElementById('toast');
 
   let toastTimer;
@@ -54,20 +56,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function hideResendButton() {
+    if (resendVerification) {
+      resendVerification.style.display = 'none';
+    }
+  }
+
+  function showResendButton() {
+    if (resendVerification) {
+      resendVerification.style.display = 'inline-block';
+    }
+  }
+
   // =====================================
   // MOBILE NAVIGATION
   // =====================================
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
+      const isOpen = mainNav.classList.toggle('active');
 
       menuToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     mainNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
+        mainNav.classList.remove('active');
         menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
@@ -109,7 +123,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const courseName = document.getElementById('courseName');
 
-        if (courseInput) courseInput.value = course;
+        if (courseInput) {
+          courseInput.value = course;
+        }
 
         if (courseName) {
           courseName.textContent = course
@@ -138,7 +154,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (event.key === 'Escape') {
       document.querySelectorAll('.modal-backdrop').forEach(closeModal);
 
-      if (mainNav) mainNav.classList.remove('open');
+      if (mainNav) {
+        mainNav.classList.remove('active');
+      }
 
       if (menuToggle) {
         menuToggle.setAttribute('aria-expanded', 'false');
@@ -156,8 +174,13 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.style.display = 'grid';
     registerForm.style.display = 'none';
 
-    if (showRegister) showRegister.style.display = 'inline-block';
-    if (showLogin) showLogin.style.display = 'none';
+    if (showRegister) {
+      showRegister.style.display = 'inline-block';
+    }
+
+    if (showLogin) {
+      showLogin.style.display = 'none';
+    }
 
     if (authDescription) {
       authDescription.textContent =
@@ -169,9 +192,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const title = document.getElementById('loginTitle');
-    if (title) title.textContent = 'Student login';
+
+    if (title) {
+      title.textContent = 'Student login';
+    }
 
     showAuthMessage('');
+
+    if (pendingVerificationEmail) {
+      showResendButton();
+    } else {
+      hideResendButton();
+    }
   }
 
   function displayRegistration() {
@@ -180,8 +212,13 @@ document.addEventListener('DOMContentLoaded', () => {
     loginForm.style.display = 'none';
     registerForm.style.display = 'grid';
 
-    if (showRegister) showRegister.style.display = 'none';
-    if (showLogin) showLogin.style.display = 'inline-block';
+    if (showRegister) {
+      showRegister.style.display = 'none';
+    }
+
+    if (showLogin) {
+      showLogin.style.display = 'inline-block';
+    }
 
     if (authDescription) {
       authDescription.textContent =
@@ -193,9 +230,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const title = document.getElementById('loginTitle');
-    if (title) title.textContent = 'Create student account';
+
+    if (title) {
+      title.textContent = 'Create student account';
+    }
 
     showAuthMessage('');
+    hideResendButton();
   }
 
   if (showRegister) {
@@ -246,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       showAuthMessage('');
+      hideResendButton();
 
       try {
         const { data, error } = await supabase.auth.signUp({
@@ -265,22 +307,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (data.session) {
           pendingVerificationEmail = '';
-
-          if (resendVerification) {
-            resendVerification.style.display = 'none';
-          }
+          hideResendButton();
 
           closeModal(loginModal);
-          showToast('Registration successful. Welcome to CrackMode!');
+
+          showToast(
+            'Registration successful. Welcome to CrackMode!'
+          );
         } else {
           pendingVerificationEmail = email;
 
-          if (resendVerification) {
-            resendVerification.style.display = 'inline-block';
-          }
+          showResendButton();
 
           showAuthMessage(
-            'Your account registration was received. Check your email and click the verification link before logging in. If the email does not arrive, use Resend verification email.'
+            'Registration received. Please check your email and click the verification link before logging in. You can resend the email if needed.'
           );
         }
       } catch (error) {
@@ -303,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =====================================
 
   if (resendVerification) {
-    resendVerification.style.display = 'none';
+    hideResendButton();
 
     resendVerification.addEventListener('click', async () => {
       const email =
@@ -371,6 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       showAuthMessage('');
+      hideResendButton();
 
       try {
         const { data, error } =
@@ -390,13 +431,13 @@ document.addEventListener('DOMContentLoaded', () => {
         loginForm.reset();
         pendingVerificationEmail = '';
 
-        if (resendVerification) {
-          resendVerification.style.display = 'none';
-        }
+        hideResendButton();
 
         closeModal(loginModal);
 
-        showToast('Login successful. Welcome to CrackMode!');
+        showToast(
+          'Login successful. Welcome to CrackMode!'
+        );
       } catch (error) {
         console.error('Login error:', error);
 
@@ -407,9 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ) {
           pendingVerificationEmail = email;
 
-          if (resendVerification) {
-            resendVerification.style.display = 'inline-block';
-          }
+          showResendButton();
 
           showAuthMessage(
             'Your email is not verified yet. Check your inbox or click Resend verification email.'
@@ -512,18 +551,25 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.hash.substring(1)
   );
 
-  const authError = hashParams.get('error_description');
+  const queryParams = new URLSearchParams(
+    window.location.search
+  );
+
+  const authError =
+    hashParams.get('error_description') ||
+    queryParams.get('error_description');
 
   if (authError) {
     openModal(loginModal);
-    showAuthMessage(
-      decodeURIComponent(authError.replace(/\+/g, ' '))
-    );
 
+    // URLSearchParams already decodes the value.
+    showAuthMessage(authError.replace(/\+/g, ' '));
+
+    // Remove authentication error parameters from the URL.
     window.history.replaceState(
       {},
       document.title,
-      window.location.pathname + window.location.search
+      window.location.pathname
     );
   }
 });
@@ -556,6 +602,7 @@ async function loadJobs() {
 
     jobs.forEach(job => {
       const card = document.createElement('article');
+
       card.className = 'job-card';
 
       card.dataset.category =
@@ -600,17 +647,26 @@ async function loadJobs() {
         try {
           const url = new URL(notificationUrl);
 
-          if (url.protocol === 'https:' || url.protocol === 'http:') {
-            const notificationLink = document.createElement('a');
+          if (
+            url.protocol === 'https:' ||
+            url.protocol === 'http:'
+          ) {
+            const notificationLink =
+              document.createElement('a');
+
             notificationLink.href = url.href;
             notificationLink.target = '_blank';
             notificationLink.rel = 'noopener noreferrer';
-            notificationLink.textContent = 'Official notification';
+            notificationLink.textContent =
+              'Official notification';
 
             card.append(notificationLink);
           }
         } catch {
-          console.warn('Invalid notification URL:', notificationUrl);
+          console.warn(
+            'Invalid notification URL:',
+            notificationUrl
+          );
         }
       }
 
@@ -618,8 +674,12 @@ async function loadJobs() {
         try {
           const url = new URL(applyUrl);
 
-          if (url.protocol === 'https:' || url.protocol === 'http:') {
+          if (
+            url.protocol === 'https:' ||
+            url.protocol === 'http:'
+          ) {
             const applyLink = document.createElement('a');
+
             applyLink.href = url.href;
             applyLink.target = '_blank';
             applyLink.rel = 'noopener noreferrer';
@@ -628,7 +688,10 @@ async function loadJobs() {
             card.append(applyLink);
           }
         } catch {
-          console.warn('Invalid application URL:', applyUrl);
+          console.warn(
+            'Invalid application URL:',
+            applyUrl
+          );
         }
       }
 
@@ -640,4 +703,4 @@ async function loadJobs() {
     jobGrid.textContent =
       'Unable to load job notifications. Please try again later.';
   }
-}
+              }
