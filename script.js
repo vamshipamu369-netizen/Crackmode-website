@@ -958,21 +958,22 @@ if (loginButton) {
   loginButton.textContent = 'My Dashboard';
   loginButton.removeAttribute('data-open-modal');
 
-  loginButton.onclick = (event) => {
+  loginButton.onclick = function(event) {
     event.preventDefault();
-    event.stopPropagation();
+    event.stopImmediatePropagation();
 
-    closeAllModals();
+    const dashboardElement = document.getElementById('crackmodeDashboard');
 
-    dashboard.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
+    if (dashboardElement) {
+      dashboardElement.style.display = 'block';
+
+      dashboardElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
   };
 }
-
-    showElement($('#navLogout'));
-  }
 
   /* =======================================
      HIDE DASHBOARD
