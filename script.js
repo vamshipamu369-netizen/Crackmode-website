@@ -204,9 +204,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     closeModal(enrollModal);
   }
 
+  
   $$('[data-open-modal]').forEach(button => {
     button.addEventListener('click', () => {
       const modalId = button.dataset.openModal;
+
+      if (!modalId) return;
+
       const modal = document.getElementById(modalId);
 
       if (modalId === 'loginModal') {
@@ -216,6 +220,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       openModal(modal);
     });
   });
+   
 
   $$('[data-close-modal]').forEach(button => {
     button.addEventListener('click', () => {
