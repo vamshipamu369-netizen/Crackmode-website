@@ -1030,6 +1030,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
 
+  
   /* =======================================
      LOGOUT
   ======================================= */
@@ -1049,7 +1050,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       console.error('Logout error:', error);
     }
   }
-   
+   $('#dashboardLogout')?.addEventListener('click', logoutUser);
   /* =======================================
      NAVIGATION LOGOUT
   ======================================= */
