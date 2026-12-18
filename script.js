@@ -1035,22 +1035,23 @@ document.addEventListener('DOMContentLoaded', async () => {
      LOGOUT
   ======================================= */
 
-  async function logoutUser() {
-    try {
-      const { error } = await supabase.auth.signOut();
+ async function logoutUser() {
+  try {
+    const { error } = await supabase.auth.signOut();
 
-      if (error) throw error;
+    if (error) throw error;
 
-      hideDashboard();
-      closeAllModals();
+    hideDashboard();
+    closeAllModals();
 
-      showToast('You have logged out successfully.');
+    showToast('You have logged out successfully.');
 
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
+  } catch (error) {
+    console.error('Logout error:', error);
   }
-   $('#dashboardLogout')?.addEventListener('click', logoutUser);
+}
+
+$('#dashboardLogout')?.addEventListener('click', logoutUser);
   /* =======================================
      NAVIGATION LOGOUT
   ======================================= */
