@@ -986,10 +986,11 @@ if (loginButton) {
 
     const loginButton = $('.nav-login');
 
-    if (loginButton) {
-      loginButton.textContent = 'Student Login';
-      loginButton.onclick = null;
-    }
+if (loginButton) {
+  loginButton.textContent = 'Student Login';
+  loginButton.setAttribute('data-open-modal', 'loginModal');
+  loginButton.onclick = null;
+}
 
     hideElement($('#navLogout'));
   }
