@@ -1,364 +1,832 @@
-JavaScript
 
 import { supabase } from './supabase-config.js';
 
-// =====================================
-// CONFIGURATION
-// =====================================
+/* =========================================
+   CRACKMODE CONFIGURATION
+========================================= */
 
-const SITE_URL = 'https://vamshipamu369-netizen.github.io/Crackmode-website/';
+const SITE_URL =
+  'https://vamshipamu369-netizen.github.io/Crackmode-website/';
+
 const ADMIN_EMAIL = 'vamshipamu369@gmail.com';
 const ADMIN_FUNCTION = 'Admin_students';
 
-// =====================================
-// HELPERS
-// =====================================
+/* =========================================
+   GENERAL HELPERS
+========================================= */
+
+const $ = (selector, parent = document) =>
+  parent.querySelector(selector);
+
+const $$ = (selector, parent = document) =>
+  [...parent.querySelectorAll(selector)];
 
 function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, character => ({
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
     '"': '&quot;',
-    "'": '&#39;'
-  })[character]);
+    "'": '&#039;'
+  })[char]);
 }
 
 function safeURL(value) {
-  if (!value) return '';
-
   try {
-    const url = new URL(String(value).trim());
-    return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+    const url = new URL(value, SITE_URL);
+    return ['http:', 'https:'].includes(url.protocol)
+      ? escapeHTML(url.href)
+      : '#';
   } catch {
-    return '';
+    return '#';
   }
 }
 
-function getJobValue(job, names) {
-  for (const name of names) {
-    if (job[name] !== undefined && job[name] !== null &&
-        String(job[name]).trim() !== '') {
-      return job[name];
+function getValue(object, possibleNames, fallback = '') {
+  for (const name of possibleNames) {
+    const value = object?.[name];
+
+    if (value !== undefined && value !== null && value !== '') {
+      return value;
     }
   }
-  return '';
+
+  return fallback;
 }
 
-// =====================================
-// LOAD JOBS
-// =====================================
+function formatDate(value) {
+  if (!value) return 'Not available';
 
-async function loadJobs() {
-  const jobGrid = document.getElementById('jobGrid');
-  if (!jobGrid) return;
+  const date = new Date(value);
 
-  jobGrid.innerHTML = '<p>Loading job notifications...</p>';
-
-  try {
-    const { data, error } = await supabase
-      .from('Jobs')
-      .select('*');
-
-    if (error) throw error;
-
-    if (!data?.length) {
-      jobGrid.innerHTML = '<p>No job notifications are currently available.</p>';
-      return;
-    }
-
-    jobGrid.innerHTML = data.map(job => {
-      const title = getJobValue(job, ['Title', 'title', 'Job Title', 'job_title', 'name']);
-      const department = getJobValue(job, ['Department', 'department', 'Organization', 'organization']);
-      const location = getJobValue(job, ['Location', 'location']);
-      const qualification = getJobValue(job, ['Qualification', 'qualification', 'Eligibility', 'eligibility']);
-      const vacancies = getJobValue(job, ['Vacancies', 'vacancies', 'Posts', 'posts']);
-      const lastDate = getJobValue(job, ['Application end', 'application_end', 'Last Date', 'last_date', 'Deadline', 'deadline']);
-      const categoryValue = String(getJobValue(job, ['Category', 'category'])).toLowerCase();
-      const category = categoryValue.includes('central') ? 'central' : 'telangana';
-
-      const notificationURL = safeURL(getJobValue(job, [
-        'Notification url', 'notification_url', 'Notification URL', 'notification_link'
-      ]));
-
-      const applyURL = safeURL(getJobValue(job, [
-        'Apply url', 'apply_url', 'Apply URL', 'apply_link'
-      ]));
-
-      return `
-        <article class="job-card" data-category="${category}">
-          <h3>${escapeHTML(title || 'Job Notification')}</h3>
-          <p class="job-org">${escapeHTML(department || 'Department not specified')}</p>
-          <p>Location: ${escapeHTML(location || 'Not specified')}</p>
-          <p>Qualification: ${escapeHTML(qualification || 'Check official notification')}</p>
-          <p>Vacancies: ${escapeHTML(vacancies || 'Not specified')}</p>
-          <p>Last date: ${escapeHTML(lastDate || 'Check notification')}</p>
-          ${notificationURL ? `<a href="${escapeHTML(notificationURL)}" target="_blank" rel="noopener noreferrer">Official Notification</a>` : ''}
-          ${applyURL ? `<a href="${escapeHTML(applyURL)}" target="_blank" rel="noopener noreferrer">Apply Online</a>` : ''}
-        </article>
-      `;
-    }).join('');
-
-    applyJobFilter(
-      document.querySelector('.filter.active')?.dataset.filter || 'all'
-    );
-
-  } catch (error) {
-    console.error('Job loading error:', error);
-    jobGrid.innerHTML = '<p>Unable to load job notifications. Please refresh the page.</p>';
+  if (Number.isNaN(date.getTime())) {
+    return 'Not available';
   }
-}
 
-function applyJobFilter(category) {
-  document.querySelectorAll('.job-card').forEach(card => {
-    card.style.display =
-      category === 'all' || card.dataset.category === category ? '' : 'none';
+  return date.toLocaleString('en-IN', {
+    dateStyle: 'medium',
+    timeStyle: 'short'
   });
 }
 
-// =====================================
-// MAIN WEBSITE
-// =====================================
+function showElement(element) {
+  if (element) element.style.display = '';
+}
+
+function hideElement(element) {
+  if (element) element.style.display = 'none';
+}
+
+/* =========================================
+   MAIN WEBSITE
+========================================= */
 
 document.addEventListener('DOMContentLoaded', async () => {
 
-  const $ = id => document.getElementById(id);
+  /* =======================================
+     ELEMENT REFERENCES
+  ======================================= */
 
-  const loginModal = $('loginModal');
-  const enrollModal = $('enrollModal');
-  const loginForm = $('loginForm');
-  const registerForm = $('registerForm');
-  const resetPasswordForm = $('resetPasswordForm');
+  const loginModal = $('#loginModal');
+  const enrollModal = $('#enrollModal');
 
-  const authDescription = $('authDescription');
-  const authSwitchText = $('authSwitchText');
-  const authMessage = $('authMessage');
-  const toast = $('toast');
+  const loginForm = $('#loginForm');
+  const registerForm = $('#registerForm');
+  const resetPasswordForm = $('#resetPasswordForm');
+
+  const loginSubmit = $('#loginSubmit');
+  const registerSubmit = $('#registerSubmit');
+  const resetPasswordSubmit = $('#resetPasswordSubmit');
+
+  const authMessage = $('#authMessage');
+  const authDescription = $('#authDescription');
+
+  const loginTitle = $('#loginTitle');
+  const authSwitchText = $('#authSwitchText');
+
+  const showRegisterButton = $('#showRegister');
+  const showLoginButton = $('#showLogin');
+
+  const forgotPasswordButton = $('#forgotPassword');
+  const resendVerificationButton = $('#resendVerification');
+
+  const toastElement = $('#toast');
 
   let currentSession = null;
+  let pendingVerificationEmail = '';
+  let toastTimer = null;
   let adminLoadedUserId = '';
-  let toastTimer;
 
-  // =====================================
-  // TOAST AND MESSAGES
-  // =====================================
+  /* =======================================
+     TOAST MESSAGES
+  ======================================= */
 
   function showToast(message) {
-    if (!toast) return;
+    if (!toastElement) {
+      alert(message);
+      return;
+    }
 
-    toast.textContent = message;
-    toast.classList.add('show');
+    toastElement.textContent = message;
+    toastElement.classList.add('show');
 
     clearTimeout(toastTimer);
+
     toastTimer = setTimeout(() => {
-      toast.classList.remove('show');
+      toastElement.classList.remove('show');
     }, 3500);
   }
 
-  function showAuthMessage(message) {
-    if (authMessage) authMessage.textContent = message;
+  /* =======================================
+     AUTHENTICATION MESSAGES
+  ======================================= */
+
+  function showAuthMessage(message, success = false) {
+    if (!authMessage) return;
+
+    authMessage.textContent = message;
+    authMessage.style.display = 'block';
+    authMessage.style.color = success ? '#16803c' : '#d32f2f';
   }
 
-  function setButtonLoading(button, loading, normalText) {
-    if (!button) return;
-    button.disabled = loading;
-    button.textContent = loading ? 'Please wait...' : normalText;
+  function clearAuthMessage() {
+    if (!authMessage) return;
+
+    authMessage.textContent = '';
+    authMessage.style.display = 'none';
   }
+
+  /* =======================================
+     BUTTON LOADING
+  ======================================= */
+
+  function setButtonLoading(button, loading, loadingText = 'Please wait...') {
+    if (!button) return;
+
+    if (loading) {
+      if (!button.dataset.originalText) {
+        button.dataset.originalText = button.textContent;
+      }
+
+      button.disabled = true;
+      button.textContent = loadingText;
+    } else {
+      button.disabled = false;
+
+      if (button.dataset.originalText) {
+        button.textContent = button.dataset.originalText;
+      }
+    }
+  }
+
+  /* =======================================
+     MODAL FUNCTIONS
+  ======================================= */
 
   function openModal(modal) {
     if (!modal) return;
+
     modal.classList.add('active');
-    modal.setAttribute('aria-hidden', 'false');
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
   }
 
   function closeModal(modal) {
     if (!modal) return;
-    modal.classList.remove('active', 'open');
-    modal.setAttribute('aria-hidden', 'true');
+
+    modal.classList.remove('active');
+    modal.style.display = 'none';
+    document.body.style.overflow = '';
   }
 
-  // =====================================
-  // DASHBOARD STYLES
-  // =====================================
+  function closeAllModals() {
+    closeModal(loginModal);
+    closeModal(enrollModal);
+  }
+
+  $$('[data-open-modal]').forEach(button => {
+    button.addEventListener('click', () => {
+      const modalId = button.dataset.openModal;
+      const modal = document.getElementById(modalId);
+
+      if (modalId === 'loginModal') {
+        showLoginMode();
+      }
+
+      openModal(modal);
+    });
+  });
+
+  $$('[data-close-modal]').forEach(button => {
+    button.addEventListener('click', () => {
+      closeModal(button.closest('.modal'));
+    });
+  });
+
+  [loginModal, enrollModal].forEach(modal => {
+    if (!modal) return;
+
+    modal.addEventListener('click', event => {
+      if (event.target === modal) {
+        closeModal(modal);
+      }
+    });
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      closeAllModals();
+    }
+  });
+
+  /* =======================================
+     AUTHENTICATION MODES
+  ======================================= */
+
+  function hideAllAuthForms() {
+    hideElement(loginForm);
+    hideElement(registerForm);
+    hideElement(resetPasswordForm);
+
+    hideElement(showRegisterButton);
+    hideElement(showLoginButton);
+    hideElement(forgotPasswordButton);
+    hideElement(resendVerificationButton);
+  }
+
+  function showLoginMode() {
+    clearAuthMessage();
+    hideAllAuthForms();
+
+    showElement(loginForm);
+    showElement(showRegisterButton);
+    showElement(forgotPasswordButton);
+
+    if (loginTitle) {
+      loginTitle.textContent = 'Student Login';
+    }
+
+    if (authDescription) {
+      authDescription.textContent =
+        'Login to access your student dashboard.';
+    }
+
+    if (authSwitchText) {
+      authSwitchText.textContent = "Don't have an account?";
+    }
+  }
+
+  function showRegisterMode() {
+    clearAuthMessage();
+    hideAllAuthForms();
+
+    showElement(registerForm);
+    showElement(showLoginButton);
+
+    if (loginTitle) {
+      loginTitle.textContent = 'Create Student Account';
+    }
+
+    if (authDescription) {
+      authDescription.textContent =
+        'Register to access CrackMode student services.';
+    }
+
+    if (authSwitchText) {
+      authSwitchText.textContent = 'Already have an account?';
+    }
+  }
+
+  function showResetMode() {
+    clearAuthMessage();
+    hideAllAuthForms();
+
+    showElement(resetPasswordForm);
+
+    if (loginTitle) {
+      loginTitle.textContent = 'Reset Password';
+    }
+
+    if (authDescription) {
+      authDescription.textContent =
+        'Enter and confirm your new password.';
+    }
+  }
+
+  if (showRegisterButton) {
+    showRegisterButton.addEventListener('click', showRegisterMode);
+  }
+
+  if (showLoginButton) {
+    showLoginButton.addEventListener('click', showLoginMode);
+  }
+
+  /* =======================================
+     FRIENDLY AUTH ERROR MESSAGES
+  ======================================= */
+
+  function friendlyAuthError(error) {
+    const message = String(error?.message || '').toLowerCase();
+
+    if (message.includes('invalid login credentials')) {
+      return 'Incorrect email or password.';
+    }
+
+    if (message.includes('email not confirmed')) {
+      return 'Please verify your email before logging in.';
+    }
+
+    if (message.includes('user already registered')) {
+      return 'This email is already registered. Please log in.';
+    }
+
+    if (message.includes('password should be at least')) {
+      return 'Your password must meet the minimum length requirement.';
+    }
+
+    if (message.includes('rate limit')) {
+      return 'Too many attempts. Please wait and try again.';
+    }
+
+    if (message.includes('expired') || message.includes('invalid')) {
+      return 'This link may have expired or is invalid. Request a new link.';
+    }
+
+    return error?.message || 'Something went wrong. Please try again.';
+  }
+
+  /* =======================================
+     STUDENT REGISTRATION
+  ======================================= */
+
+  if (registerForm) {
+    registerForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      clearAuthMessage();
+
+      const name = $('#registerForm [name="name"]')?.value.trim();
+      const email = $('#registerForm [name="email"]')?.value.trim();
+      const password = $('#registerForm [name="password"]')?.value;
+      const confirmPassword =
+        $('#registerForm [name="confirmPassword"]')?.value;
+
+      if (!name || !email || !password || !confirmPassword) {
+        showAuthMessage('Please fill in all fields.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAuthMessage('Passwords do not match.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showAuthMessage('Password must contain at least 6 characters.');
+        return;
+      }
+
+      setButtonLoading(registerSubmit, true, 'Creating account...');
+
+      try {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              full_name: name
+            },
+            emailRedirectTo: SITE_URL
+          }
+        });
+
+        if (error) throw error;
+
+        pendingVerificationEmail = email;
+
+        if (data.session) {
+          showDashboard(data.session);
+          closeModal(loginModal);
+
+          registerForm.reset();
+
+          showToast('Account created successfully.');
+        } else {
+          showAuthMessage(
+            'Registration successful! Please check your email and click the verification link before logging in.',
+            true
+          );
+
+          hideAllAuthForms();
+          showElement(resendVerificationButton);
+
+          if (loginTitle) {
+            loginTitle.textContent = 'Verify Your Email';
+          }
+
+          if (authDescription) {
+            authDescription.textContent =
+              'Check your inbox for the verification email.';
+          }
+
+          registerForm.reset();
+        }
+
+      } catch (error) {
+        console.error('Registration error:', error);
+        showAuthMessage(friendlyAuthError(error));
+      } finally {
+        setButtonLoading(registerSubmit, false);
+      }
+    });
+  }
+
+  /* =======================================
+     STUDENT LOGIN
+  ======================================= */
+
+  if (loginForm) {
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      clearAuthMessage();
+
+      const email = $('#loginForm [name="email"]')?.value.trim();
+      const password = $('#loginForm [name="password"]')?.value;
+
+      if (!email || !password) {
+        showAuthMessage('Enter your email and password.');
+        return;
+      }
+
+      setButtonLoading(loginSubmit, true, 'Logging in...');
+
+      try {
+        const { data, error } =
+          await supabase.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if (error) {
+          if (
+            String(error.message).toLowerCase().includes('email not confirmed')
+          ) {
+            pendingVerificationEmail = email;
+            showAuthMessage(
+              'Your email is not verified. Please verify it before logging in.'
+            );
+
+            showElement(resendVerificationButton);
+            return;
+          }
+
+          throw error;
+        }
+
+        if (!data.session) {
+          throw new Error('Login session could not be created.');
+        }
+
+        showDashboard(data.session);
+
+        closeModal(loginModal);
+        loginForm.reset();
+
+        showToast('Login successful.');
+
+        $('#crackmodeDashboard')?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+      } catch (error) {
+        console.error('Login error:', error);
+        showAuthMessage(friendlyAuthError(error));
+      } finally {
+        setButtonLoading(loginSubmit, false);
+      }
+    });
+  }
+
+  /* =======================================
+     RESEND VERIFICATION EMAIL
+  ======================================= */
+
+  if (resendVerificationButton) {
+    resendVerificationButton.addEventListener('click', async () => {
+      clearAuthMessage();
+
+      if (!pendingVerificationEmail) {
+        showAuthMessage('Please register again or enter your email address.');
+        return;
+      }
+
+      setButtonLoading(
+        resendVerificationButton,
+        true,
+        'Sending email...'
+      );
+
+      try {
+        const { error } = await supabase.auth.resend({
+          type: 'signup',
+          email: pendingVerificationEmail,
+          options: {
+            emailRedirectTo: SITE_URL
+          }
+        });
+
+        if (error) throw error;
+
+        showAuthMessage(
+          'Verification email sent. Please check your inbox and spam folder.',
+          true
+        );
+
+      } catch (error) {
+        console.error('Resend verification error:', error);
+        showAuthMessage(friendlyAuthError(error));
+      } finally {
+        setButtonLoading(resendVerificationButton, false);
+      }
+    });
+  }
+
+  /* =======================================
+     FORGOT PASSWORD
+  ======================================= */
+
+  if (forgotPasswordButton) {
+    forgotPasswordButton.addEventListener('click', async () => {
+      clearAuthMessage();
+
+      const email = $('#loginForm [name="email"]')?.value.trim();
+
+      if (!email) {
+        showAuthMessage('Enter your registered email address first.');
+        $('#loginForm [name="email"]')?.focus();
+        return;
+      }
+
+      setButtonLoading(
+        forgotPasswordButton,
+        true,
+        'Sending reset link...'
+      );
+
+      try {
+        const { error } =
+          await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: SITE_URL
+          });
+
+        if (error) throw error;
+
+        showAuthMessage(
+          'If an account exists for this email, a password reset link will be sent. Please check your inbox and spam folder.',
+          true
+        );
+
+      } catch (error) {
+        console.error('Password reset request error:', error);
+        showAuthMessage(friendlyAuthError(error));
+      } finally {
+        setButtonLoading(forgotPasswordButton, false);
+      }
+    });
+  }
+
+  /* =======================================
+     RESET PASSWORD
+  ======================================= */
+
+  if (resetPasswordForm) {
+    resetPasswordForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      clearAuthMessage();
+
+      const password =
+        $('#resetPasswordForm [name="password"]')?.value;
+
+      const confirmPassword =
+        $('#resetPasswordForm [name="confirmPassword"]')?.value;
+
+      if (!password || !confirmPassword) {
+        showAuthMessage('Enter and confirm your new password.');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAuthMessage('Passwords do not match.');
+        return;
+      }
+
+      if (password.length < 6) {
+        showAuthMessage('Password must contain at least 6 characters.');
+        return;
+      }
+
+      setButtonLoading(
+        resetPasswordSubmit,
+        true,
+        'Updating password...'
+      );
+
+      try {
+        const { data: sessionData, error: sessionError } =
+          await supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        if (!sessionData.session) {
+          throw new Error(
+            'Your reset link is invalid or expired. Request a new reset link.'
+          );
+        }
+
+        const { error } = await supabase.auth.updateUser({
+          password
+        });
+
+        if (error) throw error;
+
+        resetPasswordForm.reset();
+
+        await supabase.auth.signOut();
+
+        currentSession = null;
+        hideDashboard();
+
+        showLoginMode();
+
+        showAuthMessage(
+          'Password updated successfully. You can now log in with your new password.',
+          true
+        );
+
+      } catch (error) {
+        console.error('Password update error:', error);
+        showAuthMessage(friendlyAuthError(error));
+      } finally {
+        setButtonLoading(resetPasswordSubmit, false);
+      }
+    });
+  }
+
+  /* =======================================
+     DASHBOARD STYLES
+  ======================================= */
 
   const dashboardStyles = document.createElement('style');
 
   dashboardStyles.textContent = `
     #crackmodeDashboard {
       display: none;
-      padding: 45px 20px;
+      padding: 35px 0;
       background: #f5f7fb;
     }
 
-    #crackmodeDashboard .dashboard-inner {
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    #crackmodeDashboard .dashboard-heading {
-      margin-bottom: 25px;
-    }
-
-    #crackmodeDashboard .dashboard-heading h2 {
-      margin: 8px 0;
-      color: #17233b;
-    }
-
     #crackmodeDashboard .dashboard-card {
-      background: white;
+      background: #fff;
       padding: 25px;
-      border-radius: 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.05);
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.06);
     }
 
-    #crackmodeDashboard .dashboard-card h3 {
+    #crackmodeDashboard h2,
+    #crackmodeDashboard h3 {
       margin-top: 0;
-      color: #17233b;
     }
 
-    #crackmodeDashboard .dashboard-info {
-      margin: 12px 0;
-      color: #536078;
+    #crackmodeDashboard .dashboard-account {
       overflow-wrap: anywhere;
     }
 
-    #crackmodeDashboard .dashboard-info strong {
-      color: #17233b;
-    }
-
-    #crackmodeDashboard .dashboard-action {
-      margin-top: 12px;
-      padding: 11px 20px;
-      border: none;
+    #crackmodeDashboard .dashboard-button {
+      padding: 10px 18px;
+      border: 0;
       border-radius: 7px;
-      background: #172d55;
-      color: white;
       cursor: pointer;
-      font-weight: 700;
+      margin: 5px 5px 5px 0;
+      font-weight: 600;
     }
 
-    #crackmodeDashboard .dashboard-action:disabled {
-      opacity: .6;
-      cursor: wait;
+    #dashboardLogout {
+      background: #dc3545;
+      color: white;
     }
 
-    #crackmodeDashboard .dashboard-table-wrap {
-      width: 100%;
+    #refreshAdminStudents {
+      background: #172b4d;
+      color: white;
+    }
+
+    #crackmodeDashboard .table-scroll {
       overflow-x: auto;
     }
 
     #crackmodeDashboard table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 600px;
-      text-align: left;
+      min-width: 550px;
     }
 
     #crackmodeDashboard th,
     #crackmodeDashboard td {
-      padding: 13px;
+      padding: 12px;
+      text-align: left;
       border-bottom: 1px solid #e7eaf0;
-      font-size: 14px;
     }
 
     #crackmodeDashboard th {
-      background: #f5f7fb;
-      color: #17233b;
+      background: #f1f4f9;
     }
 
-    #crackmodeDashboard td {
-      color: #536078;
-    }
-
-    #crackmodeDashboard .dashboard-status {
-      color: #536078;
+    #crackmodeDashboard .admin-status {
       margin: 12px 0;
-      overflow-wrap: anywhere;
-    }
-
-    #crackmodeDashboard .dashboard-error {
-      color: #b42318;
     }
 
     #navLogout {
-      display: none;
-    }
-
-    @media(max-width:600px) {
-      #crackmodeDashboard {
-        padding: 30px 14px;
-      }
-
-      #crackmodeDashboard .dashboard-card {
-        padding: 18px;
-      }
+      cursor: pointer;
     }
   `;
 
   document.head.appendChild(dashboardStyles);
 
-  // =====================================
-  // DASHBOARD HTML
-  // =====================================
+  /* =======================================
+     CREATE DASHBOARD
+  ======================================= */
 
   const dashboard = document.createElement('section');
+
   dashboard.id = 'crackmodeDashboard';
 
   dashboard.innerHTML = `
-    <div class="dashboard-inner">
+    <div class="container">
 
-      <div class="dashboard-heading">
-        <div class="eyebrow">CRACKMODE STUDENT AREA</div>
-        <h2 id="dashboardWelcome">Welcome!</h2>
-        <p>Your CrackMode account dashboard.</p>
-      </div>
+      <div class="dashboard-card dashboard-account">
+        <h2>Student Dashboard</h2>
 
-      <div class="dashboard-card">
-        <h3>My account</h3>
-
-        <p class="dashboard-info">
-          <strong>Name:</strong>
-          <span id="dashboardName"></span>
+        <p>
+          Welcome, <strong id="dashboardStudentName">Student</strong>
         </p>
 
-        <p class="dashboard-info">
-          <strong>Email:</strong>
-          <span id="dashboardEmail"></span>
+        <p>
+          Email:
+          <strong id="dashboardStudentEmail"></strong>
         </p>
 
-        <button type="button" class="dashboard-action" id="dashboardLogout">
+        <button
+          type="button"
+          class="dashboard-button"
+          id="dashboardLogout">
           Logout
         </button>
       </div>
 
-      <div class="dashboard-card" id="adminDashboard" style="display:none;">
-        <h3>Admin dashboard</h3>
+      <div
+        class="dashboard-card"
+        id="adminDashboard"
+        style="display:none">
+
+        <h2>Admin Dashboard</h2>
+
         <p>Registered student accounts</p>
 
-        <p class="dashboard-status" id="adminStudentStatus">
+        <p id="adminStudentStatus" class="admin-status">
           Loading student accounts...
         </p>
 
-        <div class="dashboard-table-wrap">
+        <button
+          type="button"
+          class="dashboard-button"
+          id="refreshAdminStudents">
+          Refresh Students
+        </button>
+
+        <div class="table-scroll">
           <table>
             <thead>
               <tr>
                 <th>S.No.</th>
-                <th>Student name</th>
+                <th>Student Name</th>
                 <th>Email</th>
-                <th>Registration date</th>
+                <th>Registration Date</th>
               </tr>
             </thead>
-            <tbody id="adminStudentsBody"></tbody>
-          </table>
+
+            <tbody id="adminStudentsBody">
+              <tr>
+                <td colspan="4">Loading...</td>
+              </tr>
+            </tbody>
+                      </table>
         </div>
 
-        <button type="button" class="dashboard-action" id="refreshStudents">
-          Refresh student list
-        </button>
       </div>
-
     </div>
   `;
 
@@ -367,71 +835,39 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   if (siteHeader && mainElement) {
     siteHeader.insertAdjacentElement('afterend', dashboard);
+  } else {
+    document.body.prepend(dashboard);
   }
 
-  const adminDashboard = $('adminDashboard');
-  const adminStudentStatus = $('adminStudentStatus');
-  const adminStudentsBody = $('adminStudentsBody');
-  const refreshStudents = $('refreshStudents');
-
-  // =====================================
-  // NAVIGATION
-  // =====================================
-
-  const menuToggle = $('menuToggle');
-  const mainNav = $('mainNav');
-  const navLogin = document.querySelector('.nav-login');
-
-  let navLogout = document.createElement('button');
-  navLogout.type = 'button';
-  navLogout.id = 'navLogout';
-  navLogout.className = 'btn btn-outline nav-login';
-  navLogout.textContent = 'Logout';
-
-  if (mainNav && navLogin) {
-    navLogin.insertAdjacentElement('afterend', navLogout);
-  }
-
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('active');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // =====================================
-  // ADMIN STUDENT LIST
-  // =====================================
+  
+  /* =======================================
+     ADMIN STUDENT LIST
+  ======================================= */
 
   async function loadAdminStudents(forceRefresh = false) {
-    if (!currentSession?.user) return;
+    const adminDashboard = $('#adminDashboard');
+    const status = $('#adminStudentStatus');
+    const body = $('#adminStudentsBody');
+
+    if (!currentSession || !adminDashboard || !status || !body) {
+      return;
+    }
 
     const user = currentSession.user;
 
     if (user.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
-      adminDashboard.style.display = 'none';
+      hideElement(adminDashboard);
       return;
     }
 
-    if (adminLoadedUserId === user.id && !forceRefresh) return;
+    showElement(adminDashboard);
 
-    adminLoadedUserId = user.id;
-
-    adminStudentStatus.classList.remove('dashboard-error');
-    adminStudentStatus.textContent = 'Loading student accounts...';
-    adminStudentsBody.innerHTML = '';
-
-    if (refreshStudents) {
-      refreshStudents.disabled = true;
-      refreshStudents.textContent = 'Loading...';
+    if (!forceRefresh && adminLoadedUserId === user.id) {
+      return;
     }
+
+    status.textContent = 'Loading student accounts...';
+    body.innerHTML = '<tr><td colspan="4">Loading...</td></tr>';
 
     try {
       const { data, error } = await supabase.functions.invoke(
@@ -441,75 +877,49 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (error) throw error;
 
-      if (!data?.success) {
-        throw new Error(data?.error || 'Could not load student accounts.');
+      if (!data || data.success !== true) {
+        throw new Error(data?.error || 'Could not load students.');
       }
 
-      if (!Array.isArray(data.students)) {
-        throw new Error('Unexpected student-list response.');
-      }
-
-      if (currentSession?.user?.id !== user.id) return;
-
-      if (data.students.length === 0) {
-        adminStudentStatus.textContent = 'No student accounts found.';
+      if (!currentSession || currentSession.user.id !== user.id) {
         return;
       }
 
-      adminStudentStatus.textContent =
-        `Total registered students: ${data.total ?? data.students.length}`;
+      const students = Array.isArray(data.students) ? data.students : [];
 
-      adminStudentsBody.innerHTML = data.students.map((student, index) => {
-        const date = student.registeredAt
-          ? new Date(student.registeredAt).toLocaleDateString('en-IN')
-          : 'Not available';
-
-        return `
+      if (students.length === 0) {
+        body.innerHTML =
+          '<tr><td colspan="4">No student accounts found.</td></tr>';
+      } else {
+        body.innerHTML = students.map((student, index) => `
           <tr>
             <td>${index + 1}</td>
             <td>${escapeHTML(student.name || 'Not provided')}</td>
             <td>${escapeHTML(student.email || '')}</td>
-            <td>${escapeHTML(date)}</td>
+            <td>${escapeHTML(formatDate(student.registeredAt))}</td>
           </tr>
-        `;
-      }).join('');
+        `).join('');
+      }
+
+      status.textContent = `Total registered students: ${students.length}`;
+      adminLoadedUserId = user.id;
 
     } catch (error) {
       console.error('Admin student loading error:', error);
-      adminLoadedUserId = '';
 
-      adminStudentStatus.textContent =
-        error.message || 'Unable to load student accounts.';
+      status.textContent = error.message || 'Could not load students.';
 
-      adminStudentStatus.classList.add('dashboard-error');
-
-    } finally {
-      if (refreshStudents) {
-        refreshStudents.disabled = false;
-        refreshStudents.textContent = 'Refresh student list';
-      }
+      body.innerHTML =
+        '<tr><td colspan="4">Unable to load student accounts. Please refresh.</td></tr>';
     }
   }
 
-  // =====================================
-  // SHOW AND HIDE DASHBOARD
-  // =====================================
-
-  function hideDashboard() {
-    currentSession = null;
-    adminLoadedUserId = '';
-
-    dashboard.style.display = 'none';
-
-    if (navLogin) navLogin.textContent = 'Student Login';
-    if (navLogout) navLogout.style.display = 'none';
-  }
+  /* =======================================
+     SHOW STUDENT DASHBOARD
+  ======================================= */
 
   function showDashboard(session) {
-    if (!session?.user) {
-      hideDashboard();
-      return;
-    }
+    if (!session?.user) return;
 
     currentSession = session;
 
@@ -522,417 +932,160 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const email = user.email || '';
 
+    showElement(dashboard);
+
+    const nameElement = $('#dashboardStudentName');
+    const emailElement = $('#dashboardStudentEmail');
+
+    if (nameElement) nameElement.textContent = name;
+    if (emailElement) emailElement.textContent = email;
+
     const isAdmin =
       email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
-    dashboard.style.display = 'block';
-
-    $('dashboardWelcome').textContent = `Welcome, ${name}!`;
-    $('dashboardName').textContent = name;
-    $('dashboardEmail').textContent = email;
-
-    if (navLogin) navLogin.textContent = 'My Dashboard';
-    if (navLogout) navLogout.style.display = 'inline-block';
+    const adminDashboard = $('#adminDashboard');
 
     if (isAdmin) {
-      adminDashboard.style.display = 'block';
+      showElement(adminDashboard);
       loadAdminStudents();
     } else {
-      adminDashboard.style.display = 'none';
-      adminStudentsBody.innerHTML = '';
-      adminStudentStatus.textContent = '';
-      adminLoadedUserId = '';
-    }
-  }
-
-  // =====================================
-  // LOGOUT
-  // =====================================
-
-  async function logoutUser() {
-    try {
-      const { error } = await supabase.auth.signOut();
-      if (error) throw error;
-
-      hideDashboard();
-      closeModal(loginModal);
-      showToast('You have logged out successfully.');
-
-    } catch (error) {
-      console.error('Logout error:', error);
-      showToast(error.message || 'Logout failed.');
-    }
-  }
-
-  $('dashboardLogout').addEventListener('click', logoutUser);
-  navLogout.addEventListener('click', logoutUser);
-
-  if (refreshStudents) {
-    refreshStudents.addEventListener('click', () => {
-      loadAdminStudents(true);
-    });
-  }
-
-  // =====================================
-  // MODAL OPEN AND CLOSE
-  // =====================================
-
-  document.querySelectorAll('[data-open-modal]').forEach(button => {
-    button.addEventListener('click', event => {
-      event.preventDefault();
-
-      const modalId = button.dataset.openModal;
-
-      if (modalId === 'loginModal' && currentSession) {
-        dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        mainNav?.classList.remove('active');
-        return;
-      }
-
-      openModal($(modalId));
-
-      if (modalId === 'enrollModal') {
-        const course = button.dataset.course || '';
-        const courseInput = document.querySelector('#enrollForm input[name="course"]');
-
-        if (courseInput) courseInput.value = course;
-
-        if ($('courseName')) {
-          $('courseName').textContent = course
-            ? `Tell us how to contact you about ${course}.`
-            : 'Tell us how to contact you about this course.';
-        }
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-close-modal]').forEach(button => {
-    button.addEventListener('click', () => {
-      closeModal(button.closest('.modal-backdrop'));
-    });
-  });
-
-  document.querySelectorAll('.modal-backdrop').forEach(modal => {
-    modal.addEventListener('click', event => {
-      if (event.target === modal) closeModal(modal);
-    });
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      document.querySelectorAll('.modal-backdrop').forEach(closeModal);
-      mainNav?.classList.remove('active');
-      menuToggle?.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  // =====================================
-  // LOGIN / REGISTER FORM SWITCHING
-  // =====================================
-
-  function showLoginMode() {
-    loginForm.style.display = 'block';
-    registerForm.style.display = 'none';
-    resetPasswordForm.style.display = 'none';
-
-    $('forgotPassword').style.display = 'inline-block';
-    $('showRegister').style.display = 'inline-block';
-    $('showLogin').style.display = 'none';
-
-    authDescription.textContent = 'Login to your CrackMode student account.';
-    authSwitchText.textContent = 'New to CrackMode?';
-    $('loginTitle').textContent = 'Student login';
-
-    showAuthMessage('');
-  }
-
-  function showRegisterMode() {
-    loginForm.style.display = 'none';
-    registerForm.style.display = 'block';
-    resetPasswordForm.style.display = 'none';
-
-    $('forgotPassword').style.display = 'none';
-    $('showRegister').style.display = 'none';
-    $('showLogin').style.display = 'inline-block';
-
-    authDescription.textContent = 'Create your CrackMode student account.';
-    authSwitchText.textContent = 'Already registered?';
-    $('loginTitle').textContent = 'Create account';
-
-    showAuthMessage('');
-  }
-
-  function showResetMode() {
-    loginForm.style.display = 'none';
-    registerForm.style.display = 'none';
-    resetPasswordForm.style.display = 'block';
-
-    $('forgotPassword').style.display = 'none';
-    $('showRegister').style.display = 'none';
-    $('showLogin').style.display = 'inline-block';
-
-    authDescription.textContent = 'Enter and confirm your new password.';
-    authSwitchText.textContent = '';
-    $('loginTitle').textContent = 'Reset password';
-
-    showAuthMessage('');
-  }
-
-  $('showRegister').addEventListener('click', showRegisterMode);
-  $('showLogin').addEventListener('click', showLoginMode);
-
-  
-      
-  // =====================================
-  // STUDENT LOGIN
-  // =====================================
-
-  loginForm.addEventListener('submit', async event => {
-    event.preventDefault();
-
-    const button = $('loginSubmit');
-    const email = loginForm.elements.email.value.trim();
-    const password = loginForm.elements.password.value;
-
-    setButtonLoading(button, true, 'Login');
-    showAuthMessage('');
-
-    try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
-      if (error) throw error;
-
-      if (!data.session) {
-        throw new Error('Login session was not created. Please try again.');
-      }
-
-      showDashboard(data.session);
-      closeModal(loginModal);
-      loginForm.reset();
-
-      dashboard.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-
-      showToast('Login successful.');
-
-    } catch (error) {
-      console.error('Login error:', error);
-      showAuthMessage(error.message || 'Login failed. Please try again.');
-
-    } finally {
-      setButtonLoading(button, false, 'Login');
-    }
-  });
-
-  // =====================================
-  // STUDENT REGISTRATION
-  // =====================================
-
-  registerForm.addEventListener('submit', async event => {
-    event.preventDefault();
-
-    const button = $('registerSubmit');
-
-    const name = registerForm.elements.name.value.trim();
-    const email = registerForm.elements.email.value.trim();
-    const password = registerForm.elements.password.value;
-    const confirmPassword = registerForm.elements.confirmPassword.value;
-
-    if (password !== confirmPassword) {
-      showAuthMessage('Passwords do not match.');
-      return;
+      hideElement(adminDashboard);
     }
 
-    setButtonLoading(button, true, 'Create account');
-    showAuthMessage('');
+    const loginButton = $('.nav-login');
 
-    try {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: name },
-          emailRedirectTo: SITE_URL
-        }
-      });
-
-      if (error) throw error;
-
-      if (data.session) {
-        showDashboard(data.session);
-        closeModal(loginModal);
-        registerForm.reset();
-
+    if (loginButton) {
+      loginButton.textContent = 'My Dashboard';
+      loginButton.onclick = () => {
         dashboard.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
         });
+      };
+    }
 
-        showToast('Account created successfully.');
-      } else {
-        showAuthMessage(
-          'Registration successful. Please check your email and verify your account before logging in.'
-        );
+    showElement($('#navLogout'));
+  }
 
-        registerForm.reset();
+  /* =======================================
+     HIDE DASHBOARD
+  ======================================= */
 
-        $('resendVerification').style.display = 'inline-block';
-        $('resendVerification').dataset.email = email;
-      }
+  function hideDashboard() {
+    currentSession = null;
+    adminLoadedUserId = '';
+
+    hideElement(dashboard);
+
+    const loginButton = $('.nav-login');
+
+    if (loginButton) {
+      loginButton.textContent = 'Student Login';
+      loginButton.onclick = null;
+    }
+
+    hideElement($('#navLogout'));
+  }
+
+  /* =======================================
+     LOGOUT
+  ======================================= */
+
+  async function logoutUser() {
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) throw error;
+
+      hideDashboard();
+      closeAllModals();
+
+      showToast('You have logged out successfully.');
 
     } catch (error) {
-      console.error('Registration error:', error);
-      showAuthMessage(error.message || 'Registration failed.');
-
-    } finally {
-      setButtonLoading(button, false, 'Create account');
+      console.error('Logout error:', error);
+      showToast(friendlyAuthError(error));
     }
+  }
+
+  $('#dashboardLogout')?.addEventListener('click', logoutUser);
+
+  /* =======================================
+     NAVIGATION LOGOUT
+  ======================================= */
+
+  const navLogout = document.createElement('button');
+
+  navLogout.type = 'button';
+  navLogout.id = 'navLogout';
+  navLogout.className = 'btn btn-outline nav-login';
+  navLogout.textContent = 'Logout';
+
+  hideElement(navLogout);
+
+  $('#mainNav')?.appendChild(navLogout);
+
+  navLogout.addEventListener('click', logoutUser);
+
+  $('#refreshAdminStudents')?.addEventListener('click', () => {
+    adminLoadedUserId = '';
+    loadAdminStudents(true);
   });
 
-  // =====================================
-  // RESEND VERIFICATION EMAIL
-  // =====================================
+  /* =======================================
+     MOBILE NAVIGATION
+  ======================================= */
 
-  $('resendVerification').addEventListener('click', async () => {
-    const email =
-      $('resendVerification').dataset.email ||
-      loginForm.elements.email.value.trim();
+  const menuToggle = $('#menuToggle');
+  const mainNav = $('#mainNav');
 
-    if (!email) {
-      showAuthMessage('Enter your registered email address first.');
-      return;
-    }
+  if (menuToggle && mainNav) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('active');
 
-    try {
-      const { error } = await supabase.auth.resend({
-        type: 'signup',
-        email
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation' : 'Open navigation'
+      );
+
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    $$('a', mainNav).forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+        menuToggle.textContent = '☰';
       });
+    });
+  }
 
-      if (error) throw error;
-
-      showAuthMessage(
-        'Verification email sent. Please check your inbox.'
-      );
-
-    } catch (error) {
-      console.error('Resend verification error:', error);
-      showAuthMessage(
-        error.message || 'Could not resend verification email.'
-      );
-    }
-  });
-
-  // =====================================
-  // FORGOT PASSWORD
-  // =====================================
-
-  $('forgotPassword').addEventListener('click', async () => {
-    const email = loginForm.elements.email.value.trim();
-
-    if (!email) {
-      showAuthMessage(
-        'Enter your email address in the login form first.'
-      );
-      return;
-    }
-
-    try {
-      const { error } = await supabase.auth.resetPasswordForEmail(
-        email,
-        {
-          redirectTo: SITE_URL
-        }
-      );
-
-      if (error) throw error;
-
-      showAuthMessage(
-        'Password reset email sent. Please check your inbox.'
-      );
-
-    } catch (error) {
-      console.error('Password reset request error:', error);
-      showAuthMessage(
-        error.message || 'Could not send password reset email.'
-      );
-    }
-  });
-
-  // =====================================
-  // SAVE NEW PASSWORD
-  // =====================================
-
-  resetPasswordForm.addEventListener('submit', async event => {
-    event.preventDefault();
-
-    const button = $('resetPasswordSubmit');
-
-    const password = resetPasswordForm.elements.password.value;
-    const confirmPassword =
-      resetPasswordForm.elements.confirmPassword.value;
-
-    if (password !== confirmPassword) {
-      showAuthMessage('Passwords do not match.');
-      return;
-    }
-
-    setButtonLoading(button, true, 'Save new password');
-
-    try {
-      const { error } = await supabase.auth.updateUser({
-        password
-      });
-
-      if (error) throw error;
-
-      resetPasswordForm.reset();
-      showLoginMode();
-
-      showAuthMessage(
-        'Password updated successfully. Please log in.'
-      );
-
-    } catch (error) {
-      console.error('Update password error:', error);
-      showAuthMessage(
-        error.message || 'Could not update password.'
-      );
-
-    } finally {
-      setButtonLoading(button, false, 'Save new password');
-    }
-  });
-
-  // =====================================
-  // AUTHENTICATION STATE
-  // =====================================
+  /* =======================================
+     AUTH STATE LISTENER
+  ======================================= */
 
   supabase.auth.onAuthStateChange((event, session) => {
     setTimeout(() => {
+      if (event === 'PASSWORD_RECOVERY') {
+        openModal(loginModal);
+        showResetMode();
+        showAuthMessage('Enter your new password.');
+        return;
+      }
+
       if (session) {
         showDashboard(session);
       } else {
         hideDashboard();
       }
-
-      if (event === 'PASSWORD_RECOVERY') {
-        openModal(loginModal);
-        showResetMode();
-
-        showAuthMessage('Enter your new password.');
-      }
     }, 0);
   });
 
-  // =====================================
-  // RESTORE EXISTING LOGIN SESSION
-  // =====================================
+  /* =======================================
+     RESTORE EXISTING LOGIN SESSION
+  ======================================= */
 
   try {
     const { data, error } = await supabase.auth.getSession();
@@ -950,34 +1103,152 @@ document.addEventListener('DOMContentLoaded', async () => {
     hideDashboard();
   }
 
-  // =====================================
-  // JOB FILTERS
-  // =====================================
+  /* =======================================
+     JOB FILTERS
+  ======================================= */
 
-  document.querySelectorAll('.filter').forEach(button => {
+  const filterButtons = $$('.filter');
+
+  filterButtons.forEach(button => {
     button.addEventListener('click', () => {
-      document.querySelectorAll('.filter').forEach(filter => {
-        filter.classList.remove('active');
-      });
+      filterButtons.forEach(item => item.classList.remove('active'));
 
       button.classList.add('active');
 
-      applyJobFilter(button.dataset.filter || 'all');
+      const filter = button.dataset.filter || 'all';
+
+      $$('#jobGrid .job-card').forEach(card => {
+        const category = (card.dataset.category || '').toLowerCase();
+
+        const matches =
+          filter === 'all' ||
+          category.includes(filter.toLowerCase());
+
+        card.style.display = matches ? '' : 'none';
+      });
     });
   });
 
-  // =====================================
-  // COURSE ENQUIRY FORM
-  // =====================================
+  /* =======================================
+     LOAD JOBS FROM SUPABASE
+  ======================================= */
 
-  const enrollForm = $('enrollForm');
+  async function loadJobs() {
+    const jobGrid = $('#jobGrid');
+
+    if (!jobGrid) return;
+
+    jobGrid.innerHTML = '<p>Loading government jobs...</p>';
+
+    try {
+      const { data, error } = await supabase
+        .from('Jobs')
+        .select('*');
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        jobGrid.innerHTML =
+          '<p>No published jobs are available right now.</p>';
+        return;
+      }
+
+      jobGrid.innerHTML = data.map(job => {
+        const title = getValue(job, [
+          'title', 'Title', 'job_title', 'JobTitle', 'name'
+        ], 'Government Job');
+
+        const organization = getValue(job, [
+          'organization', 'Organization', 'department',
+          'Department', 'company', 'Company'
+        ], '');
+
+        const location = getValue(job, [
+          'location', 'Location', 'state', 'State'
+        ], '');
+
+        const qualification = getValue(job, [
+          'qualification', 'Qualification', 'education',
+          'Education'
+        ], '');
+
+        const lastDate = getValue(job, [
+          'last_date', 'LastDate', 'lastDate',
+          'application_deadline', 'deadline'
+        ], '');
+
+        const description = getValue(job, [
+          'description', 'Description', 'details', 'Details'
+        ], '');
+
+        const link = getValue(job, [
+          'application_url', 'ApplicationURL',
+          'apply_link', 'ApplyLink', 'url', 'URL'
+        ], '');
+
+        const category = getValue(job, [
+          'category', 'Category', 'job_type', 'JobType',
+          'state', 'State'
+        ], '');
+
+        return `
+          <article class="job-card"
+            data-category="${escapeHTML(category)}">
+
+            <div class="job-card-content">
+              <h3>${escapeHTML(title)}</h3>
+
+              ${organization ? `<p><strong>Organization:</strong> ${escapeHTML(organization)}</p>` : ''}
+
+              ${location ? `<p><strong>Location:</strong> ${escapeHTML(location)}</p>` : ''}
+
+              ${qualification ? `<p><strong>Qualification:</strong> ${escapeHTML(qualification)}</p>` : ''}
+
+              ${lastDate ? `<p><strong>Last Date:</strong> ${escapeHTML(lastDate)}</p>` : ''}
+
+              ${description ? `<p>${escapeHTML(description)}</p>` : ''}
+
+              ${link ? `
+                <a class="btn btn-primary"
+                  href="${safeURL(link)}"
+                  target="_blank"
+                  rel="noopener noreferrer">
+                  Apply Now
+                </a>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+    } catch (error) {
+      console.error('Job loading error:', error);
+
+      jobGrid.innerHTML =
+        '<p>Unable to load jobs right now. Please try again later.</p>';
+    }
+  }
+
+  /* =======================================
+     COURSE ENQUIRY FORM
+  ======================================= */
+
+  const enrollForm = $('#enrollForm');
 
   if (enrollForm) {
     enrollForm.addEventListener('submit', event => {
       event.preventDefault();
 
+      const name = $('#enrollForm [name="name"]')?.value.trim();
+      const contact = $('#enrollForm [name="contact"]')?.value.trim();
+
+      if (!name || !contact) {
+        showToast('Please fill in all enquiry fields.');
+        return;
+      }
+
       showToast(
-        'Enquiry form is a demo. Connect a backend to receive enquiries.'
+        'Enquiry form is currently a demo. Online submission is not connected yet.'
       );
 
       enrollForm.reset();
@@ -985,37 +1256,56 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // =====================================
-  // CONTACT FORM
-  // =====================================
+  /* =======================================
+     COURSE BUTTONS
+  ======================================= */
 
-  const contactForm = $('contactForm');
+  $$('[data-course]').forEach(button => {
+    button.addEventListener('click', () => {
+      const course = button.dataset.course || '';
+
+      const courseName = $('#courseName');
+      const courseInput = $('#enrollForm [name="course"]');
+
+      if (courseName) courseName.textContent = course;
+      if (courseInput) courseInput.value = course;
+
+      openModal(enrollModal);
+    });
+  });
+
+  /* =======================================
+     CONTACT FORM
+  ======================================= */
+
+  const contactForm = $('#contactForm');
 
   if (contactForm) {
     contactForm.addEventListener('submit', event => {
       event.preventDefault();
 
       showToast(
-        'Contact form is a demo. Connect an email or form service to receive messages.'
+        'Contact form is currently a demo. Online submission is not connected yet.'
       );
 
       contactForm.reset();
     });
   }
 
-  // =====================================
-  // FOOTER YEAR
-  // =====================================
+  /* =======================================
+     FOOTER YEAR
+  ======================================= */
 
-  if ($('year')) {
-    $('year').textContent = new Date().getFullYear();
+  const yearElement = $('#year');
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
   }
 
-  // =====================================
-  // INITIAL LOAD
-  // =====================================
+  /* =======================================
+     INITIALIZE JOBS
+  ======================================= */
 
   await loadJobs();
 
 });
-  
