@@ -914,13 +914,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  
+
+     
   /* =======================================
      SHOW STUDENT DASHBOARD
   ======================================= */
 
   function showDashboard(session) {
-    if (!session?.user) return;
+    if (!session || !session.user) return;
 
     currentSession = session;
 
@@ -933,14 +934,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const email = user.email || '';
 
+    // Show student dashboard
     showElement(dashboard);
 
+    // Display student details
     const nameElement = $('#dashboardStudentName');
     const emailElement = $('#dashboardStudentEmail');
 
-    if (nameElement) nameElement.textContent = name;
-    if (emailElement) emailElement.textContent = email;
+    if (nameElement) {
+      nameElement.textContent = name;
+    }
 
+    if (emailElement) {
+      emailElement.textContent = email;
+    }
+
+    // Check admin account
     const isAdmin =
       email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
@@ -953,18 +962,24 @@ document.addEventListener('DOMContentLoaded', async () => {
       hideElement(adminDashboard);
     }
 
-    const loginButton = $('.nav-login');
+    // Select the Student Login button
+    const loginButton = document.querySelector(
+      '#mainNav button.nav-login'
+    );
 
     if (loginButton) {
       loginButton.textContent = 'My Dashboard';
+
       loginButton.removeAttribute('data-open-modal');
 
       loginButton.onclick = function(event) {
         event.preventDefault();
-        event.stopImmediatePropagation();
+        event.stopPropagation();
 
+        // Keep dashboard visible
         showElement(dashboard);
 
+        // Scroll to dashboard
         dashboard.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
@@ -972,8 +987,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       };
     }
 
+    // Show logout button
     showElement($('#navLogout'));
   }
+
 
   /* =======================================
      HIDE DASHBOARD
@@ -983,16 +1000,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     currentSession = null;
     adminLoadedUserId = '';
 
+    // Hide dashboard
     hideElement(dashboard);
 
-    const loginButton = $('.nav-login');
+    // Restore Student Login button
+    const loginButton = document.querySelector(
+      '#mainNav button.nav-login'
+    );
 
     if (loginButton) {
       loginButton.textContent = 'Student Login';
-      loginButton.setAttribute('data-open-modal', 'loginModal');
+
+      loginButton.setAttribute(
+        'data-open-modal',
+        'loginModal'
+      );
+
       loginButton.onclick = null;
     }
 
+    // Hide logout button
     hideElement($('#navLogout'));
   }
 
@@ -1014,8 +1041,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     } catch (error) {
       console.error('Logout error:', error);
-      showToast(friendlyAuthError(error));
-    }
+
   }
 
   $('#dashboardLogout')?.addEventListener('click', logoutUser);
