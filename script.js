@@ -954,15 +954,22 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const loginButton = $('.nav-login');
 
-    if (loginButton) {
-      loginButton.textContent = 'My Dashboard';
-      loginButton.onclick = () => {
-        dashboard.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      };
-    }
+if (loginButton) {
+  loginButton.textContent = 'My Dashboard';
+  loginButton.removeAttribute('data-open-modal');
+
+  loginButton.onclick = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    closeAllModals();
+
+    dashboard.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  };
+}
 
     showElement($('#navLogout'));
   }
