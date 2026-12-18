@@ -246,24 +246,60 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="./script.js"></script>
 
-  <script>
-    (function () {
-      const menuButton = document.getElementById('menuToggle');
-      const mainNav = document.getElementById('mainNav');
+  
+<script>
+document.addEventListener('DOMContentLoaded', function () {
 
-      if (!menuButton || !mainNav) {
-        console.error('CrackMode menu elements not found.');
-        return;
+  // MOBILE MENU
+  const menuButton = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (menuButton && mainNav) {
+    menuButton.addEventListener('click', function () {
+      const isOpen = mainNav.classList.toggle('active');
+      menuButton.textContent = isOpen ? '✕' : '☰';
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  // STUDENT LOGIN
+  const loginButton = document.querySelector(
+    '[data-open-modal="loginModal"]'
+  );
+
+  const loginModal = document.getElementById('loginModal');
+
+  if (loginButton && loginModal) {
+    loginButton.addEventListener('click', function () {
+      loginModal.classList.add('active');
+      loginModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  // CLOSE LOGIN MODAL
+  if (loginModal) {
+    const closeButton = loginModal.querySelector('[data-close-modal]');
+
+    if (closeButton) {
+      closeButton.addEventListener('click', function () {
+        loginModal.classList.remove('active');
+        loginModal.style.display = 'none';
+        document.body.style.overflow = '';
+      });
+    }
+
+    loginModal.addEventListener('click', function (event) {
+      if (event.target === loginModal) {
+        loginModal.classList.remove('active');
+        loginModal.style.display = 'none';
+        document.body.style.overflow = '';
       }
+    });
+  }
 
-      menuButton.onclick = function () {
-        const isOpen = mainNav.classList.toggle('active');
-
-        menuButton.textContent = isOpen ? '✕' : '☰';
-        menuButton.setAttribute('aria-expanded', String(isOpen));
-      };
-    })();
-  </script>
+});
+</script>
 </body>
 </html>
 </body>
