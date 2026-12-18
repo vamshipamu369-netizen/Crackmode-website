@@ -792,6 +792,183 @@ function escapeHTML(value) {
   });
 }
 
+
+
 // =====================================
 // SAFE URL HELPER
-// ===============================
+// =====================================
+
+function safeURL(value) {
+  if (!value) return '';
+
+  try {
+    const url = new URL(String(value).trim());
+
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+      return url.href;
+    }
+
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+// =====================================
+// JOB DATA HELPERS
+// =====================================
+
+function getJobValue(job, possibleNames) {
+  for (const name of possibleNames) {
+    if (
+      job[name] !== undefined &&
+      job[name] !== null &&
+      String(job[name]).trim() !== ''
+    ) {
+      return job[name];
+    }
+  }
+
+  return '';
+}
+
+// =====================================
+// LOAD JOBS FROM SUPABASE
+// =====================================
+
+async function loadJobs() {
+  const jobGrid = document.getElementById('jobGrid');
+
+  if (!jobGrid) {
+    console.error('Job grid not found. Check the HTML ID: jobGrid.');
+    return;
+  }
+
+  jobGrid.innerHTML = '<p>Loading job notifications...</p>';
+
+  try {
+    const { data, error } = await supabase
+      .from('Jobs')
+      .select('*');
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data || data.length === 0) {
+      jobGrid.innerHTML =
+        '<p>No job notifications are currently available.</p>';
+      return;
+    }
+
+    jobGrid.innerHTML = data.map(job => {
+      const title = getJobValue(job, [
+        'Title', 'title', 'Job Title', 'job_title', 'name'
+      ]);
+
+      const department = getJobValue(job, [
+        'Department', 'department', 'Organization', 'organization'
+      ]);
+
+      const location = getJobValue(job, [
+        'Location', 'location'
+      ]);
+
+      const qualification = getJobValue(job, [
+        'Qualification', 'qualification', 'Eligibility', 'eligibility'
+      ]);
+
+      const vacancies = getJobValue(job, [
+        'Vacancies', 'vacancies', 'Posts', 'posts'
+      ]);
+
+      const lastDate = getJobValue(job, [
+        'Application end', 'application_end',
+        'Last Date', 'last_date', 'Deadline', 'deadline'
+      ]);
+
+      const categoryValue = getJobValue(job, [
+        'Category', 'category'
+      ]);
+
+      const categoryText = String(categoryValue).toLowerCase();
+
+      const category = categoryText.includes('central')
+        ? 'central'
+        : 'telangana';
+
+      const notificationURL = safeURL(getJobValue(job, [
+        'Notification url', 'notification_url',
+        'Notification URL', 'notification_link'
+      ]));
+
+      const applyURL = safeURL(getJobValue(job, [
+        'Apply url', 'apply_url',
+        'Apply URL', 'apply_link'
+      ]));
+
+      return `
+        <article class="job-card" data-category="${category}">
+          <h3>${escapeHTML(title || 'Job Notification')}</h3>
+
+          <p class="job-org">
+            ${escapeHTML(department || 'Department not specified')}
+          </p>
+
+          <p>
+            Location: ${escapeHTML(location || 'Not specified')}
+          </p>
+
+          <p>
+            Qualification:
+            ${escapeHTML(qualification || 'Check official notification')}
+          </p>
+
+          <p>
+            Vacancies: ${escapeHTML(vacancies || 'Not specified')}
+          </p>
+
+          <p>
+            Last date: ${escapeHTML(lastDate || 'Check notification')}
+          </p>
+
+          ${
+            notificationURL
+              ? `<a href="${escapeHTML(notificationURL)}"
+                   target="_blank"
+                   rel="noopener noreferrer">Official Notification</a>`
+              : ''
+          }
+
+          ${
+            applyURL
+              ? `<a href="${escapeHTML(applyURL)}"
+                   target="_blank"
+                   rel="noopener noreferrer">Apply Online</a>`
+              : ''
+          }
+        </article>
+      `;
+    }).join('');
+
+    // Apply the currently selected filter after loading jobs.
+    const activeFilter = document.querySelector('.filter.active');
+    const selectedCategory = activeFilter?.dataset.filter || 'all';
+
+    document.querySelectorAll('.job-card').forEach(card => {
+      card.style.display =
+        selectedCategory === 'all' ||
+        card.dataset.category === selectedCategory
+          ? ''
+          : 'none';
+    });
+
+  } catch (error) {
+    console.error('Job loading error:', error);
+
+    jobGrid.innerHTML = `
+      <p>Unable to load job notifications.
+      Please refresh the page and try again.</p>
+    `;
+  }
+}
