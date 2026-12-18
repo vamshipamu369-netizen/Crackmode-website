@@ -914,6 +914,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
+  
   /* =======================================
      SHOW STUDENT DASHBOARD
   ======================================= */
@@ -954,26 +955,25 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const loginButton = $('.nav-login');
 
-if (loginButton) {
-  loginButton.textContent = 'My Dashboard';
-  loginButton.removeAttribute('data-open-modal');
+    if (loginButton) {
+      loginButton.textContent = 'My Dashboard';
+      loginButton.removeAttribute('data-open-modal');
 
-  loginButton.onclick = function(event) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
+      loginButton.onclick = function(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
 
-    const dashboardElement = document.getElementById('crackmodeDashboard');
+        showElement(dashboard);
 
-    if (dashboardElement) {
-      dashboardElement.style.display = 'block';
-
-      dashboardElement.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+        dashboard.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      };
     }
-  };
-}
+
+    showElement($('#navLogout'));
+  }
 
   /* =======================================
      HIDE DASHBOARD
@@ -987,14 +987,15 @@ if (loginButton) {
 
     const loginButton = $('.nav-login');
 
-if (loginButton) {
-  loginButton.textContent = 'Student Login';
-  loginButton.setAttribute('data-open-modal', 'loginModal');
-  loginButton.onclick = null;
-}
+    if (loginButton) {
+      loginButton.textContent = 'Student Login';
+      loginButton.setAttribute('data-open-modal', 'loginModal');
+      loginButton.onclick = null;
+    }
 
     hideElement($('#navLogout'));
   }
+
 
   /* =======================================
      LOGOUT
