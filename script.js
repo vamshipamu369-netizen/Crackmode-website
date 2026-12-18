@@ -1042,35 +1042,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadAdminStudents(true);
   });
 
-  /* =======================================
-     MOBILE NAVIGATION
-  ======================================= */
+  // MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
 
-  const menuToggle = $('#menuToggle');
-  const mainNav = $('#mainNav');
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener('click', function () {
+    const isOpen = mainNav.classList.toggle('active');
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('active');
+    menuToggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+  });
 
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute(
-        'aria-label',
-        isOpen ? 'Close navigation' : 'Open navigation'
-      );
-
-      menuToggle.textContent = isOpen ? '✕' : '☰';
+  mainNav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mainNav.classList.remove('active');
+      menuToggle.setAttribute('aria-expanded', 'false');
     });
-
-    $$('a', mainNav).forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-        menuToggle.textContent = '☰';
-      });
-    });
-  }
+  });
+}
 
   /* =======================================
      AUTH STATE LISTENER
