@@ -245,5 +245,25 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="./script.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+  const menuButton = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+
+  if (!menuButton || !mainNav) {
+    console.error('Menu button or navigation not found.');
+    return;
+  }
+
+  menuButton.addEventListener('click', function () {
+    mainNav.classList.toggle('active');
+
+    const isOpen = mainNav.classList.contains('active');
+
+    menuButton.textContent = isOpen ? '✕' : '☰';
+    menuButton.setAttribute('aria-expanded', String(isOpen));
+  });
+});
+  </script>
 </body>
 </html>
