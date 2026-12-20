@@ -967,7 +967,7 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  showElement(dashboard);
+  dashboard.style.display = 'block';
 
   const nameElement = $('#dashboardStudentName');
   const emailElement = $('#dashboardStudentEmail');
