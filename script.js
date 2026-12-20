@@ -960,6 +960,12 @@ function showDashboard(session) {
 
   const user = session.user;
 
+function showDashboard(session) {
+  if (!session || !session.user) return;
+
+  currentSession = session;
+
+  const user = session.user;
   const name =
     user.user_metadata?.full_name ||
     user.user_metadata?.name ||
@@ -968,17 +974,10 @@ function showDashboard(session) {
   const email = user.email || '';
 
   dashboard.style.display = 'block';
+  mainElement.style.display = 'none';
 
-  const nameElement = $('#dashboardStudentName');
-  const emailElement = $('#dashboardStudentEmail');
-
-  if (nameElement) {
-    nameElement.textContent = name;
-  }
-
-  if (emailElement) {
-    emailElement.textContent = email;
-  }
+  $('#dashboardStudentName').textContent = name;
+  $('#dashboardStudentEmail').textContent = email;
 
   const isAdmin =
     email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -992,9 +991,7 @@ function showDashboard(session) {
     hideElement(adminDashboard);
   }
 
-  const loginButton = document.querySelector(
-    '#mainNav button.nav-login'
-  );
+  const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
     loginButton.textContent = 'My Dashboard';
@@ -1002,7 +999,6 @@ function showDashboard(session) {
 
   showElement($('#navLogout'));
 }
-   
    
 
 
@@ -1014,11 +1010,10 @@ function hideDashboard() {
   currentSession = null;
   adminLoadedUserId = '';
 
-  hideElement(dashboard);
+  dashboard.style.display = 'none';
+  mainElement.style.display = '';
 
-  const loginButton = document.querySelector(
-    '#mainNav button.nav-login'
-  );
+  const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
     loginButton.textContent = 'Student Login';
@@ -1026,6 +1021,7 @@ function hideDashboard() {
 
   hideElement($('#navLogout'));
 }
+   
    
 
 
