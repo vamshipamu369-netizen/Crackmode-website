@@ -959,13 +959,6 @@ function showDashboard(session) {
   currentSession = session;
 
   const user = session.user;
-
-function showDashboard(session) {
-  if (!session || !session.user) return;
-
-  currentSession = session;
-
-  const user = session.user;
   const name =
     user.user_metadata?.full_name ||
     user.user_metadata?.name ||
