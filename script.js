@@ -205,21 +205,48 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   
-  $$('[data-open-modal]').forEach(button => {
-    button.addEventListener('click', () => {
-      const modalId = button.dataset.openModal;
+// OPEN MODALS EXCEPT THE NAVIGATION LOGIN BUTTON
+$$('[data-open-modal]:not(.nav-login)').forEach(button => {
+  button.addEventListener('click', () => {
+    const modalId = button.dataset.openModal;
+    if (!modalId) return;
 
-      if (!modalId) return;
+    const modal = document.getElementById(modalId);
 
-      const modal = document.getElementById(modalId);
+    if (modalId === 'loginModal') {
+      showLoginMode();
+    }
 
-      if (modalId === 'loginModal') {
-        showLoginMode();
-      }
-
-      openModal(modal);
-    });
+    openModal(modal);
   });
+});
+
+// NAVIGATION LOGIN / MY DASHBOARD BUTTON
+const navLoginButton = document.querySelector(
+  '#mainNav button.nav-login'
+);
+
+if (navLoginButton) {
+  navLoginButton.addEventListener('click', event => {
+    event.preventDefault();
+
+    if (currentSession && currentSession.user) {
+      showElement(dashboard);
+
+      dashboard.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+      mainNav?.classList.remove('active');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+    } else {
+      showLoginMode();
+      openModal(loginModal);
+    }
+  });
+}
+   
    
 
   $$('[data-close-modal]').forEach(button => {
@@ -940,10 +967,8 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  // Show dashboard
   showElement(dashboard);
 
-  // Display student details
   const nameElement = $('#dashboardStudentName');
   const emailElement = $('#dashboardStudentEmail');
 
@@ -955,7 +980,6 @@ function showDashboard(session) {
     emailElement.textContent = email;
   }
 
-  // Check admin account
   const isAdmin =
     email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
@@ -968,64 +992,41 @@ function showDashboard(session) {
     hideElement(adminDashboard);
   }
 
-  // Update navigation button
   const loginButton = document.querySelector(
     '#mainNav button.nav-login'
   );
 
   if (loginButton) {
     loginButton.textContent = 'My Dashboard';
-    loginButton.removeAttribute('data-open-modal');
-
-    loginButton.onclick = function(event) {
-      event.preventDefault();
-      event.stopPropagation();
-
-      showElement(dashboard);
-
-      dashboard.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    };
   }
 
-  // Show logout button
   showElement($('#navLogout'));
 }
    
+   
 
 
-  /* =======================================
-     HIDE DASHBOARD
-  ======================================= */
+/* =======================================
+   HIDE DASHBOARD
+======================================= */
 
-  function hideDashboard() {
-    currentSession = null;
-    adminLoadedUserId = '';
+function hideDashboard() {
+  currentSession = null;
+  adminLoadedUserId = '';
 
-    // Hide dashboard
-    hideElement(dashboard);
+  hideElement(dashboard);
 
-    // Restore Student Login button
-    const loginButton = document.querySelector(
-      '#mainNav button.nav-login'
-    );
+  const loginButton = document.querySelector(
+    '#mainNav button.nav-login'
+  );
 
-    if (loginButton) {
-      loginButton.textContent = 'Student Login';
-
-      loginButton.setAttribute(
-        'data-open-modal',
-        'loginModal'
-      );
-
-      loginButton.onclick = null;
-    }
-
-    // Hide logout button
-    hideElement($('#navLogout'));
+  if (loginButton) {
+    loginButton.textContent = 'Student Login';
   }
+
+  hideElement($('#navLogout'));
+}
+   
 
 
 
