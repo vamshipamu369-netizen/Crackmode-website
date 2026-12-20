@@ -921,80 +921,79 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
      
-  /* =======================================
-     SHOW STUDENT DASHBOARD
-  ======================================= */
+  
+/* =======================================
+   SHOW STUDENT DASHBOARD
+======================================= */
 
-  function showDashboard(session) {
-    if (!session || !session.user) return;
+function showDashboard(session) {
+  if (!session || !session.user) return;
 
-    currentSession = session;
+  currentSession = session;
 
-    const user = session.user;
+  const user = session.user;
 
-    const name =
-      user.user_metadata?.full_name ||
-      user.user_metadata?.name ||
-      'Student';
+  const name =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    'Student';
 
-    const email = user.email || '';
+  const email = user.email || '';
 
-    // Show student dashboard
-    showElement(dashboard);
+  // Show dashboard
+  showElement(dashboard);
 
-    // Display student details
-    const nameElement = $('#dashboardStudentName');
-    const emailElement = $('#dashboardStudentEmail');
+  // Display student details
+  const nameElement = $('#dashboardStudentName');
+  const emailElement = $('#dashboardStudentEmail');
 
-    if (nameElement) {
-      nameElement.textContent = name;
-    }
-
-    if (emailElement) {
-      emailElement.textContent = email;
-    }
-
-    // Check admin account
-    const isAdmin =
-      email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
-
-    const adminDashboard = $('#adminDashboard');
-
-    if (isAdmin) {
-      showElement(adminDashboard);
-      loadAdminStudents();
-    } else {
-      hideElement(adminDashboard);
-    }
-
-    // Select the Student Login button
-    const loginButton = document.querySelector(
-      '#mainNav button.nav-login'
-    );
-
-    if (loginButton) {
-      loginButton.textContent = 'My Dashboard';
-
-      loginButton.removeAttribute('data-open-modal');
-
-      loginButton.onclick = function(event) {
-        event.preventDefault();
-        event.stopPropagation();
-
-        // Keep dashboard visible
-        showElement(dashboard);
-
-        // Scroll to dashboard
-        dashboard.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      };
-    }
-
-    // Show logout button
-    showElement($('#navLogout'));
+  if (nameElement) {
+    nameElement.textContent = name;
   }
+
+  if (emailElement) {
+    emailElement.textContent = email;
+  }
+
+  // Check admin account
+  const isAdmin =
+    email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+
+  const adminDashboard = $('#adminDashboard');
+
+  if (isAdmin) {
+    showElement(adminDashboard);
+    loadAdminStudents();
+  } else {
+    hideElement(adminDashboard);
+  }
+
+  // Update navigation button
+  const loginButton = document.querySelector(
+    '#mainNav button.nav-login'
+  );
+
+  if (loginButton) {
+    loginButton.textContent = 'My Dashboard';
+    loginButton.removeAttribute('data-open-modal');
+
+    loginButton.onclick = function(event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      showElement(dashboard);
+
+      dashboard.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    };
+  }
+
+  // Show logout button
+  showElement($('#navLogout'));
+}
+   
 
 
   /* =======================================
