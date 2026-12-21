@@ -222,6 +222,7 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
 });
 
 
+
 /* =======================================
    NAVIGATION LOGIN / MY DASHBOARD BUTTON
 ======================================= */
@@ -231,29 +232,37 @@ const navLoginButton = document.querySelector(
 );
 
 if (navLoginButton) {
-  navLoginButton.addEventListener('click', function (event) {
+  navLoginButton.addEventListener('click', async event => {
     event.preventDefault();
     event.stopPropagation();
 
-    if (currentSession && currentSession.user) {
-      showDashboard(currentSession);
+    try {
+      const { data, error } = await supabase.auth.getSession();
 
-      const dashboardElement = document.getElementById(
-        'crackmodeDashboard'
-      );
+      if (error) throw error;
 
-      if (dashboardElement) {
-        dashboardElement.scrollIntoView({
+      if (data.session && data.session.user) {
+        showDashboard(data.session);
+
+        navLoginButton.textContent = 'My Dashboard';
+        navLoginButton.removeAttribute('data-open-modal');
+
+        dashboard.scrollIntoView({
           behavior: 'smooth',
           block: 'start'
         });
+      } else {
+        currentSession = null;
+        showLoginMode();
+        openModal(loginModal);
       }
-    } else {
-      showLoginMode();
-      openModal(loginModal);
+    } catch (error) {
+      console.error('Dashboard navigation error:', error);
+      showToast('Unable to open dashboard. Please try again.');
     }
   });
 }
+
    
   /* =======================================
      AUTHENTICATION MODES
