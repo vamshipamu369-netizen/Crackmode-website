@@ -83,6 +83,22 @@ function hideElement(element) {
 
 document.addEventListener('DOMContentLoaded', async () => {
 
+     /* MOBILE MENU */
+  const mobileMenuToggle = document.getElementById('menuToggle');
+  const mobileMainNav = document.getElementById('mainNav');
+
+  if (mobileMenuToggle && mobileMainNav) {
+    mobileMenuToggle.addEventListener('click', () => {
+      const isOpen = mobileMainNav.classList.toggle('active');
+
+      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+      mobileMenuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation' : 'Open navigation'
+      );
+    });
+  }
+
   /* =======================================
      ELEMENT REFERENCES
   ======================================= */
@@ -1099,37 +1115,6 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     loadAdminStudents(true);
   });
 
-/* =======================================
-   MOBILE NAVIGATION
-======================================= */
-
-const mobileMenuToggle = document.getElementById('menuToggle');
-const mobileMainNav = document.getElementById('mainNav');
-
-if (mobileMenuToggle && mobileMainNav) {
-  mobileMenuToggle.addEventListener('click', () => {
-    const isOpen = mobileMainNav.classList.toggle('active');
-
-    mobileMenuToggle.setAttribute(
-      'aria-expanded',
-      String(isOpen)
-    );
-
-    mobileMenuToggle.setAttribute(
-      'aria-label',
-      isOpen ? 'Close navigation' : 'Open navigation'
-    );
-  });
-
-  mobileMainNav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMainNav.classList.remove('active');
-      mobileMenuToggle.setAttribute('aria-expanded', 'false');
-      mobileMenuToggle.setAttribute('aria-label', 'Open navigation');
-    });
-  });
-}
-     
 
   /* =======================================
      AUTH STATE LISTENER
