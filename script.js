@@ -82,8 +82,7 @@ function hideElement(element) {
 ========================================= */
 
 document.addEventListener('DOMContentLoaded', async () => {
-
-     /* MOBILE MENU */
+  /* MOBILE MENU */
   const mobileMenuToggle = document.getElementById('menuToggle');
   const mobileMainNav = document.getElementById('mainNav');
 
