@@ -222,30 +222,39 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
 });
 
 
-/* NAVIGATION LOGIN / MY DASHBOARD BUTTON */
+/* =======================================
+   NAVIGATION LOGIN / MY DASHBOARD BUTTON
+======================================= */
 
 const navLoginButton = document.querySelector(
   '#mainNav button.nav-login'
 );
 
 if (navLoginButton) {
-  navLoginButton.addEventListener('click', event => {
+  navLoginButton.addEventListener('click', function (event) {
     event.preventDefault();
     event.stopPropagation();
 
     if (currentSession && currentSession.user) {
       showDashboard(currentSession);
 
-      dashboard.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+      const dashboardElement = document.getElementById(
+        'crackmodeDashboard'
+      );
+
+      if (dashboardElement) {
+        dashboardElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
     } else {
       showLoginMode();
       openModal(loginModal);
     }
   });
 }
+   
   /* =======================================
      AUTHENTICATION MODES
   ======================================= */
