@@ -457,73 +457,89 @@ if (navLoginButton) {
     });
   }
 
-  /* =======================================
-     STUDENT LOGIN
-  ======================================= */
+/* =======================================
+   STUDENT LOGIN
+======================================= */
 
-  if (loginForm) {
-    loginForm.addEventListener('submit', async event => {
-      event.preventDefault();
+if (loginForm) {
+  loginForm.addEventListener('submit', async event => {
+    event.preventDefault();
 
-      clearAuthMessage();
+    clearAuthMessage();
 
-      const email = $('#loginForm [name="email"]')?.value.trim();
-      const password = $('#loginForm [name="password"]')?.value;
+    const email = $('#loginForm [name="email"]')?.value.trim();
+    const password = $('#loginForm [name="password"]')?.value;
 
-      if (!email || !password) {
-        showAuthMessage('Enter your email and password.');
-        return;
-      }
+    if (!email || !password) {
+      showAuthMessage('Enter your email and password.');
+      return;
+    }
 
-      setButtonLoading(loginSubmit, true, 'Logging in...');
+    setButtonLoading(loginSubmit, true, 'Logging in...');
 
-      try {
-        const { data, error } =
-          await supabase.auth.signInWithPassword({
-            email,
-            password
-          });
-
-        if (error) {
-          if (
-            String(error.message).toLowerCase().includes('email not confirmed')
-          ) {
-            pendingVerificationEmail = email;
-            showAuthMessage(
-              'Your email is not verified. Please verify it before logging in.'
-            );
-
-            showElement(resendVerificationButton);
-            return;
-          }
-
-          throw error;
-        }
-
-        if (!data.session) {
-          throw new Error('Login session could not be created.');
-        }
-
-        showDashboard(data.session);
-
-        closeModal(loginModal);
-        loginForm.reset();
-
-        showToast('Login successful.');
-
-        $('#crackmodeDashboard')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+    try {
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
         });
 
-      } catch (error) {
-        console.error('Login error:', error);
-        showAuthMessage(friendlyAuthError(error));
-      } finally {
-        setButtonLoading(loginSubmit, false);
+      if (error) {
+        if (
+          String(error.message).toLowerCase().includes('email not confirmed')
+        ) {
+          pendingVerificationEmail = email;
+
+          showAuthMessage(
+            'Your email is not verified. Please verify it before logging in.'
+          );
+
+          showElement(resendVerificationButton);
+          return;
+        }
+
+        throw error;
       }
-    });
-  }
+
+      if (!data.session || !data.session.user) {
+        throw new Error('Login session could not be created.');
+      }
+
+      // Save the active session
+      currentSession = data.session;
+
+      // Open student dashboard
+      showDashboard(data.session);
+
+      // Update navigation button
+      const navLoginButton = document.querySelector(
+        '#mainNav button.nav-login'
+      );
+
+      if (navLoginButton) {
+        navLoginButton.textContent = 'My Dashboard';
+        navLoginButton.removeAttribute('data-open-modal');
+      }
+
+      closeModal(loginModal);
+      loginForm.reset();
+
+      showToast('Login successful.');
+
+      dashboard.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+    } catch (error) {
+      console.error('Login error:', error);
+      showAuthMessage(friendlyAuthError(error));
+    } finally {
+      setButtonLoading(loginSubmit, false);
+    }
+  });
+}
+   
 
   /* =======================================
      RESEND VERIFICATION EMAIL
