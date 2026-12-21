@@ -541,8 +541,13 @@ if (loginForm) {
       });
 
     } catch (error) {
-  console.error('Login error details:', error);
-
+      console.error('Login error details:', error);
+      showAuthMessage(
+        error?.message || 'Login failed. Please try again.'
+      );
+    } finally {
+      setButtonLoading(loginSubmit, false);
+    }
   showAuthMessage(
     error?.message || 'Login failed. Please try again.'
   );
