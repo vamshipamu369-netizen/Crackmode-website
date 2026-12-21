@@ -1381,6 +1381,7 @@ textarea {
   #mainNav.active {
     display: flex;
   }
+}
    
 /* Authentication button states */
 
