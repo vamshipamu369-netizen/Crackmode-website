@@ -563,15 +563,10 @@ if (loginForm) {
     } finally {
       setButtonLoading(loginSubmit, false);
     }
-  showAuthMessage(
-    error?.message || 'Login failed. Please try again.'
-  );
-    }
-    } finally {
-      setButtonLoading(loginSubmit, false);
-    }
-  });
+   });
 }
+  
+    
    
 
   /* =======================================
