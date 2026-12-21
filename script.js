@@ -1094,30 +1094,36 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     loadAdminStudents(true);
   });
 
+/* =======================================
+   MOBILE NAVIGATION
+======================================= */
 
-  // MOBILE NAVIGATION
-  const menuToggle = document.getElementById('menuToggle');
-  const mainNav = document.getElementById('mainNav');
+const mobileMenuToggle = document.getElementById('menuToggle');
+const mobileMainNav = document.getElementById('mainNav');
 
-  if (menuToggle && mainNav) {
-    menuToggle.onclick = function(event) {
-      event.preventDefault();
+if (mobileMenuToggle && mobileMainNav) {
+  mobileMenuToggle.addEventListener('click', () => {
+    const isOpen = mobileMainNav.classList.toggle('active');
 
-      const isOpen = mainNav.classList.toggle('active');
+    mobileMenuToggle.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
 
-      menuToggle.setAttribute(
-        'aria-expanded',
-        isOpen ? 'true' : 'false'
-      );
-    };
+    mobileMenuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation' : 'Open navigation'
+    );
+  });
 
-    mainNav.querySelectorAll('a').forEach(function(link) {
-      link.onclick = function() {
-        mainNav.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      };
+  mobileMainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMainNav.classList.remove('active');
+      mobileMenuToggle.setAttribute('aria-expanded', 'false');
+      mobileMenuToggle.setAttribute('aria-label', 'Open navigation');
     });
-  }
+  });
+}
      
 
   /* =======================================
