@@ -221,7 +221,9 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
   });
 });
 
-// NAVIGATION LOGIN / MY DASHBOARD BUTTON
+
+/* NAVIGATION LOGIN / MY DASHBOARD BUTTON */
+
 const navLoginButton = document.querySelector(
   '#mainNav button.nav-login'
 );
@@ -229,9 +231,11 @@ const navLoginButton = document.querySelector(
 if (navLoginButton) {
   navLoginButton.addEventListener('click', event => {
     event.preventDefault();
+    event.stopPropagation();
 
     if (currentSession && currentSession.user) {
-      showElement(dashboard);
+      dashboard.style.display = 'block';
+      mainElement.style.display = 'none';
 
       dashboard.scrollIntoView({
         behavior: 'smooth',
@@ -247,30 +251,6 @@ if (navLoginButton) {
   });
 }
    
-   
-
-  $$('[data-close-modal]').forEach(button => {
-    button.addEventListener('click', () => {
-      closeModal(button.closest('.modal'));
-    });
-  });
-
-  [loginModal, enrollModal].forEach(modal => {
-    if (!modal) return;
-
-    modal.addEventListener('click', event => {
-      if (event.target === modal) {
-        closeModal(modal);
-      }
-    });
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      closeAllModals();
-    }
-  });
-
   /* =======================================
      AUTHENTICATION MODES
   ======================================= */
