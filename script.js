@@ -555,7 +555,7 @@ if (loginForm) {
         block: 'start'
       });
 
-    } catch (error) {
+        } catch (error) {
       console.error('Login error details:', error);
       showAuthMessage(
         error?.message || 'Login failed. Please try again.'
@@ -563,7 +563,7 @@ if (loginForm) {
     } finally {
       setButtonLoading(loginSubmit, false);
     }
-   });
+  });
 }
   
     
