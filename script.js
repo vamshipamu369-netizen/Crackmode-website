@@ -234,21 +234,18 @@ if (navLoginButton) {
     event.stopPropagation();
 
     if (currentSession && currentSession.user) {
-      dashboard.style.display = 'block';
-      mainElement.style.display = 'none';
+      showDashboard(currentSession);
 
       dashboard.scrollIntoView({
         behavior: 'smooth',
         block: 'start'
       });
-
     } else {
       showLoginMode();
       openModal(loginModal);
     }
   });
 }
-   
   /* =======================================
      AUTHENTICATION MODES
   ======================================= */
@@ -947,6 +944,13 @@ function showDashboard(session) {
   dashboard.style.display = 'block';
   mainElement.style.display = 'none';
 
+  // Hide homepage header and footer
+  const footer = document.querySelector('.footer');
+  const topbar = document.querySelector('.topbar');
+
+  if (footer) footer.style.display = 'none';
+  if (topbar) topbar.style.display = 'none';
+
   $('#dashboardStudentName').textContent = name;
   $('#dashboardStudentEmail').textContent = email;
 
@@ -971,6 +975,7 @@ function showDashboard(session) {
   showElement($('#navLogout'));
 }
    
+   
 
 
 /* =======================================
@@ -984,14 +989,24 @@ function hideDashboard() {
   dashboard.style.display = 'none';
   mainElement.style.display = '';
 
+  // Show homepage header and footer again
+  const footer = document.querySelector('.footer');
+  const topbar = document.querySelector('.topbar');
+
+  if (footer) footer.style.display = '';
+  if (topbar) topbar.style.display = '';
+
   const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
     loginButton.textContent = 'Student Login';
+    loginButton.setAttribute('data-open-modal', 'loginModal');
+    loginButton.onclick = null;
   }
 
   hideElement($('#navLogout'));
 }
+   
    
    
 
