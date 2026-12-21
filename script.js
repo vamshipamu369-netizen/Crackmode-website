@@ -242,8 +242,6 @@ if (navLoginButton) {
         block: 'start'
       });
 
-      mainNav?.classList.remove('active');
-      menuToggle?.setAttribute('aria-expanded', 'false');
     } else {
       showLoginMode();
       openModal(loginModal);
