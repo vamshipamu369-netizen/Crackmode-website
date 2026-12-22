@@ -54,6 +54,17 @@ function getValue(object, possibleNames, fallback = '') {
   return fallback;
 }
 
+function calculateStudentAge(dateOfBirth) {
+  if (!dateOfBirth) return 'Not provided';
+  const birthDate = new Date(dateOfBirth + 'T00:00:00');
+  if (Number.isNaN(birthDate.getTime()) || birthDate > new Date()) return 'Not available';
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const monthDifference = today.getMonth() - birthDate.getMonth();
+  if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) age--;
+  return age >= 0 ? String(age) : 'Not available';
+}
+
 function formatDate(value) {
   if (!value) return 'Not available';
 
@@ -413,11 +424,12 @@ if (navLoginButton) {
 
       const name = $('#registerForm [name="name"]')?.value.trim();
       const email = $('#registerForm [name="email"]')?.value.trim();
+      const dateOfBirth = $('#registerForm [name="date_of_birth"]')?.value;
       const password = $('#registerForm [name="password"]')?.value;
       const confirmPassword =
         $('#registerForm [name="confirmPassword"]')?.value;
 
-      if (!name || !email || !password || !confirmPassword) {
+      if (!name || !email || !dateOfBirth || !password || !confirmPassword) {
         showAuthMessage('Please fill in all fields.');
         return;
       }
@@ -440,7 +452,8 @@ if (navLoginButton) {
           password,
           options: {
             data: {
-              full_name: name
+              full_name: name,
+              date_of_birth: dateOfBirth
             },
             emailRedirectTo: SITE_URL
           }
@@ -810,6 +823,101 @@ if (loginForm) {
       margin: 12px 0;
     }
 
+
+    #crackmodeDashboard .dashboard-heading {
+      margin-bottom: 22px;
+    }
+    #crackmodeDashboard .dashboard-eyebrow {
+      color: #6254d9;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+    #crackmodeDashboard .dashboard-heading h1 {
+      margin: 4px 0;
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(27px, 4vw, 38px);
+    }
+    #crackmodeDashboard .dashboard-heading > p:last-child,
+    #crackmodeDashboard .dashboard-empty {
+      color: #68758a;
+    }
+    #crackmodeDashboard .dashboard-profile-grid,
+    #crackmodeDashboard .dashboard-section-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    #crackmodeDashboard .dashboard-profile-grid {
+      margin: 18px 0;
+    }
+    #crackmodeDashboard .dashboard-profile-grid p {
+      padding: 12px 14px;
+      border: 1px solid #e7eaf0;
+      border-radius: 9px;
+      min-width: 0;
+    }
+    #crackmodeDashboard .dashboard-profile-grid span,
+    #crackmodeDashboard .dashboard-profile-grid strong {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    #crackmodeDashboard .dashboard-profile-grid span {
+      color: #68758a;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    #crackmodeDashboard .dashboard-profile-form {
+      padding: 15px;
+      background: #f5f7fb;
+      border-radius: 9px;
+      margin-bottom: 14px;
+    }
+    #crackmodeDashboard .dashboard-profile-form label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    #crackmodeDashboard .dashboard-profile-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #crackmodeDashboard .dashboard-profile-actions input {
+      min-height: 42px;
+      padding: 8px 10px;
+      border: 1px solid #d9dfeb;
+      border-radius: 7px;
+      background: #fff;
+    }
+    #crackmodeDashboard #dashboardProfileStatus {
+      color: #68758a;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    #crackmodeDashboard .dashboard-section-grid .dashboard-card {
+      margin: 0;
+    }
+    #crackmodeDashboard .dashboard-section-grid h2 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    #crackmodeDashboard .dashboard-resource-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #5143cf;
+      font-weight: 700;
+    }
+    @media (max-width: 650px) {
+      #crackmodeDashboard .dashboard-profile-grid,
+      #crackmodeDashboard .dashboard-section-grid {
+        grid-template-columns: 1fr;
+      }
+      #crackmodeDashboard .dashboard-card {
+        padding: 18px;
+      }
+    }
+
     #navLogout {
       cursor: pointer;
     }
@@ -828,34 +936,71 @@ if (loginForm) {
   dashboard.innerHTML = `
     <div class="container">
 
+      <div class="dashboard-heading">
+        <p class="dashboard-eyebrow">YOUR CRACKMODE LEARNING SPACE</p>
+        <h1>Student Dashboard</h1>
+        <p>Track your account, courses and learning activity in one place.</p>
+      </div>
+
       <div class="dashboard-card dashboard-account">
-        <h2>Student Dashboard</h2>
+        <h2>My Profile</h2>
+        <p>Welcome, <strong id="dashboardStudentName">Student</strong></p>
+        <div class="dashboard-profile-grid">
+          <p><span>Email address</span><strong id="dashboardStudentEmail"></strong></p>
+          <p><span>Age</span><strong id="dashboardStudentAge">Not provided</strong></p>
+          <p><span>Date of birth</span><strong id="dashboardStudentDob">Not provided</strong></p>
+          <p><span>Registration date</span><strong id="dashboardStudentRegistered"></strong></p>
+          <p><span>Email verification</span><strong id="dashboardStudentVerification"></strong></p>
+        </div>
+        <form id="dashboardProfileForm" class="dashboard-profile-form">
+          <label for="dashboardDobInput">Add or update date of birth</label>
+          <div class="dashboard-profile-actions">
+            <input type="date" id="dashboardDobInput" name="date_of_birth" required>
+            <button type="submit" class="dashboard-button">Save date of birth</button>
+          </div>
+          <p id="dashboardProfileStatus" role="status" aria-live="polite">Your date of birth is private and used to calculate your age.</p>
+        </form>
+        <button type="button" class="dashboard-button" id="dashboardLogout">Logout</button>
+      </div>
 
-        <p>
-          Welcome, <strong id="dashboardStudentName">Student</strong>
-        </p>
-
-        <p>
-          Email:
-          <strong id="dashboardStudentEmail"></strong>
-        </p>
-
-        <p>
-          Registered:
-          <strong id="dashboardStudentRegistered"></strong>
-        </p>
-
-        <p>
-          Email verification:
-          <strong id="dashboardStudentVerification"></strong>
-        </p>
-
-        <button
-          type="button"
-          class="dashboard-button"
-          id="dashboardLogout">
-          Logout
-        </button>
+      <div class="dashboard-section-grid">
+        <article class="dashboard-card">
+          <h2>My Courses</h2>
+          <p class="dashboard-empty">No course enrolments are linked to your account yet. Course enquiries are not counted as enrolments.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Learning Progress</h2>
+          <p class="dashboard-empty">Progress will appear after lessons and completion tracking are connected.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Learning History</h2>
+          <p class="dashboard-empty">Your lesson and topic history will appear here once learning activity tracking is available.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Practice Tests</h2>
+          <p class="dashboard-empty">Test attempts and scores will appear here after practice tests are available and connected.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Study Materials</h2>
+          <p>Explore the currently published resources on CrackMode.</p>
+          <a class="dashboard-resource-link" href="#resources">View study resources</a>
+        </article>
+        <article class="dashboard-card">
+          <h2>Upcoming Classes</h2>
+          <p class="dashboard-empty">No class schedule is connected to your account yet.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Achievements</h2>
+          <p class="dashboard-empty">Certificates and milestones will appear here when achievement tracking is added.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Recent Activity</h2>
+          <p class="dashboard-empty">Your recent learning activity will appear here once activity tracking is connected.</p>
+        </article>
+        <article class="dashboard-card">
+          <h2>Notifications</h2>
+          <p class="dashboard-empty">You have no dashboard notifications yet.</p>
+        </article>
       </div>
 
       <div
@@ -1008,12 +1153,18 @@ function showDashboard(session) {
   // Keep account details hidden until the student opens My Dashboard.
   dashboard.style.display = 'none';
 
+  const dateOfBirth = user.user_metadata?.date_of_birth || '';
   $('#dashboardStudentName').textContent = name;
   $('#dashboardStudentEmail').textContent = email;
   $('#dashboardStudentRegistered').textContent = formatDate(user.created_at);
   $('#dashboardStudentVerification').textContent = user.email_confirmed_at
     ? 'Verified'
     : 'Pending verification';
+  $('#dashboardStudentDob').textContent = dateOfBirth
+    ? new Date(dateOfBirth + 'T00:00:00').toLocaleDateString('en-IN', { dateStyle: 'long' })
+    : 'Not provided';
+  $('#dashboardStudentAge').textContent = calculateStudentAge(dateOfBirth);
+  $('#dashboardDobInput').value = dateOfBirth;
 
   const isAdmin =
     email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -1054,6 +1205,47 @@ function openStudentDashboard(session) {
     block: 'start'
   });
 }
+
+/* Save the student's date of birth to their authenticated profile. */
+$('#dashboardProfileForm')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status = $('#dashboardProfileStatus');
+  const dateOfBirth = $('#dashboardDobInput')?.value;
+  if (!currentSession?.user) {
+    if (status) status.textContent = 'Please log in again before updating your profile.';
+    return;
+  }
+  if (!dateOfBirth || new Date(dateOfBirth + 'T00:00:00') > new Date()) {
+    if (status) status.textContent = 'Enter a valid date of birth that is not in the future.';
+    return;
+  }
+  const saveButton = $('#dashboardProfileForm button[type="submit"]');
+  if (saveButton) {
+    saveButton.disabled = true;
+    saveButton.textContent = 'Saving...';
+  }
+  try {
+    const { data, error } = await supabase.auth.updateUser({
+      data: { date_of_birth: dateOfBirth }
+    });
+    if (error) throw error;
+    if (data?.user && currentSession) {
+      currentSession = { ...currentSession, user: data.user };
+      $('#dashboardStudentDob').textContent =
+        new Date(dateOfBirth + 'T00:00:00').toLocaleDateString('en-IN', { dateStyle: 'long' });
+      $('#dashboardStudentAge').textContent = calculateStudentAge(dateOfBirth);
+    }
+    if (status) status.textContent = 'Date of birth saved successfully.';
+  } catch (error) {
+    console.error('Profile update error:', error);
+    if (status) status.textContent = error.message || 'Could not save your date of birth.';
+  } finally {
+    if (saveButton) {
+      saveButton.disabled = false;
+      saveButton.textContent = 'Save date of birth';
+    }
+  }
+});
 
 /* =======================================
    HIDE DASHBOARD
