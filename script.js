@@ -257,15 +257,10 @@ if (navLoginButton) {
       if (error) throw error;
 
       if (data.session && data.session.user) {
-        showDashboard(data.session);
+        openStudentDashboard(data.session);
 
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
-
-        dashboard.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
       } else {
         currentSession = null;
         showLoginMode();
@@ -532,7 +527,7 @@ if (loginForm) {
       // Save the active session
       currentSession = data.session;
 
-      // Open student dashboard
+      // Keep homepage visible after login. Details open only on My Dashboard.
       showDashboard(data.session);
 
       // Update navigation button
@@ -1004,15 +999,8 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  dashboard.style.display = 'block';
-  // Keep the homepage sections visible below the student dashboard.
-
-  // Hide homepage header and footer
-  const footer = document.querySelector('.footer');
-  const topbar = document.querySelector('.topbar');
-
-  if (footer) footer.style.display = 'none';
-  if (topbar) topbar.style.display = 'none';
+  // Keep account details hidden until the student opens My Dashboard.
+  dashboard.style.display = 'none';
 
   $('#dashboardStudentName').textContent = name;
   $('#dashboardStudentEmail').textContent = email;
@@ -1044,6 +1032,18 @@ function showDashboard(session) {
    
    
 
+
+/* Open the private student dashboard only after the student clicks My Dashboard. */
+function openStudentDashboard(session) {
+  if (!session || !session.user) return;
+
+  showDashboard(session);
+  dashboard.style.display = 'block';
+  dashboard.scrollIntoView({
+    behavior: 'smooth',
+    block: 'start'
+  });
+}
 
 /* =======================================
    HIDE DASHBOARD
