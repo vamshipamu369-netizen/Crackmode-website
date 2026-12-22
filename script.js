@@ -1005,7 +1005,7 @@ function showDashboard(session) {
   const email = user.email || '';
 
   dashboard.style.display = 'block';
-  mainElement.style.display = 'none';
+  // Keep the homepage sections visible below the student dashboard.
 
   // Hide homepage header and footer
   const footer = document.querySelector('.footer');
