@@ -46,9 +46,26 @@ create table if not exists public.practice_tests (
   course_id uuid references public.courses(id) on delete set null,
   title text not null,
   description text not null default '',
+  level text not null default 'beginner' check (level in ('beginner','intermediate','advanced','expert')),
+  pass_percentage numeric(5,2) not null default 70 check (pass_percentage between 0 and 100),
   total_marks numeric(8,2) not null check (total_marks > 0),
   is_published boolean not null default false,
   created_at timestamptz not null default now()
+);
+
+-- Verified progression is written by a trusted assessment backend only.
+create table if not exists public.student_level_progress (
+  id uuid primary key default gen_random_uuid(),
+  student_id uuid not null references auth.users(id) on delete cascade,
+  level text not null check (level in ('beginner','intermediate','advanced','expert')),
+  best_score numeric(8,2),
+  total_marks numeric(8,2),
+  score_percentage numeric(5,2),
+  passed boolean not null default false,
+  unlocked boolean not null default false,
+  updated_at timestamptz not null default now(),
+  unique (student_id, level),
+  check (score_percentage is null or score_percentage between 0 and 100)
 );
 
 create table if not exists public.test_attempts (
@@ -98,6 +115,7 @@ alter table public.lessons enable row level security;
 alter table public.lesson_progress enable row level security;
 alter table public.practice_tests enable row level security;
 alter table public.test_attempts enable row level security;
+alter table public.student_level_progress enable row level security;
 alter table public.study_materials enable row level security;
 alter table public.class_sessions enable row level security;
 alter table public.student_notifications enable row level security;
@@ -143,6 +161,12 @@ for select to authenticated using (is_published);
 drop policy if exists "Students read own test attempts" on public.test_attempts;
 create policy "Students read own test attempts" on public.test_attempts
 for select to authenticated using (student_id = (select auth.uid()));
+
+drop policy if exists "Students read own level progress" on public.student_level_progress;
+create policy "Students read own level progress" on public.student_level_progress
+for select to authenticated using (student_id = (select auth.uid()));
+
+-- Only a trusted backend using the service role may write verified level progress.
 
 -- Test attempts must be written by a trusted server-side scorer.
 -- Do not allow clients to submit their own scores.
