@@ -252,15 +252,26 @@ if (navLoginButton) {
     event.stopPropagation();
 
     try {
-      const { data, error } = await supabase.auth.getSession();
+      let session = currentSession;
 
-      if (error) throw error;
+      // Use the session already restored by Supabase before requesting it again.
+      if (!session || !session.user) {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) throw error;
+        session = data.session;
+      }
 
-      if (data.session && data.session.user) {
-        openStudentDashboard(data.session);
-
+      if (session && session.user) {
+        currentSession = session;
+        openStudentDashboard(session);
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
+
+        const mobileNav = document.getElementById('mainNav');
+        const menuToggle = document.getElementById('menuToggle');
+        mobileNav?.classList.remove('active');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+        menuToggle?.setAttribute('aria-label', 'Open navigation');
       } else {
         currentSession = null;
         showLoginMode();
@@ -268,7 +279,7 @@ if (navLoginButton) {
       }
     } catch (error) {
       console.error('Dashboard navigation error:', error);
-      showToast('Unable to open dashboard. Please try again.');
+      showToast(error?.message || 'Unable to open dashboard. Please try again.');
     }
   });
 }
@@ -543,12 +554,7 @@ if (loginForm) {
       closeModal(loginModal);
       loginForm.reset();
 
-      showToast('Login successful.');
-
-      dashboard.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+      showToast('Login successful. Tap My Dashboard to view your details.');
 
         } catch (error) {
       console.error('Login error details:', error);
@@ -1035,9 +1041,13 @@ function showDashboard(session) {
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
 function openStudentDashboard(session) {
-  if (!session || !session.user) return;
+  if (!session || !session.user || !dashboard) {
+    showToast('Student session is not available. Please log in again.');
+    return;
+  }
 
   showDashboard(session);
+  dashboard.hidden = false;
   dashboard.style.display = 'block';
   dashboard.scrollIntoView({
     behavior: 'smooth',
