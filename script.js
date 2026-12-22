@@ -1277,8 +1277,9 @@ async function loadDashboardLevels(session) {
       const score = p?.score_percentage !== null && p?.score_percentage !== undefined ? `${Number(p.score_percentage).toFixed(2)}% (${p.best_score ?? 0}/${p.total_marks ?? 0})` : 'Not attempted';
       const status = p?.passed ? 'Passed' : unlocked ? 'Available' : 'Locked until previous level is passed';
       const available = tests.get(level.key) || [];
-      const buttons = !unlocked ? '' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')}</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
-      return `<article class="dashboard-level-item ${unlocked ? '' : 'is-locked'}"><div class="dashboard-level-main"><h3>${level.label}</h3><p>${status} · Pass mark: 70%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? 'Passed ✓' : unlocked ? 'Unlocked' : 'Locked 🔒'}</div></article>`;
+      const passMark = Number(available[0]?.pass_percentage ?? 70);
+      const buttons = !unlocked ? '' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
+      return `<article class="dashboard-level-item ${unlocked ? '' : 'is-locked'}"><div class="dashboard-level-main"><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? 'Passed ✓' : unlocked ? 'Unlocked' : 'Locked 🔒'}</div></article>`;
     }).join('');
     list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session)));
   } catch (error) {
@@ -1310,7 +1311,7 @@ async function startDashboardAssessment(testId, session) {
     const result = await supabase.rpc('submit_level_test', { p_test_id: test.id, p_answers: answers });
     if (result.error) { status.textContent = result.error.message || 'Could not submit this assessment.'; button.disabled = false; button.textContent = 'Try submitting again'; return; }
     const score = result.data || {};
-    panel.innerHTML = `<div class="dashboard-assessment-result"><h3>Assessment result</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><p>${score.passed ? 'Passed. The next level is now unlocked.' : 'Not passed yet. You need at least 70% to unlock the next level.'}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
+    panel.innerHTML = `<div class="dashboard-assessment-result"><h3>Assessment result</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><p>${score.passed ? 'Passed. The next level is now unlocked.' : `Not passed yet. You need at least ${Number(score.pass_percentage ?? 70)}% to unlock the next level.`}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
     panel.querySelector('.dashboard-result-close')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
     await loadDashboardLevels(session);
   });
