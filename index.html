@@ -720,6 +720,17 @@
         </label>
 
         <label>
+          Date of birth
+          <input
+            type="date"
+            name="date_of_birth"
+            autocomplete="bday"
+            required
+            max="${new Date().toISOString().slice(0, 10)}"
+          >
+        </label>
+
+        <label>
           Create password
           <input
             type="password"
