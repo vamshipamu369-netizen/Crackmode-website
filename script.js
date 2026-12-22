@@ -839,6 +839,16 @@ if (loginForm) {
           <strong id="dashboardStudentEmail"></strong>
         </p>
 
+        <p>
+          Registered:
+          <strong id="dashboardStudentRegistered"></strong>
+        </p>
+
+        <p>
+          Email verification:
+          <strong id="dashboardStudentVerification"></strong>
+        </p>
+
         <button
           type="button"
           class="dashboard-button"
@@ -1006,6 +1016,10 @@ function showDashboard(session) {
 
   $('#dashboardStudentName').textContent = name;
   $('#dashboardStudentEmail').textContent = email;
+  $('#dashboardStudentRegistered').textContent = formatDate(user.created_at);
+  $('#dashboardStudentVerification').textContent = user.email_confirmed_at
+    ? 'Verified'
+    : 'Pending verification';
 
   const isAdmin =
     email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
