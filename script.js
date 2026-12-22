@@ -898,6 +898,39 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-section-grid .dashboard-card {
       margin: 0;
     }
+    #crackmodeDashboard .dashboard-level-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    #crackmodeDashboard .dashboard-level-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: #fff;
+    }
+    #crackmodeDashboard .dashboard-level-item h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+    #crackmodeDashboard .dashboard-level-item p {
+      margin: 0;
+      color: #667085;
+      font-size: 13px;
+    }
+    #crackmodeDashboard .dashboard-level-score {
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+    }
+    #crackmodeDashboard .dashboard-level-item.is-locked {
+      opacity: .65;
+      background: #f8fafc;
+    }
     #crackmodeDashboard .dashboard-section-grid h2 {
       font-size: 18px;
       margin-bottom: 8px;
@@ -967,6 +1000,13 @@ if (loginForm) {
         <article class="dashboard-card">
           <h2>My Courses</h2>
           <p class="dashboard-empty">No course enrolments are linked to your account yet. Course enquiries are not counted as enrolments.</p>
+        </article>
+        <article class="dashboard-card dashboard-levels-card">
+          <h2>Learning Levels &amp; Scores</h2>
+          <p>Pass each level's assessment with at least 70% to unlock the next level.</p>
+          <div id="dashboardLevels" class="dashboard-level-list" aria-live="polite">
+            <p class="dashboard-empty">Level progress and verified scores will appear after assessments are connected.</p>
+          </div>
         </article>
         <article class="dashboard-card">
           <h2>Learning Progress</h2>
