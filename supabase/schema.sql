@@ -197,11 +197,13 @@ create table if not exists public.test_questions (
   test_id uuid not null references public.practice_tests(id) on delete cascade,
   prompt text not null,
   options jsonb not null check (jsonb_typeof(options) = 'array' and jsonb_array_length(options) >= 2),
-  correct_option integer not null check (correct_option >= 0),
+  correct_option integer not null check (correct_option >= 0 and correct_option < jsonb_array_length(options)),
   points numeric(8,2) not null default 1 check (points > 0),
   position integer not null default 0,
   created_at timestamptz not null default now()
 );
+
+alter table public.test_questions enable row level security;
 
 alter table public.test_attempts
   add column if not exists total_marks numeric(8,2),
@@ -339,9 +341,9 @@ begin
     from public.test_questions
     where test_id = p_test_id
   loop
-    select item into a
-    from jsonb_array_elements(p_answers) as item
-    where item->>'question_id' = q.id::text
+    select ans.value into a
+    from jsonb_array_elements(p_answers) as ans(value)
+    where ans.value->>'question_id' = q.id::text
     limit 1;
     if a is null or (a->>'selected_option') !~ '^[0-9]+
 -- lessons, tests, materials, class schedules, or enrolment administration.
@@ -361,8 +363,8 @@ begin
     end if;
   end loop;
 
-  if v_total <= 0 then
-    raise exception 'Assessment total marks are invalid.';
+  if v_total <= 0 or v_total <> v_test.total_marks then
+    raise exception 'Assessment question marks must add up to the published total marks.';
   end if;
 
   v_percentage := round((v_score / v_total) * 100, 2);
