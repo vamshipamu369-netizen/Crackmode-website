@@ -931,6 +931,17 @@ if (loginForm) {
       opacity: .65;
       background: #f8fafc;
     }
+    #crackmodeDashboard .dashboard-level-main { min-width: 0; flex: 1; }
+    #crackmodeDashboard .dashboard-level-actions { margin-top: 8px; }
+    #crackmodeDashboard .dashboard-assessment { margin-top: 18px; padding: 18px; border: 1px solid #dbe3ef; border-radius: 12px; background: #f8fafc; }
+    #crackmodeDashboard .dashboard-assessment-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    #crackmodeDashboard .dashboard-assessment-heading p, #crackmodeDashboard .dashboard-assessment-status { color: #667085; }
+    #crackmodeDashboard .dashboard-question { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; margin: 14px 0; min-width: 0; }
+    #crackmodeDashboard .dashboard-question legend { font-weight: 700; padding: 0 5px; }
+    #crackmodeDashboard .dashboard-answer { display: flex; align-items: flex-start; gap: 9px; padding: 8px 2px; cursor: pointer; }
+    #crackmodeDashboard .dashboard-answer input { margin-top: 4px; }
+    #crackmodeDashboard .dashboard-result-score { font-size: 20px; font-weight: 700; }
+    @media (max-width: 560px) { #crackmodeDashboard .dashboard-level-item { align-items: flex-start; } #crackmodeDashboard .dashboard-level-score { font-size: 12px; } }
     #crackmodeDashboard .dashboard-section-grid h2 {
       font-size: 18px;
       margin-bottom: 8px;
@@ -1005,8 +1016,9 @@ if (loginForm) {
           <h2>Learning Levels &amp; Scores</h2>
           <p>Pass each level's assessment with at least 70% to unlock the next level.</p>
           <div id="dashboardLevels" class="dashboard-level-list" aria-live="polite">
-            <p class="dashboard-empty">Level progress and verified scores will appear after assessments are connected.</p>
+            <p class="dashboard-empty">Loading your level progress...</p>
           </div>
+          <div id="dashboardAssessment" class="dashboard-assessment" hidden></div>
         </article>
         <article class="dashboard-card">
           <h2>Learning Progress</h2>
@@ -1225,10 +1237,84 @@ function showDashboard(session) {
   }
 
   showElement($('#navLogout'));
+  loadDashboardLevels(session);
 }
    
    
 
+
+
+/* Load this student's verified scores and published assessments. */
+async function loadDashboardLevels(session) {
+  const list = $('#dashboardLevels');
+  const panel = $('#dashboardAssessment');
+  if (!list || !session?.user?.id) return;
+  if (panel) { panel.hidden = true; panel.innerHTML = ''; }
+  list.innerHTML = '<p class="dashboard-empty">Loading your level progress...</p>';
+  const levels = [
+    { key: 'beginner', label: 'Beginner', previous: null },
+    { key: 'intermediate', label: 'Intermediate', previous: 'beginner' },
+    { key: 'advanced', label: 'Advanced', previous: 'intermediate' },
+    { key: 'expert', label: 'Expert', previous: 'advanced' }
+  ];
+  try {
+    const [pr, tr] = await Promise.all([
+      supabase.from('student_level_progress').select('level,best_score,total_marks,score_percentage,passed,unlocked,updated_at').eq('student_id', session.user.id),
+      supabase.from('practice_tests').select('id,title,level,pass_percentage,total_marks').eq('is_published', true).order('created_at', { ascending: true })
+    ]);
+    if (pr.error) throw pr.error;
+    if (tr.error) throw tr.error;
+    const progress = new Map((pr.data || []).map(row => [row.level, row]));
+    const tests = new Map();
+    for (const test of tr.data || []) {
+      if (!tests.has(test.level)) tests.set(test.level, []);
+      tests.get(test.level).push(test);
+    }
+    list.innerHTML = levels.map(level => {
+      const p = progress.get(level.key);
+      const prior = level.previous ? progress.get(level.previous) : null;
+      const unlocked = !level.previous || Boolean(prior?.passed) || Boolean(p?.unlocked);
+      const score = p?.score_percentage !== null && p?.score_percentage !== undefined ? `${Number(p.score_percentage).toFixed(2)}% (${p.best_score ?? 0}/${p.total_marks ?? 0})` : 'Not attempted';
+      const status = p?.passed ? 'Passed' : unlocked ? 'Available' : 'Locked until previous level is passed';
+      const available = tests.get(level.key) || [];
+      const buttons = !unlocked ? '' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')}</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
+      return `<article class="dashboard-level-item ${unlocked ? '' : 'is-locked'}"><div class="dashboard-level-main"><h3>${level.label}</h3><p>${status} · Pass mark: 70%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? 'Passed ✓' : unlocked ? 'Unlocked' : 'Locked 🔒'}</div></article>`;
+    }).join('');
+    list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session)));
+  } catch (error) {
+    console.error('Learning level loading error:', error);
+    list.innerHTML = '<p class="dashboard-empty">Level scores could not be loaded. Apply the latest CrackMode SQL schema in Supabase, then try again.</p>';
+  }
+}
+
+async function startDashboardAssessment(testId, session) {
+  const panel = $('#dashboardAssessment');
+  if (!panel || !testId || !session?.user?.id) return;
+  panel.hidden = false;
+  panel.innerHTML = '<p>Loading assessment...</p>';
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const { data, error } = await supabase.rpc('get_level_test', { p_test_id: testId });
+  if (error) { panel.innerHTML = `<p class="dashboard-empty">${escapeHTML(error.message || 'Could not open this assessment.')}</p>`; return; }
+  const test = data;
+  if (!test || !Array.isArray(test.questions) || !test.questions.length) { panel.innerHTML = '<p class="dashboard-empty">This assessment has no questions yet.</p>'; return; }
+  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}%</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div><form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}" required><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
+  panel.querySelector('.dashboard-close-test')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
+  panel.querySelector('#dashboardAssessmentForm')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const button = form.querySelector('.dashboard-submit-test');
+    const status = form.querySelector('.dashboard-assessment-status');
+    const answers = test.questions.map(q => { const selected = form.querySelector(`input[name="question_${CSS.escape(q.id)}"]:checked`); return { question_id: q.id, selected_option: selected ? Number(selected.value) : null }; });
+    if (answers.some(a => a.selected_option === null)) { status.textContent = 'Please answer every question.'; return; }
+    button.disabled = true; button.textContent = 'Calculating score...'; status.textContent = 'Your answers are being checked securely.';
+    const result = await supabase.rpc('submit_level_test', { p_test_id: test.id, p_answers: answers });
+    if (result.error) { status.textContent = result.error.message || 'Could not submit this assessment.'; button.disabled = false; button.textContent = 'Try submitting again'; return; }
+    const score = result.data || {};
+    panel.innerHTML = `<div class="dashboard-assessment-result"><h3>Assessment result</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><p>${score.passed ? 'Passed. The next level is now unlocked.' : 'Not passed yet. You need at least 70% to unlock the next level.'}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
+    panel.querySelector('.dashboard-result-close')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
+    await loadDashboardLevels(session);
+  });
+}
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
 function openStudentDashboard(session) {
