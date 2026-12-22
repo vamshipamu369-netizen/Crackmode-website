@@ -144,17 +144,8 @@ drop policy if exists "Students read own test attempts" on public.test_attempts;
 create policy "Students read own test attempts" on public.test_attempts
 for select to authenticated using (student_id = (select auth.uid()));
 
-drop policy if exists "Students submit own test attempts" on public.test_attempts;
-create policy "Students submit own test attempts" on public.test_attempts
-for insert to authenticated with check (
-  student_id = (select auth.uid())
-  and exists (
-    select 1 from public.practice_tests t
-    where t.id = test_attempts.test_id
-      and t.is_published
-      and test_attempts.score <= t.total_marks
-  )
-);
+-- Test attempts must be written by a trusted server-side scorer.
+-- Do not allow clients to submit their own scores.
 
 drop policy if exists "Signed-in students read published materials" on public.study_materials;
 create policy "Signed-in students read published materials" on public.study_materials
