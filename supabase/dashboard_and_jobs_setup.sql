@@ -10,7 +10,7 @@ create policy "Public can read published CrackMode jobs"
 on public."Jobs"
 for select
 to anon, authenticated
-using (lower(coalesce(status::text, '')) = 'published');
+using (lower(coalesce(status::text, '')) in ('published', 'upcoming', 'coming soon', 'coming_soon'));
 
 -- Public avatar bucket so profile photos can render in the student dashboard.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
