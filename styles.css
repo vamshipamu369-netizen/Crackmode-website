@@ -1560,3 +1560,47 @@ html{background:#100d20}body{background:#100d20;color:#f8f7ff}
 input[type="date"]{color-scheme:light;background:#fff!important;color:#201936!important;border:1px solid #ded7ed;border-radius:10px;padding:11px 12px;min-height:44px;max-width:100%;}
 input[type="date"]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer;}
 input[type="date"]:focus{outline:3px solid rgba(167,139,250,.22);border-color:#8b5cf6;}
+
+
+/* CRACKMODE MOBILE MENU FIX */
+@media (max-width: 768px) {
+  .site-header { position: sticky; z-index: 1000; }
+  .nav-wrap { position: relative; }
+  .menu-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    position: relative;
+    z-index: 1002;
+    color: #fff;
+    background: #29213f;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  #mainNav,
+  #mainNav.active {
+    position: absolute;
+    top: 100%;
+    left: -16px;
+    right: -16px;
+    z-index: 1001;
+    width: auto;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 18px 22px 22px;
+    background: #211a32;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,.12);
+    border-top: 0;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 18px 35px rgba(0,0,0,.28);
+  }
+  #mainNav.active { display: flex; }
+  #mainNav > a { display: block; padding: 9px 4px; color: #fff; }
+  #mainNav > a:hover { color: #c5ff4a; }
+}
