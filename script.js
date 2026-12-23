@@ -408,14 +408,20 @@ if (navLoginButton) {
   phoneAuthForm?.addEventListener('submit', async event => {
     event.preventDefault();
     clearAuthMessage();
-    const phone = phoneAuthForm.elements.phone.value.trim();
+    let phone = phoneAuthForm.elements.phone.value.trim().replace(/[\s()-]/g, '');
     const otp = phoneAuthForm.elements.otp.value.trim();
     const name = phoneAuthForm.elements.phone_name.value.trim();
     const email = phoneAuthForm.elements.phone_email.value.trim();
+
+    // Accept Indian 10-digit numbers as well as international E.164 numbers.
+    if (/^[6-9]\d{9}$/.test(phone)) phone = '+91' + phone;
+    else if (/^91[6-9]\d{9}$/.test(phone)) phone = '+' + phone;
+
     if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      showAuthMessage('Enter your mobile number with country code, for example +919876543210.');
+      showAuthMessage('Enter a valid mobile number. Indian numbers can be entered as 10 digits or with +91.');
       return;
     }
+    phoneAuthForm.elements.phone.value = phone;
     setButtonLoading(phoneAuthSubmit, true, phoneOtpPending ? 'Verifying...' : 'Sending code...');
     try {
       if (!phoneOtpPending) {
