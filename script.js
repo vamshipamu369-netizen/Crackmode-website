@@ -274,7 +274,7 @@ if (navLoginButton) {
 
       if (session && session.user) {
         currentSession = session;
-        openStudentDashboard(session);
+        window.location.href = './dashboard.html';
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
 
@@ -962,9 +962,25 @@ if (loginForm) {
       }
     }
 
-    #navLogout {
-      cursor: pointer;
-    }
+    #crackmodeDashboard{min-height:calc(100vh - 76px);background:radial-gradient(circle at 10% 0%,#e5e9ff 0,transparent 34%),linear-gradient(135deg,#f3f6ff,#fff7f1);color:#182544}
+    #crackmodeDashboard .dashboard-heading{padding:26px 28px;color:#fff;border-radius:22px;background:linear-gradient(115deg,#172b59,#5141c8 62%,#ed6b93);box-shadow:0 16px 35px rgba(55,57,140,.2)}
+    #crackmodeDashboard .dashboard-heading .dashboard-eyebrow{color:#d8d5ff}#crackmodeDashboard .dashboard-heading>p:last-child{color:#ecebff}
+    #crackmodeDashboard .dashboard-card{border:1px solid rgba(106,113,195,.12);border-radius:20px;box-shadow:0 12px 30px rgba(40,54,110,.09)}
+    #crackmodeDashboard .dashboard-button{color:#fff;background:linear-gradient(120deg,#5141c8,#7859e8)}
+    #crackmodeDashboard .dashboard-profile-hero{display:flex;align-items:center;gap:18px;margin-bottom:20px}#crackmodeDashboard .dashboard-profile-hero h2{margin:3px 0 4px}
+    #crackmodeDashboard .dashboard-avatar{width:88px;height:88px;flex:0 0 88px;display:grid;place-items:center;overflow:hidden;border-radius:50%;color:#fff;font-size:34px;font-weight:800;background:linear-gradient(135deg,#f59e0b,#ed6292 55%,#6555df);border:4px solid #fff;box-shadow:0 5px 18px rgba(70,65,160,.22)}#crackmodeDashboard .dashboard-avatar img{width:100%;height:100%;object-fit:cover}#crackmodeDashboard .dashboard-avatar img[hidden]{display:none}
+    #crackmodeDashboard .dashboard-avatar-form{padding:14px;margin:12px 0 16px;border-radius:14px;background:#f3f2ff}#crackmodeDashboard #dashboardAvatarStatus{margin:8px 0 0;color:#65708a;font-size:12px}
+    #crackmodeDashboard .dashboard-level-list{display:grid;gap:18px;padding:14px 8px 14px 0}
+    #crackmodeDashboard .dashboard-level-item{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:15px;min-height:112px;padding:16px;border:2px solid transparent;border-radius:20px;box-shadow:0 8px 18px rgba(35,48,100,.07)}
+    #crackmodeDashboard .dashboard-level-item:after{content:"";position:absolute;left:45px;bottom:-23px;height:22px;border-left:4px dotted #b9b9df}#crackmodeDashboard .dashboard-level-item:last-child:after{display:none}
+    #crackmodeDashboard .level-node{position:relative;z-index:1;width:68px;height:68px;display:grid;place-items:center;border-radius:50%;border:4px solid #fff;font-size:31px;box-shadow:0 6px 0 rgba(0,0,0,.12),0 10px 18px rgba(25,35,80,.15)}
+    #crackmodeDashboard .level-beginner{background:linear-gradient(120deg,#efffe8,#d9f8c9);border-color:#a8df88}#crackmodeDashboard .level-beginner .level-node{background:linear-gradient(145deg,#8ce36a,#3cbf75)}
+    #crackmodeDashboard .level-intermediate{background:linear-gradient(120deg,#e8f3ff,#d6e8ff);border-color:#83b7fa}#crackmodeDashboard .level-intermediate .level-node{background:linear-gradient(145deg,#5ab4ff,#4268df)}
+    #crackmodeDashboard .level-advanced{background:linear-gradient(120deg,#fff0e4,#ffe0ca);border-color:#ffad70}#crackmodeDashboard .level-advanced .level-node{background:linear-gradient(145deg,#ffb04b,#f15d42)}
+    #crackmodeDashboard .level-expert{background:linear-gradient(120deg,#f5eaff,#e7d5ff);border-color:#bd91ef}#crackmodeDashboard .level-expert .level-node{background:linear-gradient(145deg,#bd76ef,#7144ce)}
+    #crackmodeDashboard .dashboard-level-item.is-locked{opacity:.78;filter:saturate(.45)}#crackmodeDashboard .level-kicker{color:#68738c;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}#crackmodeDashboard .dashboard-level-main h3{margin:3px 0 5px;font-size:18px}#crackmodeDashboard .dashboard-level-score{font-size:12px;color:#3c4770}
+    @media(max-width:560px){#crackmodeDashboard .dashboard-level-item{grid-template-columns:58px minmax(0,1fr);gap:12px}#crackmodeDashboard .level-node{width:54px;height:54px;font-size:25px}#crackmodeDashboard .dashboard-level-item:after{left:42px}#crackmodeDashboard .dashboard-level-score{grid-column:2;text-align:left}#crackmodeDashboard .dashboard-profile-hero{align-items:flex-start}#crackmodeDashboard .dashboard-avatar{width:68px;height:68px;flex-basis:68px}}
+    #navLogout{cursor:pointer}
   `;
 
   document.head.appendChild(dashboardStyles);
@@ -987,8 +1003,8 @@ if (loginForm) {
       </div>
 
       <div class="dashboard-card dashboard-account">
-        <h2>My Profile</h2>
-        <p>Welcome, <strong id="dashboardStudentName">Student</strong></p>
+        <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
+        <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
         <div class="dashboard-profile-grid">
           <p><span>Email address</span><strong id="dashboardStudentEmail"></strong></p>
           <p><span>Age</span><strong id="dashboardStudentAge">Not provided</strong></p>
@@ -1202,8 +1218,7 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  // Keep account details hidden until the student opens My Dashboard.
-  dashboard.style.display = 'none';
+  dashboard.style.display = document.body.classList.contains('dashboard-page') ? 'block' : 'none';
 
   const dateOfBirth = user.user_metadata?.date_of_birth || '';
   $('#dashboardStudentName').textContent = name;
@@ -1216,7 +1231,13 @@ function showDashboard(session) {
     ? new Date(dateOfBirth + 'T00:00:00').toLocaleDateString('en-IN', { dateStyle: 'long' })
     : 'Not provided';
   $('#dashboardStudentAge').textContent = calculateStudentAge(dateOfBirth);
-  $('#dashboardDobInput').value = dateOfBirth;
+  const dobInput = $('#dashboardDobInput');
+  if (dobInput) dobInput.value = dateOfBirth;
+  const avatarUrl = user.user_metadata?.avatar_url || '';
+  const avatarImage = $('#dashboardAvatarImage');
+  const avatarFallback = $('#dashboardAvatarFallback');
+  if (avatarImage) { avatarImage.src = avatarUrl; avatarImage.hidden = !avatarUrl; }
+  if (avatarFallback) { avatarFallback.hidden = Boolean(avatarUrl); avatarFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S'; }
 
   const isAdmin =
     email.toLowerCase() === ADMIN_EMAIL.toLowerCase();
@@ -1252,10 +1273,10 @@ async function loadDashboardLevels(session) {
   if (panel) { panel.hidden = true; panel.innerHTML = ''; }
   list.innerHTML = '<p class="dashboard-empty">Loading your level progress...</p>';
   const levels = [
-    { key: 'beginner', label: 'Beginner', previous: null },
-    { key: 'intermediate', label: 'Intermediate', previous: 'beginner' },
-    { key: 'advanced', label: 'Advanced', previous: 'intermediate' },
-    { key: 'expert', label: 'Expert', previous: 'advanced' }
+    { key: 'beginner', label: 'Beginner', icon: '🌱', subtitle: 'Start your journey', previous: null },
+    { key: 'intermediate', label: 'Intermediate', icon: '⚔️', subtitle: 'Build your strength', previous: 'beginner' },
+    { key: 'advanced', label: 'Advanced', icon: '🔥', subtitle: 'Prove your skill', previous: 'intermediate' },
+    { key: 'expert', label: 'Expert', icon: '👑', subtitle: 'Master level', previous: 'advanced' }
   ];
   try {
     const [pr, tr] = await Promise.all([
@@ -1279,7 +1300,7 @@ async function loadDashboardLevels(session) {
       const available = tests.get(level.key) || [];
       const passMark = Number(available[0]?.pass_percentage ?? 70);
       const buttons = !unlocked ? '' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
-      return `<article class="dashboard-level-item ${unlocked ? '' : 'is-locked'}"><div class="dashboard-level-main"><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? 'Passed ✓' : unlocked ? 'Unlocked' : 'Locked 🔒'}</div></article>`;
+      return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}"><div class="level-node">${unlocked ? level.icon : '🔒'}</div><div class="dashboard-level-main"><span class="level-kicker">${level.subtitle}</span><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? '🏆 Passed' : unlocked ? '⭐ Ready' : '🔒 Locked'}</div></article>`;
     }).join('');
     list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session)));
   } catch (error) {
@@ -1324,14 +1345,29 @@ function openStudentDashboard(session) {
     return;
   }
 
-  showDashboard(session);
-  dashboard.hidden = false;
-  dashboard.style.display = 'block';
-  dashboard.scrollIntoView({
-    behavior: 'smooth',
-    block: 'start'
-  });
+  window.location.href = './dashboard.html';
 }
+
+$('#dashboardAvatarForm')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const status=$('#dashboardAvatarStatus'), input=$('#dashboardAvatarInput'), file=input?.files?.[0];
+  if(!currentSession?.user||!file){if(status)status.textContent='Choose a photo before saving.';return;}
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2*1024*1024){if(status)status.textContent='Choose a JPG, PNG or WebP image smaller than 2 MB.';return;}
+  const button=$('#dashboardAvatarForm button[type="submit"]');if(button){button.disabled=true;button.textContent='Uploading...';}
+  try{
+    const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+    const path=`${currentSession.user.id}/avatar-${Date.now()}.${ext}`;
+    const {error:uploadError}=await supabase.storage.from('student-avatars').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+    if(uploadError)throw uploadError;
+    const {data:urlData}=supabase.storage.from('student-avatars').getPublicUrl(path);
+    const {data,error}=await supabase.auth.updateUser({data:{avatar_url:urlData.publicUrl}});if(error)throw error;
+    currentSession={...currentSession,user:data.user};
+    const img=$('#dashboardAvatarImage');if(img){img.src=urlData.publicUrl;img.hidden=false;}
+    const fallback=$('#dashboardAvatarFallback');if(fallback)fallback.hidden=true;
+    if(status)status.textContent='Profile photo updated successfully.';if(input)input.value='';
+  }catch(error){console.error('Avatar upload error:',error);if(status)status.textContent=error.message||'Photo upload failed. Check storage setup.';}
+  finally{if(button){button.disabled=false;button.textContent='Save photo';}}
+});
 
 /* Save the student's date of birth to their authenticated profile. */
 $('#dashboardProfileForm')?.addEventListener('submit', async event => {
@@ -1383,7 +1419,7 @@ function hideDashboard() {
   adminLoadedUserId = '';
 
   dashboard.style.display = 'none';
-  mainElement.style.display = '';
+  if (mainElement) mainElement.style.display = '';
 
   // Show homepage header and footer again
   const footer = document.querySelector('.footer');
@@ -1421,7 +1457,7 @@ function hideDashboard() {
 
     hideDashboard();
     closeAllModals();
-
+    if (document.body.classList.contains('dashboard-page')) { window.location.href = './index.html'; return; }
     showToast('You have logged out successfully.');
 
   } catch (error) {
@@ -1539,14 +1575,14 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (error) throw error;
 
       if (!data || data.length === 0) {
-        jobGrid.innerHTML =
-          '<p>No published jobs are available right now.</p>';
+        jobGrid.innerHTML = '<div class="job-empty-state"><strong>No jobs were returned from Supabase.</strong><p>Check whether the Jobs table has a public read policy or whether it contains records.</p><button type="button" class="btn btn-outline" id="retryJobs">Try again</button></div>';
+        $('#retryJobs',jobGrid)?.addEventListener('click',loadJobs);
         return;
       }
 
       jobGrid.innerHTML = data.map(job => {
         const title = getValue(job, [
-          'title', 'Title', 'job_title', 'JobTitle', 'name'
+          'title','Title','job_title','JobTitle','jobTitle','Job Title','job_name','name'
         ], 'Government Job');
 
         const organization = getValue(job, [
@@ -1615,8 +1651,8 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     } catch (error) {
       console.error('Job loading error:', error);
 
-      jobGrid.innerHTML =
-        '<p>Unable to load jobs right now. Please try again later.</p>';
+      jobGrid.innerHTML = `<div class="job-empty-state"><strong>Unable to load jobs.</strong><p>${escapeHTML(error?.message || 'Check the Jobs table permissions in Supabase.')}</p><button type="button" class="btn btn-outline" id="retryJobs">Try again</button></div>`;
+      $('#retryJobs',jobGrid)?.addEventListener('click',loadJobs);
     }
   }
 
