@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CrackMode Beginner level assessments and learning path.">
+  <title>Beginner Test | CrackMode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .beginner-page-wrap{padding-top:28px;padding-bottom:52px}
+    .beginner-back-link{display:inline-block;margin:0 0 18px;color:#5141c8;font-weight:700;text-decoration:none}
+    .beginner-page-heading{background:linear-gradient(115deg,#174d37,#3ca56d 58%,#a9d957)!important}
+    .beginner-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+    .beginner-info-grid article{display:flex;flex-direction:column;gap:7px;padding:19px;border:1px solid #d9edcf;border-radius:17px;background:linear-gradient(140deg,#f5ffef,#e5f7db);box-shadow:0 8px 20px rgba(42,113,61,.08)}
+    .beginner-info-grid article>span{font-size:25px}.beginner-info-grid strong{color:#20583a;font-size:16px}.beginner-info-grid small{color:#526b58;line-height:1.5}
+    .beginner-tests-card{padding:24px;margin-top:14px}.beginner-tests-card h2{margin:4px 0 6px}
+    .beginner-tests-card .dashboard-level-item{cursor:default!important}
+    .beginner-tests-card .dashboard-level-item:focus{outline:none}
+    @media(max-width:650px){.beginner-info-grid{grid-template-columns:1fr}.beginner-tests-card{padding:17px}}
+  </style>
+</head>
+<body class="beginner-test-page">
+  <div class="topbar"><div class="container topbar-inner"><span>Telangana government jobs · Exam prep · Online classes</span><span class="topbar-right">Beginner assessment</span></div></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="./index.html" aria-label="CrackMode home"><span class="brand-mark">CM</span><span>Crack<span class="brand-accent">Mode</span><small>TELANGANA · JOBS · PREP</small></span></a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="./index.html">Home</a>
+        <a href="./dashboard.html">My Dashboard</a>
+        <a href="./index.html#jobs">Government Jobs</a>
+      </nav>
+    </div>
+  </header>
+  <main style="display:none"></main>
+  <footer class="footer"><div class="container footer-bottom"><span>© <span id="year"></span> CrackMode. All rights reserved.</span><span>Independent educational platform.</span></div></footer>
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal">
+      <div class="eyebrow">STUDENT AREA</div><h2 id="loginTitle">Student login</h2>
+      <p id="authDescription">Login to your CrackMode student account.</p>
+      <form id="loginForm"><label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label><label>Password<input type="password" name="password" autocomplete="current-password" required placeholder="Enter your password"></label><button class="btn btn-primary full" type="submit" id="loginSubmit">Login</button></form>
+      <button type="button" class="small-link" id="forgotPassword">Forgot password?</button>
+      <form id="resetPasswordForm" style="display:none"><label>New password<input type="password" name="password" autocomplete="new-password" required minlength="8"></label><label>Confirm new password<input type="password" name="confirmPassword" autocomplete="new-password" required minlength="8"></label><button class="btn btn-primary full" type="submit" id="resetPasswordSubmit">Save new password</button></form>
+      <p id="authMessage" role="status" aria-live="polite" style="display:none"></p>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
