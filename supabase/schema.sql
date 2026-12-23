@@ -219,7 +219,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public, pg_temp
-as $
+as $$
 declare
   v_student uuid := auth.uid();
   v_test public.practice_tests%rowtype;
@@ -278,7 +278,7 @@ begin
     'questions', v_questions
   );
 end;
-$;
+$$;
 
 -- Answers are scored server-side. The client never receives correct_option.
 create or replace function public.submit_level_test(p_test_id uuid, p_answers jsonb)
@@ -286,7 +286,7 @@ returns jsonb
 language plpgsql
 security definer
 set search_path = public, pg_temp
-as $
+as $$
 declare
   v_student uuid := auth.uid();
   v_test public.practice_tests%rowtype;
@@ -345,7 +345,8 @@ begin
     from jsonb_array_elements(p_answers) as ans(value)
     where ans.value->>'question_id' = q.id::text
     limit 1;
-    if a is null or (a->>'selected_option') !~ '^[0-9]+
+    if a is null or (a->>'selected_option') !~ '^[0-9]+$' then
+      raise exception 'One or more answers are invalid.';
     end if;
     if (a->>'selected_option')::integer < 0
        or (a->>'selected_option')::integer >= (
@@ -418,7 +419,7 @@ begin
     'next_level_unlocked', v_passed and v_test.level <> 'expert'
   );
 end;
-$;
+$$;
 
 revoke all on function public.get_level_test(uuid) from public;
 revoke all on function public.submit_level_test(uuid, jsonb) from public;
@@ -502,7 +503,7 @@ grant execute on function public.submit_level_test(uuid, jsonb) to authenticated
     'next_level_unlocked', v_passed and v_test.level <> 'expert'
   );
 end;
-$;
+$$;
 
 revoke all on function public.get_level_test(uuid) from public;
 revoke all on function public.submit_level_test(uuid, jsonb) from public;
@@ -586,7 +587,7 @@ grant execute on function public.submit_level_test(uuid, jsonb) to authenticated
     'next_level_unlocked', v_passed and v_test.level <> 'expert'
   );
 end;
-$;
+$$;
 
 revoke all on function public.get_level_test(uuid) from public;
 revoke all on function public.submit_level_test(uuid, jsonb) from public;
@@ -670,7 +671,7 @@ grant execute on function public.submit_level_test(uuid, jsonb) to authenticated
     'next_level_unlocked', v_passed and v_test.level <> 'expert'
   );
 end;
-$;
+$$;
 
 revoke all on function public.get_level_test(uuid) from public;
 revoke all on function public.submit_level_test(uuid, jsonb) from public;
