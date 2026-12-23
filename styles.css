@@ -1420,3 +1420,9 @@ textarea {
 #authMessage {
   overflow-wrap: anywhere;
 }
+
+
+/* CrackMode job loading and empty states */
+.job-empty-state{grid-column:1/-1;padding:24px;border:1px solid #d9def5;border-radius:16px;background:linear-gradient(135deg,#f4f3ff,#fff);color:var(--ink)}
+.job-empty-state strong{display:block;margin-bottom:6px}
+.job-empty-state p{color:var(--muted);font-size:13px;margin-bottom:12px}
