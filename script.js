@@ -381,6 +381,71 @@ if (navLoginButton) {
      FRIENDLY AUTH ERROR MESSAGES
   ======================================= */
 
+  /* Phone OTP and Google OAuth. Supabase SMS provider configuration is required. */
+  let phoneOtpPending = false;
+  const phoneAuthForm = $('#phoneAuthForm');
+  const googleSignInButton = $('#googleSignIn');
+  const phoneAuthSubmit = $('#phoneAuthSubmit');
+  const phoneOtpLabel = $('#phoneOtpLabel');
+  const phoneNameLabel = $('#phoneNameLabel');
+  const phoneEmailLabel = $('#phoneEmailLabel');
+
+  googleSignInButton?.addEventListener('click', async () => {
+    clearAuthMessage();
+    setButtonLoading(googleSignInButton, true, 'Connecting to Google...');
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: SITE_URL + 'dashboard.html' }
+      });
+      if (error) throw error;
+    } catch (error) {
+      showAuthMessage(error?.message || 'Google sign-in could not start.');
+      setButtonLoading(googleSignInButton, false);
+    }
+  });
+
+  phoneAuthForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    clearAuthMessage();
+    const phone = phoneAuthForm.elements.phone.value.trim();
+    const otp = phoneAuthForm.elements.otp.value.trim();
+    const name = phoneAuthForm.elements.phone_name.value.trim();
+    const email = phoneAuthForm.elements.phone_email.value.trim();
+    if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) {
+      showAuthMessage('Enter your mobile number with country code, for example +919876543210.');
+      return;
+    }
+    setButtonLoading(phoneAuthSubmit, true, phoneOtpPending ? 'Verifying...' : 'Sending code...');
+    try {
+      if (!phoneOtpPending) {
+        const options = { shouldCreateUser: true };
+        if (name) options.data = { full_name: name, email: email || null };
+        const { error } = await supabase.auth.signInWithOtp({ phone, options });
+        if (error) throw error;
+        phoneOtpPending = true;
+        phoneOtpLabel.hidden = false;
+        phoneNameLabel.hidden = true;
+        phoneEmailLabel.hidden = true;
+        phoneAuthForm.elements.otp.required = true;
+        phoneAuthSubmit.textContent = 'Verify code and continue';
+        showAuthMessage('SMS code sent. Enter the code to continue.', true);
+      } else {
+        if (!/^\\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
+        const { data, error } = await supabase.auth.verifyOtp({ phone, token: otp, type: 'sms' });
+        if (error) throw error;
+        if (!data.session) throw new Error('Verification succeeded but no login session was returned.');
+        currentSession = data.session;
+        window.location.href = './dashboard.html';
+      }
+    } catch (error) {
+      showAuthMessage(error?.message || 'Mobile verification failed. Please try again.');
+    } finally {
+      setButtonLoading(phoneAuthSubmit, false);
+      if (phoneOtpPending) phoneAuthSubmit.textContent = 'Verify code and continue';
+    }
+  });
+
   function friendlyAuthError(error) {
     const message = String(error?.message || '').toLowerCase();
 
