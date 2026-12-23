@@ -919,6 +919,35 @@
 
   <!-- MAIN JAVASCRIPT -->
   <script type="module" src="./script.js?v=menu-fix-20261223"></script>
+  <script>
+    (() => {
+      const button = document.getElementById('menuToggle');
+      const nav = document.getElementById('mainNav');
+      if (!button || !nav) return;
+      const closeMenu = () => {
+        nav.classList.remove('active');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', 'Open navigation');
+        button.textContent = '☰';
+      };
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const open = !nav.classList.contains('active');
+        nav.classList.toggle('active', open);
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        button.textContent = open ? '✕' : '☰';
+      });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('click', event => {
+        if (!nav.contains(event.target) && !button.contains(event.target)) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') closeMenu();
+      });
+    })();
+  </script>
 
 </body>
 </html>
