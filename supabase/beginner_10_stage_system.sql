@@ -65,6 +65,11 @@ update public.student_level_progress
 set passed=false, best_score=null, total_marks=null, score_percentage=null, unlocked=true, updated_at=now()
 where level='beginner';
 
+-- Clear old level unlock flags so the former one-test Beginner result cannot bypass the new journey.
+update public.student_level_progress
+set passed=false, best_score=null, total_marks=null, score_percentage=null, unlocked=false, updated_at=now()
+where level in ('intermediate','advanced','expert');
+
 create or replace function public.get_beginner_stage(p_stage integer)
 returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
 declare v_student uuid:=auth.uid(); v_progress public.beginner_stage_progress%rowtype; v_ids uuid[]; v_questions jsonb; v_session uuid;
@@ -118,6 +123,9 @@ begin
    insert into public.student_level_progress(student_id,level,best_score,total_marks,score_percentage,passed,unlocked,updated_at)
    values(v_student,'beginner',25,25,100,true,true,now())
    on conflict(student_id,level) do update set best_score=25,total_marks=25,score_percentage=100,passed=true,unlocked=true,updated_at=now();
+   insert into public.student_level_progress(student_id,level,unlocked,updated_at)
+   values(v_student,'intermediate',true,now())
+   on conflict(student_id,level) do update set unlocked=true,updated_at=now();
   end if;
  else
   update public.beginner_stage_progress set current_stage=1,highest_unlocked=1,passed_stages='{}',completed=false,updated_at=now() where student_id=v_student;
