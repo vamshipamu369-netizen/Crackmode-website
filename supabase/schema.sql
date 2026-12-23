@@ -346,6 +346,173 @@ begin
     where ans.value->>'question_id' = q.id::text
     limit 1;
     if a is null or (a->>'selected_option') !~ '^[0-9]+
+    end if;
+    if (a->>'selected_option')::integer < 0
+       or (a->>'selected_option')::integer >= (
+         select jsonb_array_length(options)
+         from public.test_questions where id = q.id
+       ) then
+      raise exception 'One or more selected options are invalid.';
+    end if;
+    if (a->>'selected_option')::integer = q.correct_option then
+      v_score := v_score + q.points;
+    end if;
+  end loop;
+
+  if v_total <= 0 or v_total <> v_test.total_marks then
+    raise exception 'Assessment question marks must add up to the published total marks.';
+  end if;
+
+  v_percentage := round((v_score / v_total) * 100, 2);
+  v_passed := v_percentage >= v_test.pass_percentage;
+
+  insert into public.test_attempts
+    (student_id, test_id, score, total_marks, score_percentage, passed)
+  values
+    (v_student, p_test_id, v_score, v_total, v_percentage, v_passed);
+
+  insert into public.student_level_progress
+    (student_id, level, best_score, total_marks, score_percentage, passed, unlocked, updated_at)
+  values
+    (v_student, v_test.level, v_score, v_total, v_percentage, v_passed, true, now())
+  on conflict (student_id, level) do update set
+    best_score = case
+      when public.student_level_progress.score_percentage is null
+        or excluded.score_percentage > public.student_level_progress.score_percentage
+      then excluded.best_score else public.student_level_progress.best_score end,
+    total_marks = case
+      when public.student_level_progress.score_percentage is null
+        or excluded.score_percentage > public.student_level_progress.score_percentage
+      then excluded.total_marks else public.student_level_progress.total_marks end,
+    score_percentage = greatest(
+      coalesce(public.student_level_progress.score_percentage, 0),
+      excluded.score_percentage
+    ),
+    passed = public.student_level_progress.passed or excluded.passed,
+    unlocked = true,
+    updated_at = now();
+
+  if v_passed then
+    v_next := case v_test.level
+      when 'beginner' then 'intermediate'
+      when 'intermediate' then 'advanced'
+      when 'advanced' then 'expert'
+      else null
+    end;
+    if v_next is not null then
+      insert into public.student_level_progress
+        (student_id, level, unlocked, updated_at)
+      values (v_student, v_next, true, now())
+      on conflict (student_id, level) do update set
+        unlocked = true,
+        updated_at = now();
+    end if;
+  end if;
+
+  return jsonb_build_object(
+    'score', v_score,
+    'total_marks', v_total,
+    'percentage', v_percentage,
+    'passed', v_passed,
+    'pass_percentage', v_test.pass_percentage,
+    'next_level_unlocked', v_passed and v_test.level <> 'expert'
+  );
+end;
+$;
+
+revoke all on function public.get_level_test(uuid) from public;
+revoke all on function public.submit_level_test(uuid, jsonb) from public;
+grant execute on function public.get_level_test(uuid) to authenticated;
+grant execute on function public.submit_level_test(uuid, jsonb) to authenticated;
+
+-- No student-facing insert/update/delete policies are provided for courses,
+-- lessons, tests, materials, class schedules, or enrolment administration.
+-- Manage those records from the trusted Supabase dashboard only.
+ then
+      raise exception 'One or more answers are invalid.';
+    end if;
+    if (a->>'selected_option')::integer < 0
+       or (a->>'selected_option')::integer >= (
+         select jsonb_array_length(options)
+         from public.test_questions where id = q.id
+       ) then
+      raise exception 'One or more selected options are invalid.';
+    end if;
+    if (a->>'selected_option')::integer = q.correct_option then
+      v_score := v_score + q.points;
+    end if;
+  end loop;
+
+  if v_total <= 0 or v_total <> v_test.total_marks then
+    raise exception 'Assessment question marks must add up to the published total marks.';
+  end if;
+
+  v_percentage := round((v_score / v_total) * 100, 2);
+  v_passed := v_percentage >= v_test.pass_percentage;
+
+  insert into public.test_attempts
+    (student_id, test_id, score, total_marks, score_percentage, passed)
+  values
+    (v_student, p_test_id, v_score, v_total, v_percentage, v_passed);
+
+  insert into public.student_level_progress
+    (student_id, level, best_score, total_marks, score_percentage, passed, unlocked, updated_at)
+  values
+    (v_student, v_test.level, v_score, v_total, v_percentage, v_passed, true, now())
+  on conflict (student_id, level) do update set
+    best_score = case
+      when public.student_level_progress.score_percentage is null
+        or excluded.score_percentage > public.student_level_progress.score_percentage
+      then excluded.best_score else public.student_level_progress.best_score end,
+    total_marks = case
+      when public.student_level_progress.score_percentage is null
+        or excluded.score_percentage > public.student_level_progress.score_percentage
+      then excluded.total_marks else public.student_level_progress.total_marks end,
+    score_percentage = greatest(
+      coalesce(public.student_level_progress.score_percentage, 0),
+      excluded.score_percentage
+    ),
+    passed = public.student_level_progress.passed or excluded.passed,
+    unlocked = true,
+    updated_at = now();
+
+  if v_passed then
+    v_next := case v_test.level
+      when 'beginner' then 'intermediate'
+      when 'intermediate' then 'advanced'
+      when 'advanced' then 'expert'
+      else null
+    end;
+    if v_next is not null then
+      insert into public.student_level_progress
+        (student_id, level, unlocked, updated_at)
+      values (v_student, v_next, true, now())
+      on conflict (student_id, level) do update set
+        unlocked = true,
+        updated_at = now();
+    end if;
+  end if;
+
+  return jsonb_build_object(
+    'score', v_score,
+    'total_marks', v_total,
+    'percentage', v_percentage,
+    'passed', v_passed,
+    'pass_percentage', v_test.pass_percentage,
+    'next_level_unlocked', v_passed and v_test.level <> 'expert'
+  );
+end;
+$;
+
+revoke all on function public.get_level_test(uuid) from public;
+revoke all on function public.submit_level_test(uuid, jsonb) from public;
+grant execute on function public.get_level_test(uuid) to authenticated;
+grant execute on function public.submit_level_test(uuid, jsonb) to authenticated;
+
+-- No student-facing insert/update/delete policies are provided for courses,
+-- lessons, tests, materials, class schedules, or enrolment administration.
+-- Manage those records from the trusted Supabase dashboard only.
+ then
       raise exception 'One or more answers are invalid.';
     end if;
     if (a->>'selected_option')::integer < 0
