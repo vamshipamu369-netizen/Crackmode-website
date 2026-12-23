@@ -40,3 +40,8 @@ using (
   bucket_id = 'student-avatars'
   and (storage.foldername(name))[1] = (select auth.uid())::text
 );
+
+drop policy if exists "Public can view profile photos" on storage.objects;
+create policy "Public can view profile photos"
+on storage.objects for select to public
+using (bucket_id = 'student-avatars');
