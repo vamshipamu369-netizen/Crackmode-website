@@ -59,6 +59,12 @@ from jsonb_to_recordset($beginner_questions$[{"stage":1,"subject":"English","pos
 as x(stage integer,subject text,position integer,prompt text,options jsonb,correct_option integer)
 on conflict(stage,subject,position) do update set prompt=excluded.prompt,options=excluded.options,correct_option=excluded.correct_option;
 
+-- The previous single Beginner quiz must not unlock Intermediate anymore.
+-- Intermediate becomes eligible only after all ten new Beginner stages are passed.
+update public.student_level_progress
+set passed=false, best_score=null, total_marks=null, score_percentage=null, unlocked=true, updated_at=now()
+where level='beginner';
+
 create or replace function public.get_beginner_stage(p_stage integer)
 returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
 declare v_student uuid:=auth.uid(); v_progress public.beginner_stage_progress%rowtype; v_ids uuid[]; v_questions jsonb; v_session uuid;
@@ -108,8 +114,15 @@ begin
    highest_unlocked=greatest(highest_unlocked,least(v_session.stage+1,10)),
    passed_stages=case when v_session.stage=any(passed_stages) then passed_stages else array_append(passed_stages,v_session.stage) end,
    completed=(v_session.stage=10),updated_at=now() where student_id=v_student;
+  if v_session.stage=10 then
+   insert into public.student_level_progress(student_id,level,best_score,total_marks,score_percentage,passed,unlocked,updated_at)
+   values(v_student,'beginner',25,25,100,true,true,now())
+   on conflict(student_id,level) do update set best_score=25,total_marks=25,score_percentage=100,passed=true,unlocked=true,updated_at=now();
+  end if;
  else
   update public.beginner_stage_progress set current_stage=1,highest_unlocked=1,passed_stages='{}',completed=false,updated_at=now() where student_id=v_student;
+  update public.student_level_progress set passed=false,best_score=null,total_marks=null,score_percentage=null,unlocked=true,updated_at=now()
+  where student_id=v_student and level='beginner';
  end if;
  return jsonb_build_object('stage',v_session.stage,'score',v_score,'total_marks',25,'correct_count',v_correct,'question_count',50,
   'passed',v_passed,'next_stage',case when v_passed and v_session.stage<10 then v_session.stage+1 else null end,
