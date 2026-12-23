@@ -1059,7 +1059,37 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-level-item.is-locked{opacity:.78;filter:saturate(.45)}#crackmodeDashboard .level-kicker{color:#68738c;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}#crackmodeDashboard .dashboard-level-main h3{margin:3px 0 5px;font-size:18px}#crackmodeDashboard .dashboard-level-score{font-size:12px;color:#3c4770}
     @media(max-width:560px){#crackmodeDashboard .dashboard-level-item:nth-child(odd){margin-right:18px}#crackmodeDashboard .dashboard-level-item:nth-child(even){margin-left:18px}#crackmodeDashboard .dashboard-level-item{grid-template-columns:58px minmax(0,1fr);gap:12px}#crackmodeDashboard .level-node{width:54px;height:54px;font-size:25px}#crackmodeDashboard .dashboard-level-item:after{left:42px}#crackmodeDashboard .dashboard-level-score{grid-column:2;text-align:left}#crackmodeDashboard .dashboard-profile-hero{align-items:flex-start}#crackmodeDashboard .dashboard-avatar{width:68px;height:68px;flex-basis:68px}}
     #navLogout{cursor:pointer}
-  `;
+    /* Dashboard shares the home page's dark plum, violet and neon-lime palette. */
+    #crackmodeDashboard{background:radial-gradient(ellipse at 8% 0%,rgba(139,92,246,.18),transparent 34%),#100d20;color:#f8f7ff}
+    #crackmodeDashboard .dashboard-heading{background:radial-gradient(circle at 90% 10%,rgba(192,132,252,.28),transparent 34%),linear-gradient(120deg,#29184b,#17132b);border:1px solid rgba(211,197,255,.16);box-shadow:0 18px 45px rgba(0,0,0,.28)}
+    #crackmodeDashboard .dashboard-heading .dashboard-eyebrow{color:#d6ff57}
+    #crackmodeDashboard .dashboard-heading>p:last-child{color:#d2cbe7}
+    #crackmodeDashboard .dashboard-card{background:linear-gradient(145deg,#211a38,#181329);color:#f8f7ff;border:1px solid rgba(211,197,255,.16);box-shadow:0 16px 38px rgba(0,0,0,.22)}
+    #crackmodeDashboard .dashboard-card h2,#crackmodeDashboard .dashboard-card h3{color:#fff}
+    #crackmodeDashboard .dashboard-empty,#crackmodeDashboard .dashboard-card p{color:#c4bddb}
+    #crackmodeDashboard .dashboard-eyebrow{color:#d6ff57}
+    #crackmodeDashboard .dashboard-profile-grid p{background:#29213f;border:1px solid rgba(211,197,255,.12);border-radius:12px}
+    #crackmodeDashboard .dashboard-profile-grid span,#crackmodeDashboard .dashboard-profile-grid strong{color:#eee8ff}
+    #crackmodeDashboard .dashboard-avatar-form{background:#29213f;border:1px solid rgba(211,197,255,.14)}
+    #crackmodeDashboard .dashboard-avatar-form label,#crackmodeDashboard .dashboard-profile-form label{color:#fff}
+    #crackmodeDashboard .dashboard-profile-form{background:#211a38;border:1px solid rgba(211,197,255,.14);border-radius:14px;padding:14px}
+    #crackmodeDashboard input[type="date"],#crackmodeDashboard input[type="file"]{color-scheme:light;background:#fff;color:#201936;border:1px solid #ded7ed;border-radius:10px;padding:10px;max-width:100%}
+    #crackmodeDashboard .dashboard-button{background:#d6ff57;color:#17132b;border:0;border-radius:12px;font-weight:800}
+    #crackmodeDashboard .dashboard-button:hover{background:#c3f23f}
+    #crackmodeDashboard .dashboard-list-item,#crackmodeDashboard .dashboard-mini-card{background:#29213f;border:1px solid rgba(211,197,255,.13);border-radius:14px;padding:13px;margin:9px 0}
+    #crackmodeDashboard .dashboard-list-item{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    #crackmodeDashboard .dashboard-list-item strong,#crackmodeDashboard .dashboard-mini-card h3{color:#fff}
+    #crackmodeDashboard .dashboard-list-item small,#crackmodeDashboard .dashboard-meta{display:block;color:#b9b3d2;font-size:12px;margin-top:4px}
+    #crackmodeDashboard .dashboard-content-link{color:#d6ff57;font-weight:800;text-decoration:none;white-space:nowrap}
+    #crackmodeDashboard .dashboard-progress-summary{display:flex;align-items:baseline;gap:10px;padding:14px;background:#29213f;border-radius:14px}
+    #crackmodeDashboard .dashboard-progress-summary strong{font-size:32px;color:#d6ff57}
+    #crackmodeDashboard .dashboard-progress-summary span{color:#eee8ff}
+    #crackmodeDashboard .dashboard-assessment{background:#211a38;color:#fff;border:1px solid rgba(211,197,255,.16);border-radius:16px;padding:16px}
+    #crackmodeDashboard .dashboard-question{border-color:rgba(211,197,255,.2)}
+    #crackmodeDashboard .dashboard-answer{color:#eee8ff}
+    #crackmodeDashboard .dashboard-answer input{accent-color:#d6ff57}
+    @media(max-width:600px){#crackmodeDashboard .dashboard-list-item{align-items:flex-start;flex-direction:column}#crackmodeDashboard .dashboard-profile-actions{align-items:stretch;flex-direction:column}#crackmodeDashboard .dashboard-profile-actions>*{width:100%}}
+  \`;
 
   document.head.appendChild(dashboardStyles);
 
@@ -1093,7 +1123,7 @@ if (loginForm) {
         <form id="dashboardProfileForm" class="dashboard-profile-form">
           <label for="dashboardDobInput">Add or update date of birth</label>
           <div class="dashboard-profile-actions">
-            <input type="date" id="dashboardDobInput" name="date_of_birth" required>
+            <input type="date" id="dashboardDobInput" name="date_of_birth" min="1900-01-01" autocomplete="bday" required aria-label="Date of birth">
             <button type="submit" class="dashboard-button">Save date of birth</button>
           </div>
           <p id="dashboardProfileStatus" role="status" aria-live="polite">Your date of birth is private and used to calculate your age.</p>
@@ -1104,7 +1134,7 @@ if (loginForm) {
       <div class="dashboard-section-grid">
         <article class="dashboard-card">
           <h2>My Courses</h2>
-          <p class="dashboard-empty">No course enrolments are linked to your account yet. Course enquiries are not counted as enrolments.</p>
+          <div id="dashboardCourses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your courses...</p></div>
         </article>
         <article class="dashboard-card dashboard-levels-card">
           <h2>Learning Levels &amp; Scores</h2>
@@ -1116,24 +1146,23 @@ if (loginForm) {
         </article>
         <article class="dashboard-card">
           <h2>Learning Progress</h2>
-          <p class="dashboard-empty">Progress will appear after lessons and completion tracking are connected.</p>
+          <div id="dashboardLearningProgress" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning progress...</p></div>
         </article>
         <article class="dashboard-card">
           <h2>Learning History</h2>
-          <p class="dashboard-empty">Your lesson and topic history will appear here once learning activity tracking is available.</p>
+          <div id="dashboardLearningHistory" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning history...</p></div>
         </article>
         <article class="dashboard-card">
           <h2>Practice Tests</h2>
-          <p class="dashboard-empty">Test attempts and scores will appear here after practice tests are available and connected.</p>
+          <div id="dashboardPracticeTests" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading published practice tests...</p></div>
         </article>
         <article class="dashboard-card">
           <h2>Study Materials</h2>
-          <p>Explore the currently published resources on CrackMode.</p>
-          <a class="dashboard-resource-link" href="#resources">View study resources</a>
+          <p>Open published notes and downloadable resources.</p><div id="dashboardStudyMaterials" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading study materials...</p></div>
         </article>
         <article class="dashboard-card">
           <h2>Upcoming Classes</h2>
-          <p class="dashboard-empty">No class schedule is connected to your account yet.</p>
+          <div id="dashboardUpcomingClasses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading upcoming classes...</p></div>
         </article>
         <article class="dashboard-card">
           <h2>Achievements</h2>
@@ -1141,11 +1170,11 @@ if (loginForm) {
         </article>
         <article class="dashboard-card">
           <h2>Recent Activity</h2>
-          <p class="dashboard-empty">Your recent learning activity will appear here once activity tracking is connected.</p>
+          <div id="dashboardRecentActivity" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading recent activity...</p></div>
         </article>
         <article class="dashboard-card">
           <h2>Notifications</h2>
-          <p class="dashboard-empty">You have no dashboard notifications yet.</p>
+          <div id="dashboardNotifications" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading notifications...</p></div>
         </article>
       </div>
 
@@ -1322,7 +1351,7 @@ function showDashboard(session) {
     : 'Not provided';
   if (profileAge) profileAge.textContent = calculateStudentAge(dateOfBirth);
   const dobInput = $('#dashboardDobInput');
-  if (dobInput) dobInput.value = dateOfBirth;
+  if (dobInput) { dobInput.value = dateOfBirth; dobInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   const avatarUrl = user.user_metadata?.avatar_url || '';
   const avatarImage = $('#dashboardAvatarImage');
   const avatarFallback = $('#dashboardAvatarFallback');
@@ -1349,6 +1378,7 @@ function showDashboard(session) {
 
   showElement($('#navLogout'));
   loadDashboardLevels(session);
+  loadDashboardLearningContent(session);
 }
    
    
@@ -1448,6 +1478,92 @@ async function startDashboardAssessment(testId, session) {
     panel.querySelector('.dashboard-result-close')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
     await loadDashboardLevels(session);
   });
+}
+
+/* Load published courses, lessons, materials, tests and the student's own activity. */
+async function loadDashboardLearningContent(session) {
+  const userId = session && session.user && session.user.id;
+  if (!userId) return;
+  const setHTML = (id, html) => { const node = $('#' + id); if (node) node.innerHTML = html; };
+  const empty = message => '<p class="dashboard-empty">' + escapeHTML(message) + '</p>';
+  const targets = ['dashboardCourses','dashboardStudyMaterials','dashboardPracticeTests','dashboardLearningHistory','dashboardLearningProgress','dashboardUpcomingClasses','dashboardNotifications'];
+  const names = ['courses','study materials','practice tests','test history','learning progress','upcoming classes','notifications'];
+  const reportError = (index, error) => {
+    console.error(names[index] + ' loading error:', error);
+    setHTML(targets[index], empty('Could not load ' + names[index] + '. ' + (error && error.message ? error.message : 'Please refresh and try again.')));
+  };
+  const results = await Promise.allSettled([
+    supabase.from('course_enrollments').select('course_id,status,enrolled_at').eq('student_id', userId).order('enrolled_at', { ascending: false }),
+    supabase.from('study_materials').select('id,title,file_url,created_at,course_id').eq('is_published', true).order('created_at', { ascending: false }).limit(12),
+    supabase.from('practice_tests').select('id,title,description,level,pass_percentage,total_marks,created_at').eq('is_published', true).order('created_at', { ascending: true }),
+    supabase.from('test_attempts').select('id,test_id,score,total_marks,score_percentage,passed,attempted_at').eq('student_id', userId).order('attempted_at', { ascending: false }).limit(8),
+    supabase.from('lesson_progress').select('id,lesson_id,completed,last_viewed_at').eq('student_id', userId).order('last_viewed_at', { ascending: false }).limit(30),
+    supabase.from('class_sessions').select('id,title,starts_at,meeting_url').eq('is_published', true).gte('starts_at', new Date().toISOString()).order('starts_at', { ascending: true }).limit(8),
+    supabase.from('student_notifications').select('id,title,message,is_read,created_at').eq('student_id', userId).order('created_at', { ascending: false }).limit(8)
+  ]);
+  const data = results.map((result, index) => {
+    if (result.status === 'rejected') { reportError(index, result.reason); return null; }
+    if (result.value.error) { reportError(index, result.value.error); return null; }
+    return result.value.data || [];
+  });
+  const enrollments = data[0], materials = data[1], tests = data[2], attempts = data[3], progress = data[4], classes = data[5], notifications = data[6];
+
+  if (enrollments) {
+    const courseIds = [...new Set(enrollments.map(row => row.course_id).filter(Boolean))];
+    let courses = [], lessons = [];
+    if (courseIds.length) {
+      const [courseResult, lessonResult] = await Promise.all([
+        supabase.from('courses').select('id,title,description').in('id', courseIds).eq('is_published', true),
+        supabase.from('lessons').select('id,course_id,title,position').in('course_id', courseIds).eq('is_published', true).order('position', { ascending: true })
+      ]);
+      if (courseResult.error) reportError(0, courseResult.error); else courses = courseResult.data || [];
+      if (lessonResult.error) console.warn('Course lesson counts could not be loaded:', lessonResult.error); else lessons = lessonResult.data || [];
+    }
+    const courseMap = new Map(courses.map(course => [course.id, course]));
+    const cards = enrollments.map(enrollment => {
+      const course = courseMap.get(enrollment.course_id);
+      if (!course) return '';
+      const count = lessons.filter(lesson => lesson.course_id === course.id).length;
+      return '<article class="dashboard-mini-card"><h3>' + escapeHTML(course.title) + '</h3><p>' + escapeHTML(course.description || 'Course learning content') + '</p><p class="dashboard-meta">' + count + ' published lesson' + (count === 1 ? '' : 's') + ' · ' + escapeHTML(enrollment.status || 'pending') + '</p></article>';
+    }).filter(Boolean);
+    setHTML('dashboardCourses', cards.length ? cards.join('') : empty(enrollments.length ? 'Your enrolled courses are not currently published.' : 'No course enrolments are linked to your account yet. Enquiries are not counted as enrolments.'));
+  }
+
+  if (materials) setHTML('dashboardStudyMaterials', materials.length ? materials.map(item =>
+    '<article class="dashboard-list-item"><div><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.created_at ? new Date(item.created_at).toLocaleDateString('en-IN') : 'Resource') + '</small></div><a class="dashboard-content-link" href="' + safeURL(item.file_url) + '" target="_blank" rel="noopener noreferrer">Open / Download ↗</a></article>'
+  ).join('') : empty('No published study materials are available yet.'));
+
+  if (tests) {
+    const attemptMap = new Map((attempts || []).map(attempt => [attempt.test_id, attempt]));
+    setHTML('dashboardPracticeTests', tests.length ? tests.map(test => {
+      const last = attemptMap.get(test.id);
+      const lastText = last ? ' · Last score ' + Number(last.score_percentage || 0) + '%' : '';
+      return '<article class="dashboard-list-item"><div><strong>' + escapeHTML(test.title) + '</strong><small>' + escapeHTML(test.level) + ' · ' + Number(test.total_marks) + ' marks · Pass ' + Number(test.pass_percentage) + '%' + lastText + '</small></div><button type="button" class="dashboard-button dashboard-content-test" data-test-id="' + escapeHTML(test.id) + '">Start test</button></article>';
+    }).join('') : empty('No published practice tests are available yet.'));
+    $('#dashboardPracticeTests')?.querySelectorAll('.dashboard-content-test').forEach(button =>
+      button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session))
+    );
+  }
+
+  if (attempts) setHTML('dashboardLearningHistory', attempts.length ? attempts.map(attempt =>
+    '<article class="dashboard-list-item"><div><strong>' + (attempt.passed ? 'Passed assessment' : 'Assessment attempt') + '</strong><small>' + escapeHTML(attempt.attempted_at ? new Date(attempt.attempted_at).toLocaleString('en-IN') : '') + '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0) + '% (' + Number(attempt.score || 0) + '/' + Number(attempt.total_marks || 0) + ')</span></article>'
+  ).join('') : empty('Your assessment history will appear here after your first test.'));
+
+  if (progress) {
+    const completed = progress.filter(item => item.completed).length;
+    setHTML('dashboardLearningProgress', '<div class="dashboard-progress-summary"><strong>' + completed + '</strong><span>completed lesson' + (completed === 1 ? '' : 's') + ' recorded</span></div>' + empty(progress.length ? (progress.length - completed) + ' lesson(s) in progress or not completed.' : 'Your lesson progress will appear after you start an enrolled course.'));
+    setHTML('dashboardRecentActivity', progress.length ? progress.slice(0, 6).map(item =>
+      '<article class="dashboard-list-item"><div><strong>' + (item.completed ? 'Lesson completed' : 'Lesson opened') + '</strong><small>' + escapeHTML(item.last_viewed_at ? new Date(item.last_viewed_at).toLocaleString('en-IN') : '') + '</small></div></article>'
+    ).join('') : empty('No lesson activity yet.'));
+  }
+
+  if (classes) setHTML('dashboardUpcomingClasses', classes.length ? classes.map(item =>
+    '<article class="dashboard-list-item"><div><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(new Date(item.starts_at).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })) + '</small></div>' + (item.meeting_url ? '<a class="dashboard-content-link" href="' + safeURL(item.meeting_url) + '" target="_blank" rel="noopener noreferrer">Join ↗</a>' : '') + '</article>'
+  ).join('') : empty('No upcoming classes have been published.'));
+
+  if (notifications) setHTML('dashboardNotifications', notifications.length ? notifications.map(item =>
+    '<article class="dashboard-list-item"><div><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.message) + '</small><small>' + escapeHTML(item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : '') + '</small></div><span class="dashboard-meta">' + (item.is_read ? 'Read' : 'New') + '</span></article>'
+  ).join('') : empty('You have no notifications yet.'));
 }
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
