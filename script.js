@@ -465,6 +465,7 @@ if (navLoginButton) {
 
         if (data.session) {
           showDashboard(data.session);
+          window.location.href = './dashboard.html';
           closeModal(loginModal);
 
           registerForm.reset();
@@ -551,8 +552,8 @@ if (loginForm) {
       // Save the active session
       currentSession = data.session;
 
-      // Keep homepage visible after login. Details open only on My Dashboard.
       showDashboard(data.session);
+      window.location.href = './dashboard.html';
 
       // Update navigation button
       const navLoginButton = document.querySelector(
@@ -1523,6 +1524,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       showDashboard(data.session);
     } else {
       hideDashboard();
+      if (document.body.classList.contains('dashboard-page')) window.location.href = './index.html';
     }
 
   } catch (error) {
