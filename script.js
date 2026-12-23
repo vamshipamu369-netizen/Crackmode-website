@@ -1808,6 +1808,50 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     form?.addEventListener('submit',async event=>{event.preventDefault();const button=form.querySelector('.beginner-submit'),status=form.querySelector('.beginner-submit-status');const answers=data.questions.map(q=>{const selected=form.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked');return {question_id:q.id,selected_option:selected?Number(selected.value):null};});if(answers.some(a=>a.selected_option===null)){status.textContent='Please answer all 50 questions before submitting.';return;}button.disabled=true;button.textContent='Checking your answers...';status.textContent='Your score is being checked securely.';const result=await supabase.rpc('submit_beginner_stage',{p_session_id:data.session_id,p_answers:answers});if(result.error){status.textContent=result.error.message||'Submission failed.';button.disabled=false;button.textContent='Try submitting again';return;}const score=result.data;mount.innerHTML='<div class="beginner-result"><p class="dashboard-eyebrow">STAGE '+stage+' RESULT</p><h2>'+(score.passed?'🏆 Perfect score!':'Keep practising')+'</h2><p class="beginner-result-score">'+Number(score.score).toFixed(1)+' / 25 marks</p><p>'+score.correct_count+' correct out of 50 · '+(score.passed?'Passed':'Not passed')+'</p><p>'+(score.passed?(score.completed?'You have completed all 10 Beginner stages!':'Stage '+score.next_stage+' is now unlocked.'):'You did not score 25/25. Your Beginner journey has been reset to Stage 1.')+'</p><a class="btn btn-primary" href="./beginner.html">'+(score.passed?'Continue to stages':'Return to Stage 1')+'</a></div>';});
   }
 
+
+  /* EXAM APPLICATION ASSISTANCE */
+  const examApplicationForm = $('#examApplicationForm');
+  const applicationFormStatus = $('#applicationFormStatus');
+  if (examApplicationForm) {
+    examApplicationForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!currentSession?.user?.id) {
+        if (applicationFormStatus) applicationFormStatus.textContent = 'Please sign in before sending an application assistance request.';
+        $('#mainNav .nav-login')?.click();
+        return;
+      }
+      const values = new FormData(examApplicationForm);
+      const request = {
+        student_id: currentSession.user.id,
+        full_name: String(values.get('full_name') || '').trim(),
+        phone: String(values.get('phone') || '').trim(),
+        email: String(values.get('email') || '').trim() || null,
+        exam_name: String(values.get('exam_name') || '').trim(),
+        category: String(values.get('category') || '').trim(),
+        help_type: String(values.get('help_type') || '').trim(),
+        notes: String(values.get('notes') || '').trim() || null
+      };
+      const button = examApplicationForm.querySelector('button[type="submit"]');
+      if (button) { button.disabled = true; button.textContent = 'Sending request...'; }
+      if (applicationFormStatus) applicationFormStatus.textContent = 'Submitting securely...';
+      try {
+        const { error } = await supabase.from('exam_application_requests').insert(request);
+        if (error) throw error;
+        examApplicationForm.reset();
+        if (applicationFormStatus) applicationFormStatus.textContent = 'Your request has been received and saved to your account.';
+        showToast('Application assistance request submitted.');
+      } catch (error) {
+        console.error('Exam application request error:', error);
+        if (applicationFormStatus) applicationFormStatus.textContent =
+          error?.code === '42P01' || String(error?.message || '').toLowerCase().includes('schema cache')
+            ? 'The application request database is not set up yet. The site administrator must run the latest Supabase schema.'
+            : (error?.message || 'Unable to submit your request. Please try again.');
+      } finally {
+        if (button) { button.disabled = false; button.textContent = 'Send application request ↗'; }
+      }
+    });
+  }
+
   /* =======================================
      INITIALIZE JOBS
   ======================================= */
