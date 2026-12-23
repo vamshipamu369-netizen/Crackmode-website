@@ -435,6 +435,10 @@ if (navLoginButton) {
         const { data, error } = await supabase.auth.verifyOtp({ phone, token: otp, type: 'sms' });
         if (error) throw error;
         if (!data.session) throw new Error('Verification succeeded but no login session was returned.');
+        const profile = { full_name: name };
+        if (email) profile.email = email;
+        const { error: profileError } = await supabase.auth.updateUser({ data: profile });
+        if (profileError) console.warn('Phone profile metadata could not be saved:', profileError.message);
         currentSession = data.session;
         window.location.href = './dashboard.html';
       }
