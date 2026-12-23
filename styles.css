@@ -1456,3 +1456,45 @@ textarea {
 .beginner-result p{margin:10px 0}
 .beginner-complete-note{grid-column:1/-1;padding:20px;border-radius:12px;background:#effaf1;color:#25653a}
 @media(max-width:650px){.beginner-stage-grid,.beginner-syllabus-grid{grid-template-columns:1fr}.beginner-stage-card{flex-wrap:wrap}.beginner-stage-card button{margin-left:56px}}
+
+
+/* CRACKMODE GEN-Z VISUAL REFRESH */
+:root{--ink:#19152f;--muted:#77728e;--blue:#7657f5;--purple:#8a5cf6;--pale:#f7f5ff;--line:#e9e4f8;--green:#b8f34a;--shadow:0 18px 50px rgba(54,35,120,.12)}
+body{background:#fff;color:var(--ink)}
+.topbar{background:#17132f;color:#e9e3ff}
+.site-header{background:rgba(255,255,255,.94);box-shadow:0 8px 30px rgba(36,22,82,.05)}
+.brand-mark{background:linear-gradient(135deg,#7357ff,#bd69ff);box-shadow:0 8px 20px rgba(115,87,255,.25)}
+.brand-accent,#mainNav>a:hover{color:#7357ff}
+.btn{border-radius:14px}
+.btn-primary{color:#17132f;background:linear-gradient(115deg,#c4f56a,#a7ed54);box-shadow:0 10px 24px rgba(150,220,70,.22)}
+.hero{padding-top:92px;background:radial-gradient(ellipse at 78% 18%,rgba(178,145,255,.28),transparent 34%),radial-gradient(ellipse at 8% 85%,rgba(196,245,106,.2),transparent 28%),linear-gradient(135deg,#f8f6ff,#f1edff 52%,#f8fff0)}
+.hero h1{letter-spacing:-2.6px}
+.hero h1 em,.resources-grid h2 em{color:#7957ed}
+.eyebrow{color:#7655e9}
+.hero-card{border:1px solid rgba(255,255,255,.9);border-radius:28px;box-shadow:0 28px 75px rgba(56,35,120,.16)}
+.visual-icon{background:linear-gradient(135deg,#7657f5,#bd76ff)}
+.floating-note{border:1px solid #eee9ff;border-radius:16px;box-shadow:0 15px 35px rgba(56,35,120,.12)}
+.quick-grid>div{padding:12px;border-radius:16px;transition:.2s}
+.quick-grid>div:hover{background:#f7f4ff;transform:translateY(-3px)}
+.quick-icon,.feature-icon{background:#f0ebff;color:#7657f5;border-radius:14px}
+.section{padding-top:90px;padding-bottom:90px}
+.section-heading h2,.contact-grid h2{letter-spacing:-1.4px}
+.job-card,.class-card{border-radius:22px;border-color:#eee9f8;box-shadow:0 9px 28px rgba(49,34,100,.055)}
+.job-card:hover,.class-card:hover{border-color:#cfc2ff;box-shadow:0 18px 42px rgba(75,49,155,.12)}
+.job-card a{border-radius:10px;background:#f0ebff;color:#6d4bea}
+.filter{border-radius:14px}
+.filter.active,.filter:hover{background:#7657f5;border-color:#7657f5}
+.classes-section,.contact-section{background:linear-gradient(180deg,#f8f6ff,#f5f8ff)}
+.apply-section{background:linear-gradient(130deg,#f6f2ff,#f7fff0)}
+.apply-grid{align-items:start}
+.apply-copy h2{font-family:'Manrope',sans-serif;font-size:clamp(32px,4.5vw,48px);line-height:1.15;letter-spacing:-1.8px}
+.apply-copy h2 em{color:#7657f5;font-style:normal}
+.apply-form{border:1px solid #e9e1ff;border-radius:24px;box-shadow:0 20px 55px rgba(67,42,140,.12)}
+.apply-form input,.apply-form select,.apply-form textarea{border-radius:12px;border-color:#e6e0f3}
+.apply-form input:focus,.apply-form select:focus,.apply-form textarea:focus{outline:3px solid rgba(118,87,245,.13);border-color:#7657f5}
+.cta-section{background:radial-gradient(circle at 85% 20%,rgba(173,129,255,.35),transparent 30%),linear-gradient(120deg,#17132f,#4e32a6)}
+.notice-box{border-radius:16px}
+.modal{border-radius:24px}
+.toast{border-radius:14px}
+.footer{background:#17132f;color:#e8e3f8}
+@media(max-width:760px){.hero{padding-top:58px}.section{padding-top:62px;padding-bottom:62px}.apply-grid{gap:28px}.apply-form{padding:22px}.topbar-right{display:none}}
