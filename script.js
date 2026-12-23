@@ -1612,100 +1612,39 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
   async function loadJobs() {
     const jobGrid = $('#jobGrid');
-
-    if (!jobGrid) return;
-
-    jobGrid.innerHTML = '<p>Loading government jobs...</p>';
-
+    const upcomingGrid = $('#upcomingJobsGrid');
+    if (!jobGrid && !upcomingGrid) return;
+    if (jobGrid) jobGrid.innerHTML = '<p>Loading government jobs...</p>';
+    if (upcomingGrid) upcomingGrid.innerHTML = '<p>Loading upcoming jobs...</p>';
     try {
-      const { data, error } = await supabase
-        .from('Jobs')
-        .select('*');
-
+      const { data, error } = await supabase.from('Jobs').select('*');
       if (error) throw error;
-
-      if (!data || data.length === 0) {
-        jobGrid.innerHTML = '<div class="job-empty-state"><strong>No jobs were returned from Supabase.</strong><p>Check whether the Jobs table has a public read policy or whether it contains records.</p><button type="button" class="btn btn-outline" id="retryJobs">Try again</button></div>';
-        $('#retryJobs',jobGrid)?.addEventListener('click',loadJobs);
-        return;
-      }
-
-      jobGrid.innerHTML = data.map(job => {
-        const title = getValue(job, [
-          'title','Title','job_title','JobTitle','jobTitle','Job Title','job_name','name'
-        ], 'Government Job');
-
-        const organization = getValue(job, [
-          'organization', 'Organization', 'department',
-          'Department', 'company', 'Company'
-        ], '');
-
-        const location = getValue(job, [
-          'location', 'Location', 'state', 'State'
-        ], '');
-
-        const qualification = getValue(job, [
-          'qualification', 'Qualification', 'education',
-          'Education'
-        ], '');
-
-        const lastDate = getValue(job, [
-          'last_date', 'LastDate', 'lastDate',
-          'application_deadline', 'deadline'
-        ], '');
-
-        const description = getValue(job, [
-          'description', 'Description', 'details', 'Details'
-        ], '');
-
-        const link = getValue(job, [
-          'application_url', 'ApplicationURL',
-          'apply_link', 'ApplyLink', 'url', 'URL'
-        ], '');
-
-        const category = getValue(job, [
-          'category', 'Category', 'job_type', 'JobType',
-          'state', 'State'
-        ], '');
-
-        return `
-          <article class="job-card"
-            data-category="${escapeHTML(category)}">
-
-            <div class="job-card-content">
-              <h3>${escapeHTML(title)}</h3>
-
-              ${organization ? `<p><strong>Organization:</strong> ${escapeHTML(organization)}</p>` : ''}
-
-              ${location ? `<p><strong>Location:</strong> ${escapeHTML(location)}</p>` : ''}
-
-              ${qualification ? `<p><strong>Qualification:</strong> ${escapeHTML(qualification)}</p>` : ''}
-
-              ${lastDate ? `<p><strong>Last Date:</strong> ${escapeHTML(lastDate)}</p>` : ''}
-
-              ${description ? `<p>${escapeHTML(description)}</p>` : ''}
-
-              ${link ? `
-                <a class="btn btn-primary"
-                  href="${safeURL(link)}"
-                  target="_blank"
-                  rel="noopener noreferrer">
-                  Apply Now
-                </a>
-              ` : ''}
-            </div>
-          </article>
-        `;
-      }).join('');
-
+      const records = data || [];
+      const statusOf = job => String(getValue(job, ['status','Status'], 'published')).trim().toLowerCase();
+      const published = records.filter(job => statusOf(job) === 'published');
+      const upcoming = records.filter(job => ['upcoming','coming soon','coming_soon'].includes(statusOf(job)));
+      const renderCard = job => {
+        const title = getValue(job, ['title','Title','job_title','JobTitle','jobTitle','Job Title','job_name','name'], 'Government Job');
+        const organization = getValue(job, ['organization','Organization','department','Department','company','Company'], '');
+        const location = getValue(job, ['location','Location','state','State'], '');
+        const qualification = getValue(job, ['qualification','Qualification','education','Education'], '');
+        const lastDate = getValue(job, ['last_date','LastDate','lastDate','application_deadline','deadline'], '');
+        const description = getValue(job, ['description','Description','details','Details'], '');
+        const link = getValue(job, ['application_url','ApplicationURL','apply_link','ApplyLink','url','URL'], '');
+        const category = getValue(job, ['category','Category','job_type','JobType','state','State'], '');
+        const apply = link && statusOf(job) === 'published' ? '<a class="btn btn-primary" href="' + safeURL(link) + '" target="_blank" rel="noopener noreferrer">Apply Now</a>' : '';
+        return '<article class="job-card" data-category="' + escapeHTML(category) + '"><div class="job-card-content"><h3>' + escapeHTML(title) + '</h3>' + (organization ? '<p><strong>Organization:</strong> ' + escapeHTML(organization) + '</p>' : '') + (location ? '<p><strong>Location:</strong> ' + escapeHTML(location) + '</p>' : '') + (qualification ? '<p><strong>Qualification:</strong> ' + escapeHTML(qualification) + '</p>' : '') + (lastDate ? '<p><strong>Last Date:</strong> ' + escapeHTML(lastDate) + '</p>' : '') + (description ? '<p>' + escapeHTML(description) + '</p>' : '') + apply + '</div></article>';
+      };
+      if (jobGrid) jobGrid.innerHTML = published.length ? published.map(renderCard).join('') : '<div class="job-empty-state"><strong>No published jobs are available right now.</strong><p>Please check again later.</p></div>';
+      if (upcomingGrid) upcomingGrid.innerHTML = upcoming.length ? upcoming.map(renderCard).join('') : '<div class="job-empty-state"><strong>No upcoming jobs have been announced yet.</strong><p>Upcoming notifications will appear here after the admin adds a Jobs row with status set to upcoming.</p></div>';
     } catch (error) {
       console.error('Job loading error:', error);
-
-      jobGrid.innerHTML = `<div class="job-empty-state"><strong>Unable to load jobs.</strong><p>${escapeHTML(error?.message || 'Check the Jobs table permissions in Supabase.')}</p><button type="button" class="btn btn-outline" id="retryJobs">Try again</button></div>`;
-      $('#retryJobs',jobGrid)?.addEventListener('click',loadJobs);
+      const message = escapeHTML(error?.message || 'Check the Jobs table permissions in Supabase.');
+      if (jobGrid) jobGrid.innerHTML = '<div class="job-empty-state"><strong>Unable to load published jobs.</strong><p>' + message + '</p><button type="button" class="btn btn-outline" id="retryJobs">Try again</button></div>';
+      if (upcomingGrid) upcomingGrid.innerHTML = '<div class="job-empty-state"><strong>Unable to load upcoming jobs.</strong><p>' + message + '</p></div>';
+      $('#retryJobs', jobGrid)?.addEventListener('click', loadJobs);
     }
   }
-
   /* =======================================
      COURSE ENQUIRY FORM
   ======================================= */
