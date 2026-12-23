@@ -1117,6 +1117,30 @@ if (loginForm) {
     </div>
   `;
 
+  if (document.body.classList.contains('beginner-page')) {
+    dashboard.innerHTML = `
+      <div class="container beginner-page-wrap">
+        <a class="beginner-back-link" href="./dashboard.html">← Back to dashboard</a>
+        <div class="dashboard-heading beginner-page-heading">
+          <p class="dashboard-eyebrow">CRACKMODE · LEVEL 01</p>
+          <h1>🌱 Beginner Level</h1>
+          <p>Build your foundation. Learn, practise and earn your first level badge.</p>
+        </div>
+        <div class="beginner-info-grid">
+          <article><span>📚</span><strong>5 subjects</strong><small>English, Reasoning, Arithmetic, Numerical Ability and GK</small></article>
+          <article><span>📝</span><strong>100 questions</strong><small>Each assessment attempt</small></article>
+          <article><span>🏅</span><strong>70% to pass</strong><small>Pass to unlock Intermediate</small></article>
+        </div>
+        <section class="dashboard-card beginner-tests-card">
+          <p class="dashboard-eyebrow">YOUR FIRST CHALLENGE</p>
+          <h2>Beginner assessments</h2>
+          <p>Choose an available Beginner assessment below.</p>
+          <div id="dashboardLevels" class="dashboard-level-list" aria-live="polite"><p class="dashboard-empty">Loading Beginner assessments...</p></div>
+          <div id="dashboardAssessment" class="dashboard-assessment" hidden></div>
+        </section>
+      </div>`;
+  }
+
   const siteHeader = document.querySelector('.site-header');
   const mainElement = document.querySelector('main');
 
@@ -1221,7 +1245,7 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  dashboard.style.display = document.body.classList.contains('dashboard-page') ? 'block' : 'none';
+  dashboard.style.display = (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) ? 'block' : 'none';
 
   const dateOfBirth = user.user_metadata?.date_of_birth || '';
   $('#dashboardStudentName').textContent = name;
@@ -1294,7 +1318,8 @@ async function loadDashboardLevels(session) {
       if (!tests.has(test.level)) tests.set(test.level, []);
       tests.get(test.level).push(test);
     }
-    list.innerHTML = levels.map(level => {
+    const visibleLevels = document.body.classList.contains('beginner-page') ? levels.filter(level => level.key === 'beginner') : levels;
+    list.innerHTML = visibleLevels.map(level => {
       const p = progress.get(level.key);
       const prior = level.previous ? progress.get(level.previous) : null;
       const unlocked = !level.previous || Boolean(prior?.passed) || Boolean(p?.unlocked);
@@ -1302,10 +1327,26 @@ async function loadDashboardLevels(session) {
       const status = p?.passed ? 'Passed' : unlocked ? 'Available' : 'Locked until previous level is passed';
       const available = tests.get(level.key) || [];
       const passMark = Number(available[0]?.pass_percentage ?? 70);
-      const buttons = !unlocked ? '' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
-      return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}"><div class="level-node">${unlocked ? level.icon : '🔒'}</div><div class="dashboard-level-main"><span class="level-kicker">${level.subtitle}</span><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? '🏆 Passed' : unlocked ? '⭐ Ready' : '🔒 Locked'}</div></article>`;
+      const inBeginnerPage = document.body.classList.contains('beginner-page');
+      const buttons = !unlocked ? '' : inBeginnerPage && level.key !== 'beginner' ? '' : !inBeginnerPage && level.key === 'beginner' ? '<button type="button" class="dashboard-button dashboard-open-level">Enter Beginner Level →</button>' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
+      return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}" data-level="${level.key}"><div class="level-node">${unlocked ? level.icon : '🔒'}</div><div class="dashboard-level-main"><span class="level-kicker">${level.subtitle}</span><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? '🏆 Passed' : unlocked ? '⭐ Ready' : '🔒 Locked'}</div></article>`;
     }).join('');
     list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session)));
+    list.querySelectorAll('.dashboard-level-item[data-level="beginner"]').forEach(card => {
+      if (!document.body.classList.contains('beginner-page')) {
+        card.setAttribute('role', 'link');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', 'Open Beginner Level page');
+        const openBeginner = event => {
+          if (event.target.closest('button')) return;
+          window.location.href = './beginner.html';
+        };
+        card.addEventListener('click', openBeginner);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.location.href = './beginner.html'; }
+        });
+      }
+    });
   } catch (error) {
     console.error('Learning level loading error:', error);
     list.innerHTML = '<p class="dashboard-empty">Level scores could not be loaded. Apply the latest CrackMode SQL schema in Supabase, then try again.</p>';
@@ -1460,7 +1501,7 @@ function hideDashboard() {
 
     hideDashboard();
     closeAllModals();
-    if (document.body.classList.contains('dashboard-page')) { window.location.href = './index.html'; return; }
+    if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) { window.location.href = './index.html'; return; }
     showToast('You have logged out successfully.');
 
   } catch (error) {
@@ -1526,7 +1567,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       showDashboard(data.session);
     } else {
       hideDashboard();
-      if (document.body.classList.contains('dashboard-page')) window.location.href = './index.html';
+      if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) window.location.href = './index.html';
     }
 
   } catch (error) {
