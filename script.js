@@ -1118,29 +1118,13 @@ if (loginForm) {
   `;
 
   if (document.body.classList.contains('beginner-page')) {
-    dashboard.innerHTML = `
-      <div class="container beginner-page-wrap">
-        <a class="beginner-back-link" href="./dashboard.html">← Back to dashboard</a>
-        <div class="dashboard-heading beginner-page-heading">
-          <p class="dashboard-eyebrow">CRACKMODE · LEVEL 01</p>
-          <h1>🌱 Beginner Level</h1>
-          <p>Build your foundation. Learn, practise and earn your first level badge.</p>
-        </div>
-        <div class="beginner-info-grid">
-          <article><span>📚</span><strong>5 subjects</strong><small>English, Reasoning, Arithmetic, Numerical Ability and GK</small></article>
-          <article><span>📝</span><strong>100 questions</strong><small>Each assessment attempt</small></article>
-          <article><span>🏅</span><strong>70% to pass</strong><small>Pass to unlock Intermediate</small></article>
-        </div>
-        <section class="dashboard-card beginner-tests-card">
-          <p class="dashboard-eyebrow">YOUR FIRST CHALLENGE</p>
-          <h2>Beginner assessments</h2>
-          <p>Choose an available Beginner assessment below.</p>
-          <div id="dashboardLevels" class="dashboard-level-list" aria-live="polite"><p class="dashboard-empty">Loading Beginner assessments...</p></div>
-          <div id="dashboardAssessment" class="dashboard-assessment" hidden></div>
-        </section>
-      </div>`;
+    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./dashboard.html">← Back to dashboard</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · BEGINNER JOURNEY</p><h1>🌱 Beginner: 10 Stages</h1><p>Pass every stage with a perfect 25/25. One wrong answer resets your journey to Stage 1.</p></div><div class="beginner-info-grid"><article><span>📚</span><strong>5 subjects</strong><small>English, Reasoning, Arithmetic, Numerical Ability and General Knowledge</small></article><article><span>📝</span><strong>50 questions</strong><small>10 from each subject · 0.5 mark each</small></article><article><span>🏆</span><strong>25/25 to pass</strong><small>All 50 answers must be correct</small></article></div><p class="beginner-page-links"><a class="btn btn-outline" href="./beginner-syllabus.html">View Beginner syllabus →</a></p><section class="dashboard-card beginner-tests-card"><p class="dashboard-eyebrow">YOUR PROGRESS</p><h2>Beginner stages</h2><p id="beginnerProgressSummary">Loading your stage progress...</p><div id="beginnerStageList" class="beginner-stage-grid" aria-live="polite"></div></section></div>`;
+  } else if (document.body.classList.contains('beginner-syllabus-page')) {
+    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Beginner stages</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · STUDY PLAN</p><h1>📚 Beginner syllabus</h1><p>Study these five subjects before attempting each 50-question stage.</p></div><section class="dashboard-card beginner-tests-card"><div class="beginner-syllabus-grid"><article><h2>English</h2><ul><li>Parts of speech and sentence structure</li><li>Articles, prepositions and pronouns</li><li>Tenses, subject-verb agreement and voice</li><li>Synonyms, antonyms and vocabulary</li><li>Spelling, comprehension and grammar</li></ul></article><article><h2>Reasoning</h2><ul><li>Number and letter series</li><li>Analogies and classification</li><li>Coding-decoding</li><li>Direction sense and basic logic</li><li>Calendar and patterns</li></ul></article><article><h2>Arithmetic</h2><ul><li>Basic operations and fractions</li><li>Decimals and percentages</li><li>Ratio and proportion</li><li>Averages and mensuration</li><li>Simple interest</li></ul></article><article><h2>Numerical Ability</h2><ul><li>Speed, distance and time</li><li>Profit, loss and discount</li><li>Unitary method and proportions</li><li>Work-rate basics and averages</li><li>Percentage change and calculations</li></ul></article><article><h2>General Knowledge</h2><ul><li>Indian polity and Constitution</li><li>Indian history, geography and culture</li><li>Telangana history, geography and festivals</li><li>General science and environment</li><li>Banking, economy and computer basics</li></ul></article></div><p class="beginner-syllabus-note">Difficulty increases from Stage 1 to Stage 10. Revise the subjects and practise before each test.</p><a class="btn btn-primary" href="./beginner.html">Go to Beginner stages →</a></section></div>`;
+  } else if (document.body.classList.contains('beginner-test-page')) {
+    const stage = Math.max(1, Math.min(10, Number(new URLSearchParams(window.location.search).get('stage')) || 1));
+    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Beginner stages</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · 50 QUESTIONS</p><h1 id="beginnerTestTitle">Beginner Stage ${stage}</h1><p>50 questions · 25 marks · 0.5 mark each · 25/25 required to pass.</p></div><div id="beginnerTestMount" class="dashboard-card beginner-test-mount"><p>Loading your assessment...</p></div></div>`;
   }
-
   const siteHeader = document.querySelector('.site-header');
   const mainElement = document.querySelector('main');
 
@@ -1245,7 +1229,7 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  dashboard.style.display = (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) ? 'block' : 'none';
+  dashboard.style.display = (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) ? 'block' : 'none';
 
   const dateOfBirth = user.user_metadata?.date_of_birth || '';
   const profileName = $('#dashboardStudentName');
@@ -1300,7 +1284,11 @@ function showDashboard(session) {
 async function loadDashboardLevels(session) {
   const list = $('#dashboardLevels');
   const panel = $('#dashboardAssessment');
-  if (!list || !session?.user?.id) return;
+  if (!session?.user?.id) return;
+  if (document.body.classList.contains('beginner-page')) { await loadBeginnerProgress(session); return; }
+  if (document.body.classList.contains('beginner-test-page')) { await loadBeginnerTestPage(session); return; }
+  if (document.body.classList.contains('beginner-syllabus-page')) return;
+  if (!list) return;
   if (panel) { panel.hidden = true; panel.innerHTML = ''; }
   list.innerHTML = '<p class="dashboard-empty">Loading your level progress...</p>';
   const levels = [
@@ -1506,7 +1494,7 @@ function hideDashboard() {
 
     hideDashboard();
     closeAllModals();
-    if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) { window.location.href = './index.html'; return; }
+    if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) { window.location.href = './index.html'; return; }
     showToast('You have logged out successfully.');
 
   } catch (error) {
@@ -1572,7 +1560,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       showDashboard(data.session);
     } else {
       hideDashboard();
-      if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) window.location.href = './index.html';
+      if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) window.location.href = './index.html';
     }
 
   } catch (error) {
@@ -1716,6 +1704,31 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
   if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
+  }
+
+  async function loadBeginnerProgress(session) {
+    const list = $('#beginnerStageList'), summary = $('#beginnerProgressSummary'); if (!list) return;
+    list.innerHTML = '<p class="dashboard-empty">Loading stages...</p>';
+    try {
+      const { data, error } = await supabase.from('beginner_stage_progress').select('current_stage,highest_unlocked,passed_stages,completed').eq('student_id', session.user.id).maybeSingle(); if (error) throw error;
+      const current = Number(data?.current_stage || 1), passed = Array.isArray(data?.passed_stages) ? data.passed_stages : [];
+      if (summary) summary.textContent = data?.completed ? 'All 10 stages completed. Excellent work!' : 'Current stage: ' + current + ' of 10 · Perfect score required: 25/25';
+      list.innerHTML = Array.from({length:10}, (_,i) => { const stage=i+1, done=passed.includes(stage), active=!data?.completed && stage===current, locked=!done&&!active; return '<article class="beginner-stage-card '+(done?'is-passed':active?'is-current':'is-locked')+'"><span class="beginner-stage-icon">'+(done?'🏆':locked?'🔒':'🌱')+'</span><div><small>BEGINNER STAGE '+String(stage).padStart(2,'0')+'</small><h3>Stage '+stage+'</h3><p>'+(done?'Passed':active?'Available now':'Locked until previous stage is passed')+'</p></div>'+(active?'<button class="btn btn-primary beginner-stage-open" data-stage="'+stage+'">Start test →</button>':'')+'</article>'; }).join('');
+      list.querySelectorAll('.beginner-stage-open').forEach(button => button.addEventListener('click', () => { window.location.href='./beginner-test.html?stage='+button.dataset.stage; }));
+      if (data?.completed) list.insertAdjacentHTML('beforeend','<p class="beginner-complete-note">🎉 You completed all 10 Beginner stages with perfect scores.</p>');
+    } catch (error) { console.error('Beginner progress error:',error); list.innerHTML='<p class="dashboard-empty">Could not load Beginner progress. Apply supabase/beginner_10_stage_system.sql in Supabase, then refresh. '+escapeHTML(error.message||'')+'</p>'; }
+  }
+
+  async function loadBeginnerTestPage(session) {
+    const mount=$('#beginnerTestMount'), stage=Math.max(1,Math.min(10,Number(new URLSearchParams(window.location.search).get('stage'))||1)); if(!mount)return;
+    mount.innerHTML='<p>Loading 50 questions...</p>';
+    const {data,error}=await supabase.rpc('get_beginner_stage',{p_stage:stage});
+    if(error){mount.innerHTML='<p class="dashboard-empty">'+escapeHTML(error.message||'Could not open this stage.')+'</p><a class="btn btn-primary" href="./beginner.html">Return to Beginner stages</a>';return;}
+    if(!data?.session_id||!Array.isArray(data.questions)||data.questions.length!==50){mount.innerHTML='<p class="dashboard-empty">This stage is not ready. It must contain 50 questions.</p>';return;}
+    const subjects=['English','Reasoning','Arithmetic','Numerical Ability','General Knowledge'];
+    mount.innerHTML='<div class="beginner-test-summary"><strong>Stage '+stage+'</strong><span>50 questions</span><span>25 total marks</span><span>Pass: 25/25</span></div><form id="beginnerStageForm">'+subjects.map(subject=>'<section class="beginner-subject-section"><h2>'+escapeHTML(subject)+' <small>10 questions</small></h2>'+data.questions.filter(q=>q.subject===subject).map(q=>'<fieldset class="dashboard-question"><legend>'+q.position+'. '+escapeHTML(q.prompt)+'</legend>'+q.options.map((option,index)=>'<label class="dashboard-answer"><input type="radio" name="question_'+q.id+'" value="'+index+'" required><span>'+escapeHTML(option)+'</span></label>').join('')+'</fieldset>').join('')+'</section>').join('')+'<button class="btn btn-primary beginner-submit" type="submit">Submit Stage '+stage+'</button><p class="beginner-submit-status" role="status"></p></form>';
+    const form=$('#beginnerStageForm',mount);
+    form?.addEventListener('submit',async event=>{event.preventDefault();const button=form.querySelector('.beginner-submit'),status=form.querySelector('.beginner-submit-status');const answers=data.questions.map(q=>{const selected=form.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked');return {question_id:q.id,selected_option:selected?Number(selected.value):null};});if(answers.some(a=>a.selected_option===null)){status.textContent='Please answer all 50 questions before submitting.';return;}button.disabled=true;button.textContent='Checking your answers...';status.textContent='Your score is being checked securely.';const result=await supabase.rpc('submit_beginner_stage',{p_session_id:data.session_id,p_answers:answers});if(result.error){status.textContent=result.error.message||'Submission failed.';button.disabled=false;button.textContent='Try submitting again';return;}const score=result.data;mount.innerHTML='<div class="beginner-result"><p class="dashboard-eyebrow">STAGE '+stage+' RESULT</p><h2>'+(score.passed?'🏆 Perfect score!':'Keep practising')+'</h2><p class="beginner-result-score">'+Number(score.score).toFixed(1)+' / 25 marks</p><p>'+score.correct_count+' correct out of 50 · '+(score.passed?'Passed':'Not passed')+'</p><p>'+(score.passed?(score.completed?'You have completed all 10 Beginner stages!':'Stage '+score.next_stage+' is now unlocked.'):'You did not score 25/25. Your Beginner journey has been reset to Stage 1.')+'</p><a class="btn btn-primary" href="./beginner.html">'+(score.passed?'Continue to stages':'Return to Stage 1')+'</a></div>';});
   }
 
   /* =======================================
