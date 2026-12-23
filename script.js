@@ -1248,16 +1248,20 @@ function showDashboard(session) {
   dashboard.style.display = (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page')) ? 'block' : 'none';
 
   const dateOfBirth = user.user_metadata?.date_of_birth || '';
-  $('#dashboardStudentName').textContent = name;
-  $('#dashboardStudentEmail').textContent = email;
-  $('#dashboardStudentRegistered').textContent = formatDate(user.created_at);
-  $('#dashboardStudentVerification').textContent = user.email_confirmed_at
-    ? 'Verified'
-    : 'Pending verification';
-  $('#dashboardStudentDob').textContent = dateOfBirth
+  const profileName = $('#dashboardStudentName');
+  const profileEmail = $('#dashboardStudentEmail');
+  const registered = $('#dashboardStudentRegistered');
+  const verification = $('#dashboardStudentVerification');
+  const profileDob = $('#dashboardStudentDob');
+  const profileAge = $('#dashboardStudentAge');
+  if (profileName) profileName.textContent = name;
+  if (profileEmail) profileEmail.textContent = email;
+  if (registered) registered.textContent = formatDate(user.created_at);
+  if (verification) verification.textContent = user.email_confirmed_at ? 'Verified' : 'Pending verification';
+  if (profileDob) profileDob.textContent = dateOfBirth
     ? new Date(dateOfBirth + 'T00:00:00').toLocaleDateString('en-IN', { dateStyle: 'long' })
     : 'Not provided';
-  $('#dashboardStudentAge').textContent = calculateStudentAge(dateOfBirth);
+  if (profileAge) profileAge.textContent = calculateStudentAge(dateOfBirth);
   const dobInput = $('#dashboardDobInput');
   if (dobInput) dobInput.value = dateOfBirth;
   const avatarUrl = user.user_metadata?.avatar_url || '';
