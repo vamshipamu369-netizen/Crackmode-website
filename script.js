@@ -412,7 +412,7 @@ if (navLoginButton) {
     const otp = phoneAuthForm.elements.otp.value.trim();
     const name = phoneAuthForm.elements.phone_name.value.trim();
     const email = phoneAuthForm.elements.phone_email.value.trim();
-    if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) {
+    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
       showAuthMessage('Enter your mobile number with country code, for example +919876543210.');
       return;
     }
@@ -431,7 +431,7 @@ if (navLoginButton) {
         phoneAuthSubmit.textContent = 'Verify code and continue';
         showAuthMessage('SMS code sent. Enter the code to continue.', true);
       } else {
-        if (!/^\\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
+        if (!/^\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
         const { data, error } = await supabase.auth.verifyOtp({ phone, token: otp, type: 'sms' });
         if (error) throw error;
         if (!data.session) throw new Error('Verification succeeded but no login session was returned.');
