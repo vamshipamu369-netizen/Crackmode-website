@@ -249,7 +249,7 @@ begin
     select 1 from public.student_level_progress
     where student_id = v_student and level = v_previous and passed = true
   ) then
-    raise exception 'Pass the previous level with at least 70% to unlock this assessment.';
+    raise exception 'Pass the previous level with at least 70 percent to unlock this assessment.';
   end if;
 
   select coalesce(jsonb_agg(
