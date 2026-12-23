@@ -1678,8 +1678,16 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (error) throw error;
       const records = data || [];
       const statusOf = job => String(getValue(job, ['status','Status'], 'published')).trim().toLowerCase();
-      const published = records.filter(job => statusOf(job) === 'published');
-      const upcoming = records.filter(job => ['upcoming','coming soon','coming_soon'].includes(statusOf(job)));
+      const isApplicationClosed = job => {
+        const rawDate = getValue(job, ['last_date','LastDate','lastDate','application_deadline','deadline'], '');
+        if (!rawDate) return false;
+        const deadline = new Date(rawDate);
+        if (Number.isNaN(deadline.getTime())) return false;
+        deadline.setHours(23, 59, 59, 999);
+        return deadline.getTime() < Date.now();
+      };
+      const published = records.filter(job => statusOf(job) === 'published' && !isApplicationClosed(job));
+      const upcoming = records.filter(job => ['upcoming','coming soon','coming_soon'].includes(statusOf(job)) && !isApplicationClosed(job));
       const renderCard = job => {
         const title = getValue(job, ['title','Title','job_title','JobTitle','jobTitle','Job Title','job_name','name'], 'Government Job');
         const organization = getValue(job, ['organization','Organization','department','Department','company','Company'], '');
