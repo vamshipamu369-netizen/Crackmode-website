@@ -1336,6 +1336,7 @@ async function loadDashboardLevels(session) {
       return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}" data-level="${level.key}"><div class="level-node">${unlocked ? level.icon : '🔒'}</div><div class="dashboard-level-main"><span class="level-kicker">${level.subtitle}</span><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? '🏆 Passed' : unlocked ? '⭐ Ready' : '🔒 Locked'}</div></article>`;
     }).join('');
     list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session)));
+    list.querySelectorAll('.dashboard-open-level').forEach(button => button.addEventListener('click', () => { window.location.href = './beginner.html'; }));
     list.querySelectorAll('.dashboard-level-item[data-level="beginner"]').forEach(card => {
       if (!document.body.classList.contains('beginner-page')) {
         card.setAttribute('role', 'link');
