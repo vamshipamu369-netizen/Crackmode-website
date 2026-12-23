@@ -918,7 +918,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=menu-fix-20261223"></script>
+  <script type="module" src="./script.js?v=student-login-fix-20261223"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
@@ -945,6 +945,34 @@
       });
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeMenu();
+      });
+
+      // Keep the homepage Student Login modal available even if the app module fails.
+      const studentLoginButton = document.querySelector('#mainNav .nav-login');
+      const loginModal = document.getElementById('loginModal');
+      if (studentLoginButton && loginModal) {
+        studentLoginButton.addEventListener('click', () => {
+          loginModal.classList.add('active');
+          loginModal.style.display = 'flex';
+          document.body.style.overflow = 'hidden';
+          closeMenu();
+        }, true);
+      }
+
+      // Allow the login modal close control to work independently as well.
+      loginModal?.querySelectorAll('[data-close-modal]').forEach(closeButton => {
+        closeButton.addEventListener('click', () => {
+          loginModal.classList.remove('active');
+          loginModal.style.display = 'none';
+          document.body.style.overflow = '';
+        });
+      });
+      loginModal?.addEventListener('click', event => {
+        if (event.target === loginModal) {
+          loginModal.classList.remove('active');
+          loginModal.style.display = 'none';
+          document.body.style.overflow = '';
+        }
       });
     })();
   </script>
