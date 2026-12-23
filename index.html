@@ -700,7 +700,7 @@
         <button type="button" class="btn btn-outline full" id="googleSignIn">Continue with Google</button>
         <form id="phoneAuthForm" class="phone-auth-form">
           <label>Mobile number (include country code)
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+919876543210" pattern="^\+[1-9]\d{7,14}$" required>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+919876543210" pattern="[0-9+() -]{10,18}" required>
           </label>
           <label id="phoneNameLabel">Your name
             <input type="text" name="phone_name" minlength="2" maxlength="80" placeholder="Enter your full name" required>
@@ -918,7 +918,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js"></script>
+  <script type="module" src="./script.js?v=phonefix1"></script>
 
 </body>
 </html>
