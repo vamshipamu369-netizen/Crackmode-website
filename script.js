@@ -97,14 +97,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   const mobileMainNav = document.getElementById('mainNav');
 
   if (mobileMenuToggle && mobileMainNav) {
-    mobileMenuToggle.addEventListener('click', () => {
-      const isOpen = mobileMainNav.classList.toggle('active');
+    const setMobileMenu = (open) => {
+      mobileMainNav.classList.toggle('active', open);
+      mobileMenuToggle.setAttribute('aria-expanded', String(open));
+      mobileMenuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      mobileMenuToggle.textContent = open ? '✕' : '☰';
+    };
 
-      mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-      mobileMenuToggle.setAttribute(
-        'aria-label',
-        isOpen ? 'Close navigation' : 'Open navigation'
-      );
+    mobileMenuToggle.setAttribute('aria-controls', 'mainNav');
+    mobileMenuToggle.addEventListener('click', (event) => {
+      event.preventDefault();
+      setMobileMenu(!mobileMainNav.classList.contains('active'));
+    });
+
+    mobileMainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileMenu(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!mobileMainNav.contains(event.target) && !mobileMenuToggle.contains(event.target)) {
+        setMobileMenu(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setMobileMenu(false);
     });
   }
 
