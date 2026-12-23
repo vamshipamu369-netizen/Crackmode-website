@@ -1554,3 +1554,9 @@ html{background:#100d20}body{background:#100d20;color:#f8f7ff}
 .beginner-result{background:#211a38;color:#fff;border-radius:20px}.beginner-result-score{color:#d6ff57}
 @media(max-width:768px){#mainNav{background:#17132b;border:1px solid rgba(211,197,255,.16);border-radius:0 0 18px 18px;box-shadow:0 18px 30px rgba(0,0,0,.3)}#mainNav>a{color:#fff}.hero{padding-top:65px}.hero h1{font-size:clamp(39px,11vw,54px)}.floating-note{max-width:190px}}
 @media(prefers-reduced-motion:no-preference){.job-card,.class-card,.btn,.quick-grid>div{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}}
+
+
+/* Date controls must remain legible in both the registration modal and student dashboard. */
+input[type="date"]{color-scheme:light;background:#fff!important;color:#201936!important;border:1px solid #ded7ed;border-radius:10px;padding:11px 12px;min-height:44px;max-width:100%;}
+input[type="date"]::-webkit-calendar-picker-indicator{opacity:1;cursor:pointer;}
+input[type="date"]:focus{outline:3px solid rgba(167,139,250,.22);border-color:#8b5cf6;}
