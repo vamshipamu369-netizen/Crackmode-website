@@ -5,8 +5,7 @@ import { supabase } from './supabase-config.js';
    CRACKMODE CONFIGURATION
 ========================================= */
 
-const SITE_URL =
-  'https://vamshipamu369-netizen.github.io/Crackmode-website/';
+const SITE_URL = 'https://crackmode-website-ucyb.vercel.app/';
 
 const ADMIN_EMAIL = 'vamshipamu369@gmail.com';
 const ADMIN_FUNCTION = 'Admin_students';
