@@ -374,17 +374,23 @@ if (navLoginButton) {
   const phoneNameLabel = $('#phoneNameLabel');
   const phoneEmailLabel = $('#phoneEmailLabel');
 
-  googleSignInButton?.addEventListener('click', async () => {
+  googleSignInButton?.addEventListener('click', async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     clearAuthMessage();
     setButtonLoading(googleSignInButton, true, 'Connecting to Google...');
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
+      const redirectTo = new URL('./dashboard.html', window.location.href).href;
+      const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: SITE_URL + 'dashboard.html' }
+        options: { redirectTo, skipBrowserRedirect: false }
       });
       if (error) throw error;
+      if (!data?.url) throw new Error('Google sign-in did not return a redirect URL. Check Google provider settings in Supabase.');
+      window.location.assign(data.url);
     } catch (error) {
-      showAuthMessage(error?.message || 'Google sign-in could not start.');
+      console.error('Google sign-in start failed:', error);
+      showAuthMessage(error?.message || 'Google sign-in could not start. Check your connection and Supabase Google provider settings.');
       setButtonLoading(googleSignInButton, false);
     }
   });
@@ -424,13 +430,26 @@ if (navLoginButton) {
         if (!/^\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
         const { data, error } = await supabase.auth.verifyOtp({ phone, token: otp, type: 'sms' });
         if (error) throw error;
-        if (!data.session) throw new Error('Verification succeeded but no login session was returned.');
+        if (!data.session?.access_token || !data.session?.refresh_token) {
+          throw new Error('SMS code was accepted, but Supabase did not return a complete login session. Please request a new code.');
+        }
+
+        // Explicitly persist the OTP session before leaving the homepage.
+        const { data: savedSession, error: sessionError } = await supabase.auth.setSession({
+          access_token: data.session.access_token,
+          refresh_token: data.session.refresh_token
+        });
+        if (sessionError) throw sessionError;
+        if (!savedSession.session) throw new Error('Your login session could not be saved. Please try again.');
+
+        currentSession = savedSession.session;
         const profile = { full_name: name };
-        if (email) profile.email = email;
+        if (email) profile.contact_email = email;
         const { error: profileError } = await supabase.auth.updateUser({ data: profile });
         if (profileError) console.warn('Phone profile metadata could not be saved:', profileError.message);
-        currentSession = data.session;
-        window.location.href = './dashboard.html';
+
+        showAuthMessage('Mobile number verified. Opening your dashboard...', true);
+        window.location.replace(new URL('./dashboard.html', window.location.href).href);
       }
     } catch (error) {
       showAuthMessage(error?.message || 'Mobile verification failed. Please try again.');
