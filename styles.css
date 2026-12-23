@@ -1426,3 +1426,33 @@ textarea {
 .job-empty-state{grid-column:1/-1;padding:24px;border:1px solid #d9def5;border-radius:16px;background:linear-gradient(135deg,#f4f3ff,#fff);color:var(--ink)}
 .job-empty-state strong{display:block;margin-bottom:6px}
 .job-empty-state p{color:var(--muted);font-size:13px;margin-bottom:12px}
+
+
+/* CrackMode Beginner 10-stage learning journey */
+.beginner-page-links{margin:16px 0 24px}
+.beginner-stage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.beginner-stage-card{display:flex;align-items:center;gap:14px;min-width:0;padding:17px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.beginner-stage-card.is-current{border-color:#7a70df;background:#f6f4ff}
+.beginner-stage-card.is-passed{border-color:#b9dfc2;background:#f2fbf3}
+.beginner-stage-card.is-locked{opacity:.72;background:#f7f8fa}
+.beginner-stage-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:#efefff;font-size:20px}
+.beginner-stage-card small{color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.8px}
+.beginner-stage-card h3{margin:3px 0;font-size:16px}
+.beginner-stage-card p{color:var(--muted);font-size:11px}
+.beginner-stage-card button{margin-left:auto;white-space:nowrap}
+.beginner-syllabus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.beginner-syllabus-grid article{padding:20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.beginner-syllabus-grid h2{font-size:19px;margin-bottom:10px}
+.beginner-syllabus-grid ul{padding-left:19px;color:var(--muted);font-size:12px;line-height:1.9}
+.beginner-syllabus-note{margin:20px 0;color:var(--muted);font-size:12px}
+.beginner-test-summary{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.beginner-test-summary>*{padding:9px 12px;border-radius:9px;background:#f1f2fb;font-size:12px}
+.beginner-subject-section{margin:22px 0}
+.beginner-subject-section h2{padding-bottom:9px;border-bottom:1px solid var(--line);font-size:20px}
+.beginner-subject-section h2 small{color:var(--muted);font-size:11px;font-weight:500}
+.beginner-result{text-align:center;padding:24px}
+.beginner-result h2{margin:10px 0}
+.beginner-result-score{font-size:32px;font-weight:800;color:var(--blue);margin:14px 0}
+.beginner-result p{margin:10px 0}
+.beginner-complete-note{grid-column:1/-1;padding:20px;border-radius:12px;background:#effaf1;color:#25653a}
+@media(max-width:650px){.beginner-stage-grid,.beginner-syllabus-grid{grid-template-columns:1fr}.beginner-stage-card{flex-wrap:wrap}.beginner-stage-card button{margin-left:56px}}
