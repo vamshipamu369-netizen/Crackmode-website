@@ -365,21 +365,15 @@ if (navLoginButton) {
      FRIENDLY AUTH ERROR MESSAGES
   ======================================= */
 
-  /* Phone OTP and Google OAuth. Supabase SMS provider configuration is required. */
-  let phoneOtpPending = false;
-  let pendingPhone = '';
-  let pendingName = '';
-  let pendingEmail = '';
-  const phoneAuthForm = $('#phoneAuthForm');
-  const googleSignInButton = $('#googleSignIn');
-  const phoneAuthSubmit = $('#phoneAuthSubmit');
-  const phoneOtpLabel = $('#phoneOtpLabel');
-  const phoneNameLabel = $('#phoneNameLabel');
-  const phoneEmailLabel = $('#phoneEmailLabel');
-  const phoneInput = phoneAuthForm?.elements.phone;
-  const phoneNameInput = phoneAuthForm?.elements.phone_name;
-  const phoneEmailInput = phoneAuthForm?.elements.phone_email;
-  const otpInput = phoneAuthForm?.elements.otp;
+  /* Email OTP and Google OAuth. Email delivery uses Supabase's configured email provider. */
+  let emailOtpPending = false;
+  let pendingOtpEmail = '';
+  const emailOtpForm = $('#emailOtpForm');
+  const emailOtpInput = emailOtpForm?.elements.email;
+  const emailOtpCodeInput = emailOtpForm?.elements.otp;
+  const emailOtpCodeLabel = $('#emailOtpCodeLabel');
+  const emailOtpSubmit = $('#emailOtpSubmit');
+  const changeEmailButton = $('#changeEmailButton');
 
   googleSignInButton?.addEventListener('click', async (event) => {
     event.preventDefault();
@@ -402,122 +396,64 @@ if (navLoginButton) {
     }
   });
 
-
-  const changePhoneButton = document.createElement('button');
-  changePhoneButton.type = 'button';
-  changePhoneButton.className = 'btn btn-outline full';
-  changePhoneButton.textContent = 'Use a different mobile number';
-  changePhoneButton.hidden = true;
-  phoneAuthSubmit?.insertAdjacentElement('afterend', changePhoneButton);
-
-  changePhoneButton.addEventListener('click', () => {
-    phoneOtpPending = false;
-    pendingPhone = '';
-    pendingName = '';
-    pendingEmail = '';
-    if (phoneInput) phoneInput.disabled = false;
-    if (phoneNameInput) phoneNameInput.disabled = false;
-    if (phoneEmailInput) phoneEmailInput.disabled = false;
-    if (otpInput) {
-      otpInput.value = '';
-      otpInput.required = false;
-    }
-    if (phoneOtpLabel) phoneOtpLabel.hidden = true;
-    if (phoneNameLabel) phoneNameLabel.hidden = false;
-    if (phoneEmailLabel) phoneEmailLabel.hidden = false;
-    if (phoneAuthSubmit) phoneAuthSubmit.textContent = 'Send SMS code';
-    changePhoneButton.hidden = true;
+  changeEmailButton?.addEventListener('click', () => {
+    emailOtpPending = false;
+    pendingOtpEmail = '';
+    if (emailOtpInput) { emailOtpInput.disabled = false; emailOtpInput.value = ''; }
+    if (emailOtpCodeInput) { emailOtpCodeInput.value = ''; emailOtpCodeInput.required = false; }
+    if (emailOtpCodeLabel) emailOtpCodeLabel.hidden = true;
+    if (emailOtpSubmit) emailOtpSubmit.textContent = 'Send email code';
+    if (changeEmailButton) changeEmailButton.hidden = true;
     clearAuthMessage();
-    phoneInput?.focus();
+    emailOtpInput?.focus();
   });
 
-  phoneAuthForm?.addEventListener('submit', async event => {
+  emailOtpForm?.addEventListener('submit', async event => {
     event.preventDefault();
     clearAuthMessage();
-
-    let phone = (phoneOtpPending ? pendingPhone : phoneInput.value.trim()).replace(/[\s()-]/g, '');
-    const otp = otpInput.value.trim();
-    const name = phoneOtpPending ? pendingName : phoneNameInput.value.trim();
-    const email = phoneOtpPending ? pendingEmail : phoneEmailInput.value.trim();
-
-    if (/^[6-9]\d{9}$/.test(phone)) phone = '+91' + phone;
-    else if (/^91[6-9]\d{9}$/.test(phone)) phone = '+' + phone;
-
-    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
-      showAuthMessage('Enter a valid mobile number. Indian numbers can be entered as 10 digits or with +91.');
+    const email = (emailOtpPending ? pendingOtpEmail : emailOtpInput?.value || '').trim().toLowerCase();
+    const token = emailOtpCodeInput?.value.trim() || '';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showAuthMessage('Enter a valid email address.');
       return;
     }
-
-    setButtonLoading(phoneAuthSubmit, true, phoneOtpPending ? 'Verifying...' : 'Sending code...');
+    setButtonLoading(emailOtpSubmit, true, emailOtpPending ? 'Verifying code...' : 'Sending email...');
     try {
-      if (!phoneOtpPending) {
-        if (!name || name.length < 2) throw new Error('Enter your name before requesting the SMS code.');
-        const options = {
-          shouldCreateUser: true,
-          data: { full_name: name, contact_email: email || null }
-        };
-        const { error } = await supabase.auth.signInWithOtp({ phone, options });
+      if (!emailOtpPending) {
+        const { error } = await supabase.auth.signInWithOtp({ email, options: { shouldCreateUser: true } });
         if (error) throw error;
-
-        pendingPhone = phone;
-        pendingName = name;
-        pendingEmail = email;
-        phoneOtpPending = true;
-        if (phoneInput) {
-          phoneInput.value = phone;
-          phoneInput.disabled = true;
-        }
-        if (phoneNameInput) phoneNameInput.disabled = true;
-        if (phoneEmailInput) phoneEmailInput.disabled = true;
-        if (phoneOtpLabel) phoneOtpLabel.hidden = false;
-        if (phoneNameLabel) phoneNameLabel.hidden = true;
-        if (phoneEmailLabel) phoneEmailLabel.hidden = true;
-        if (otpInput) {
-          otpInput.required = true;
-          otpInput.disabled = false;
-          otpInput.focus();
-        }
-        if (phoneAuthSubmit) phoneAuthSubmit.textContent = 'Verify code and continue';
-        changePhoneButton.hidden = false;
-        showAuthMessage('SMS code sent. Enter the 6-digit code to continue.', true);
+        pendingOtpEmail = email;
+        emailOtpPending = true;
+        if (emailOtpInput) { emailOtpInput.value = email; emailOtpInput.disabled = true; }
+        if (emailOtpCodeLabel) emailOtpCodeLabel.hidden = false;
+        if (emailOtpCodeInput) { emailOtpCodeInput.required = true; emailOtpCodeInput.focus(); }
+        if (emailOtpSubmit) emailOtpSubmit.textContent = 'Verify code and continue';
+        if (changeEmailButton) changeEmailButton.hidden = false;
+        showAuthMessage('A sign-in code has been sent to your email. Check your inbox and spam folder.', true);
         return;
       }
-
-      if (!/^\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
-      const { data, error } = await supabase.auth.verifyOtp({
-        phone: pendingPhone,
-        token: otp,
-        type: 'sms'
-      });
+      if (!/^\d{6}$/.test(token)) throw new Error('Enter the 6-digit code from your email.');
+      const { data, error } = await supabase.auth.verifyOtp({ email: pendingOtpEmail, token, type: 'email' });
       if (error) throw error;
-
       let session = data?.session;
       if (!session?.access_token || !session?.refresh_token) {
         const { data: restored, error: restoreError } = await supabase.auth.getSession();
         if (restoreError) throw restoreError;
         session = restored?.session;
       }
-      if (!session?.access_token || !session?.refresh_token) {
-        throw new Error('The code was accepted, but no login session was created. Please request a new SMS code and try again.');
-      }
-
-      // Confirm the session is persisted before navigating away from the OTP form.
-      const { data: saved, error: saveError } = await supabase.auth.setSession({
-        access_token: session.access_token,
-        refresh_token: session.refresh_token
-      });
+      if (!session?.access_token || !session?.refresh_token) throw new Error('The code was accepted, but no login session was created. Please request a new code.');
+      const { data: saved, error: saveError } = await supabase.auth.setSession({ access_token: session.access_token, refresh_token: session.refresh_token });
       if (saveError) throw saveError;
       if (!saved?.session) throw new Error('Your login session could not be saved. Please try again.');
-
       currentSession = saved.session;
-      showAuthMessage('Mobile number verified. Opening your dashboard...', true);
+      showAuthMessage('Email verified. Opening your dashboard...', true);
       window.location.replace(new URL('./dashboard.html', window.location.href).href);
     } catch (error) {
-      console.error('Mobile OTP authentication error:', error);
-      showAuthMessage(error?.message || 'Mobile verification failed. Please check the code and try again.');
+      console.error('Email OTP authentication error:', error);
+      showAuthMessage(error?.message || 'Email verification failed. Please try again.');
     } finally {
-      setButtonLoading(phoneAuthSubmit, false);
-      if (phoneOtpPending && phoneAuthSubmit) phoneAuthSubmit.textContent = 'Verify code and continue';
+      setButtonLoading(emailOtpSubmit, false);
+      if (emailOtpPending && emailOtpSubmit) emailOtpSubmit.textContent = 'Verify code and continue';
     }
   });
 
