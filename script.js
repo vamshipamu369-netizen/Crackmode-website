@@ -815,6 +815,7 @@ if (loginForm) {
 
         currentSession = null;
         hideDashboard();
+        refreshJobAdmin(null);
 
         showLoginMode();
 
@@ -1775,6 +1776,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
       if (session) {
         showDashboard(session);
+        refreshJobAdmin(session);
         // Route on the actual Supabase sign-in event as well as during
         // initial session restoration. This covers delayed OAuth callbacks.
         if (event === 'SIGNED_IN' &&
@@ -1858,7 +1860,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     if (jobGrid) jobGrid.innerHTML = '<p>Loading government jobs...</p>';
     if (upcomingGrid) upcomingGrid.innerHTML = '<p>Loading upcoming jobs...</p>';
     try {
-      const { data, error } = await supabase.from('Jobs').select('*');
+      const { data, error } = await supabase.from('crackmode_jobs').select('*').order('created_at', { ascending: false });
       if (error) throw error;
       const records = data || [];
       const statusOf = job => String(getValue(job, ['status','Status'], 'published')).trim().toLowerCase();
@@ -1878,11 +1880,26 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
         const location = getValue(job, ['location','Location','state','State'], '');
         const qualification = getValue(job, ['qualification','Qualification','education','Education'], '');
         const lastDate = getValue(job, ['last_date','LastDate','lastDate','application_deadline','deadline'], '');
-        const description = getValue(job, ['description','Description','details','Details'], '');
-        const link = getValue(job, ['application_url','ApplicationURL','apply_link','ApplyLink','url','URL'], '');
-        const category = getValue(job, ['category','Category','job_type','JobType','state','State'], '');
-        const apply = link && statusOf(job) === 'published' ? '<a class="btn btn-primary" href="' + safeURL(link) + '" target="_blank" rel="noopener noreferrer">Apply Now</a>' : '';
-        return '<article class="job-card" data-category="' + escapeHTML(category) + '"><div class="job-card-content"><h3>' + escapeHTML(title) + '</h3>' + (organization ? '<p><strong>Organization:</strong> ' + escapeHTML(organization) + '</p>' : '') + (location ? '<p><strong>Location:</strong> ' + escapeHTML(location) + '</p>' : '') + (qualification ? '<p><strong>Qualification:</strong> ' + escapeHTML(qualification) + '</p>' : '') + (lastDate ? '<p><strong>Last Date:</strong> ' + escapeHTML(lastDate) + '</p>' : '') + (description ? '<p>' + escapeHTML(description) + '</p>' : '') + apply + '</div></article>';
+        const description = getValue(job, ['description'], '');
+        const ageLimit = getValue(job, ['age_limit'], '');
+        const vacancies = getValue(job, ['vacancies'], '');
+        const salary = getValue(job, ['salary'], '');
+        const feeGeneral = getValue(job, ['fee_general'], '');
+        const feeObc = getValue(job, ['fee_obc'], '');
+        const feeScSt = getValue(job, ['fee_sc_st'], '');
+        const feeEws = getValue(job, ['fee_ews'], '');
+        const feePwd = getValue(job, ['fee_pwd'], '');
+        const notification = getValue(job, ['notification_url'], '');
+        const steps = getValue(job, ['application_steps'], '');
+        const link = getValue(job, ['application_url'], '');
+        const category = getValue(job, ['category'], '');
+        const fees = [['General',feeGeneral],['OBC',feeObc],['SC/ST',feeScSt],['EWS',feeEws],['PwD',feePwd]].filter(item => item[1] !== '');
+        const feeMarkup = fees.length ? '<p><strong>Application fee:</strong> ' + fees.map(item => escapeHTML(item[0] + ': ' + item[1])).join(' | ') + '</p>' : '';
+        const stepMarkup = steps ? '<details class="job-application-steps"><summary>How to apply</summary><p>' + escapeHTML(steps).replace(/\\n/g, '<br>') + '</p></details>' : '';
+        const notificationMarkup = notification ? '<p><a class="small-link" href="' + safeURL(notification) + '" target="_blank" rel="noopener noreferrer">Official notification ↗</a></p>' : '';
+        const apply = link && statusOf(job) === 'published' ? '<a class="btn btn-primary" href="' + safeURL(link) + '" target="_blank" rel="noopener noreferrer">Apply on official website ↗</a>' : '';
+        const adminActions = window.crackmodeIsJobAdmin ? '<div class="job-admin-actions"><button type="button" class="btn btn-outline" data-edit-job="' + escapeHTML(job.id) + '">Edit</button><button type="button" class="btn btn-outline" data-delete-job="' + escapeHTML(job.id) + '">Delete</button></div>' : '';
+        return '<article class="job-card" data-category="' + escapeHTML(category) + '"><div class="job-card-content"><h3>' + escapeHTML(title) + '</h3>' + (organization ? '<p><strong>Organization:</strong> ' + escapeHTML(organization) + '</p>' : '') + (location ? '<p><strong>Location:</strong> ' + escapeHTML(location) + '</p>' : '') + (qualification ? '<p><strong>Qualification:</strong> ' + escapeHTML(qualification) + '</p>' : '') + (ageLimit ? '<p><strong>Age limit:</strong> ' + escapeHTML(ageLimit) + '</p>' : '') + (vacancies ? '<p><strong>Vacancies:</strong> ' + escapeHTML(vacancies) + '</p>' : '') + (salary ? '<p><strong>Salary:</strong> ' + escapeHTML(salary) + '</p>' : '') + (lastDate ? '<p><strong>Last Date:</strong> ' + escapeHTML(lastDate) + '</p>' : '') + feeMarkup + (description ? '<p>' + escapeHTML(description) + '</p>' : '') + notificationMarkup + stepMarkup + apply + adminActions + '</div></article>';
       };
       if (jobGrid) jobGrid.innerHTML = published.length ? published.map(renderCard).join('') : '<div class="job-empty-state"><strong>No published jobs are available right now.</strong><p>Please check again later.</p></div>';
       if (upcomingGrid) upcomingGrid.innerHTML = upcoming.length ? upcoming.map(renderCard).join('') : '<div class="job-empty-state"><strong>No upcoming jobs have been announced yet.</strong><p>Upcoming notifications will appear here after the admin adds a Jobs row with status set to upcoming.</p></div>';
@@ -2037,9 +2054,129 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   }
 
   /* =======================================
+     JOB ADMIN: UI VISIBILITY IS SUPPLEMENTARY.
+     Supabase RLS is the actual security boundary.
+  ======================================= */
+
+  async function refreshJobAdmin(session) {
+    const panel = $('#jobAdminPanel');
+    window.crackmodeIsJobAdmin = false;
+    if (panel) panel.hidden = true;
+    if (!session?.user || String(session.user.email || '').toLowerCase() !== ADMIN_EMAIL.toLowerCase()) {
+      await loadJobs();
+      return;
+    }
+    try {
+      const { data, error } = await supabase.from('admin_users')
+        .select('user_id').eq('user_id', session.user.id).maybeSingle();
+      if (error) throw error;
+      window.crackmodeIsJobAdmin = Boolean(data);
+      if (panel) panel.hidden = !data;
+    } catch (error) {
+      console.error('Job admin permission check failed:', error);
+      window.crackmodeIsJobAdmin = false;
+      if (panel) panel.hidden = true;
+    }
+    await loadJobs();
+    if (window.crackmodeIsJobAdmin) await loadAdminJobList();
+  }
+
+  function setJobFormStatus(message) {
+    const status = $('#jobAdminStatus');
+    if (status) status.textContent = message;
+  }
+
+  function resetJobForm() {
+    const form = $('#jobAdminForm');
+    form?.reset();
+    if ($('#jobEditId')) $('#jobEditId').value = '';
+    const submit = $('#jobAdminSubmit');
+    if (submit) submit.textContent = 'Save job';
+    setJobFormStatus('');
+  }
+
+  async function loadAdminJobList() {
+    const list = $('#jobAdminList');
+    if (!list || !window.crackmodeIsJobAdmin) return;
+    const { data, error } = await supabase.from('crackmode_jobs')
+      .select('id,title,status,last_date').order('created_at', { ascending: false });
+    if (error) { list.textContent = 'Unable to load admin job list: ' + error.message; return; }
+    list.innerHTML = (data || []).map(job =>
+      '<div class="job-admin-list-row"><span><strong>' + escapeHTML(job.title) + '</strong><small>' + escapeHTML(job.status) + (job.last_date ? ' · Last date: ' + escapeHTML(job.last_date) : '') + '</small></span><button type="button" class="btn btn-outline" data-edit-job="' + escapeHTML(job.id) + '">Edit</button></div>'
+    ).join('') || '<p>No jobs added yet.</p>';
+  }
+
+  const jobAdminForm = $('#jobAdminForm');
+  jobAdminForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!window.crackmodeIsJobAdmin) { setJobFormStatus('Admin permission is required.'); return; }
+    const formData = new FormData(jobAdminForm);
+    const value = name => String(formData.get(name) || '').trim();
+    const record = {
+      title: value('title'), organization: value('organization'), location: value('location'),
+      category: value('category'), qualification: value('qualification'), age_limit: value('age_limit'),
+      vacancies: value('vacancies'), salary: value('salary'), application_start_date: value('application_start_date') || null,
+      last_date: value('last_date') || null, fee_general: value('fee_general'), fee_obc: value('fee_obc'),
+      fee_sc_st: value('fee_sc_st'), fee_ews: value('fee_ews'), fee_pwd: value('fee_pwd'),
+      description: value('description'), application_steps: value('application_steps'),
+      notification_url: value('notification_url'), application_url: value('application_url'),
+      status: value('status')
+    };
+    if (!record.title) { setJobFormStatus('Enter a job title.'); return; }
+    for (const key of ['application_url','notification_url']) {
+      if (record[key] && !/^https?:\/\//i.test(record[key])) { setJobFormStatus('Links must start with http:// or https://'); return; }
+    }
+    const editId = value('id');
+    const submit = $('#jobAdminSubmit');
+    if (submit) submit.disabled = true;
+    setJobFormStatus('Saving job...');
+    try {
+      const request = editId
+        ? supabase.from('crackmode_jobs').update(record).eq('id', editId)
+        : supabase.from('crackmode_jobs').insert(record);
+      const { error } = await request;
+      if (error) throw error;
+      resetJobForm();
+      setJobFormStatus('Job saved successfully.');
+      await loadAdminJobList();
+      await loadJobs();
+    } catch (error) {
+      console.error('Save job error:', error);
+      setJobFormStatus(error.message || 'Could not save job. Check the Supabase setup.');
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+
+  $('#jobAdminReset')?.addEventListener('click', resetJobForm);
+  $('#jobAdminList')?.addEventListener('click', async event => {
+    const editButton = event.target.closest('[data-edit-job]');
+    const deleteButton = event.target.closest('[data-delete-job]');
+    const id = editButton?.dataset.editJob || deleteButton?.dataset.deleteJob;
+    if (!id || !window.crackmodeIsJobAdmin) return;
+    if (deleteButton) {
+      if (!confirm('Delete this job notification?')) return;
+      const { error } = await supabase.from('crackmode_jobs').delete().eq('id', id);
+      if (error) { setJobFormStatus(error.message); return; }
+      await loadAdminJobList(); await loadJobs(); return;
+    }
+    const { data, error } = await supabase.from('crackmode_jobs').select('*').eq('id', id).single();
+    if (error) { setJobFormStatus(error.message); return; }
+    const form = $('#jobAdminForm');
+    Object.entries(data || {}).forEach(([key, value]) => {
+      const field = form?.elements.namedItem(key);
+      if (field && value !== null) field.value = value;
+    });
+    if ($('#jobEditId')) $('#jobEditId').value = id;
+    if ($('#jobAdminSubmit')) $('#jobAdminSubmit').textContent = 'Update job';
+    form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* =======================================
      INITIALIZE JOBS
   ======================================= */
 
-  await loadJobs();
+  const { data: initialAuth } = await supabase.auth.getSession();
+  await refreshJobAdmin(initialAuth?.session || null);
 
 });
