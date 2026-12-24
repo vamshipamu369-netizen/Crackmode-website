@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=email-otp-fix-20261224">
+  <link rel="stylesheet" href="./styles.css?v=home-tests-levels-20261224">
 </head>
 
 <body>
@@ -50,6 +50,7 @@
       <nav id="mainNav">
         <a href="#jobs">Government Jobs</a>
         <a href="#classes">Online Classes</a>
+        <a href="#tests">Practice Tests &amp; Levels</a>
         <a href="#apply">Exam Application Help</a>
         <a href="#resources">Study Resources</a>
         <a href="#about">About</a>
@@ -431,6 +432,17 @@
       </div>
     </section>
 
+    <!-- PRACTICE TESTS AND LEARNING LEVELS -->
+    <section class="section home-learning-section" id="tests">
+      <div class="container">
+        <div class="section-heading"><div><div class="eyebrow">PRACTISE · PROGRESS · LEVEL UP</div>
+          <h2>Practice tests &amp; learning levels</h2>
+          <p>Explore published assessments and track your progress from Beginner to Expert. Sign in to attempt tests and save your scores.</p>
+        </div><span class="section-pill">BEGINNER · INTERMEDIATE · ADVANCED · EXPERT</span></div>
+        <div id="dashboardLevels" class="dashboard-level-list home-level-list" aria-live="polite"><p class="dashboard-empty">Loading published tests and levels...</p></div>
+        <div id="dashboardAssessment" class="dashboard-assessment home-assessment" hidden></div>
+      </div>
+    </section>
     <!-- STUDY RESOURCES -->
     <section class="section resources-section" id="resources">
       <div class="container resources-grid">
@@ -912,7 +924,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=email-otp-fix-20261224"></script>
+  <script type="module" src="./script.js?v=home-tests-levels-20261224"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
