@@ -1092,7 +1092,7 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-answer{color:#eee8ff}
     #crackmodeDashboard .dashboard-answer input{accent-color:#d6ff57}
     @media(max-width:600px){#crackmodeDashboard .dashboard-list-item{align-items:flex-start;flex-direction:column}#crackmodeDashboard .dashboard-profile-actions{align-items:stretch;flex-direction:column}#crackmodeDashboard .dashboard-profile-actions>*{width:100%}}
-  \`;
+  `;
 
   document.head.appendChild(dashboardStyles);
 
