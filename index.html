@@ -918,7 +918,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=google-click-fix-20261224"></script>
+  <script type="module" src="./script.js?v=google-root-callback-20261224"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
@@ -975,7 +975,9 @@
 
         try {
           const { supabase } = await import('./supabase-config.js');
-          const redirectTo = new URL('./dashboard.html', window.location.href).href;
+          // Return to the configured Supabase site URL, then route after session restore.
+          sessionStorage.setItem('crackmode_google_login_pending', '1');
+          const redirectTo = new URL('./', window.location.href).href;
           const { data, error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
