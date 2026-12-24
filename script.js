@@ -1752,8 +1752,19 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
     if (data.session) {
       showDashboard(data.session);
+      // Google OAuth returns to the configured site root. Once Supabase has
+      // exchanged the callback and restored the session, open the dashboard.
+      if (sessionStorage.getItem('crackmode_google_login_pending') === '1') {
+        sessionStorage.removeItem('crackmode_google_login_pending');
+        window.location.replace(new URL('./dashboard.html', window.location.href).href);
+        return;
+      }
     } else {
       hideDashboard();
+      if (sessionStorage.getItem('crackmode_google_login_pending') === '1') {
+        sessionStorage.removeItem('crackmode_google_login_pending');
+        showAuthMessage('Google returned to CrackMode, but no login session was created. Check the Supabase Google provider and redirect URL settings.');
+      }
       if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) window.location.href = './index.html';
     }
 
