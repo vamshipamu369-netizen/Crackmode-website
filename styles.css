@@ -1604,3 +1604,43 @@ input[type="date"]:focus{outline:3px solid rgba(167,139,250,.22);border-color:#8
   #mainNav > a { display: block; padding: 9px 4px; color: #fff; }
   #mainNav > a:hover { color: #c5ff4a; }
 }
+
+
+/* Phone login: high-contrast Gen-Z fields on the dark CrackMode theme */
+.modal .phone-auth-form label {
+  color: #f8f7ff !important;
+}
+.modal .phone-auth-form input[type="tel"],
+.modal .phone-auth-form input[type="text"],
+.modal .phone-auth-form input[type="email"] {
+  color-scheme: dark;
+  background: #211a38 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #d6ff57;
+  border: 1px solid rgba(192, 132, 252, .55) !important;
+  border-radius: 13px;
+  min-height: 48px;
+}
+.modal .phone-auth-form input::placeholder {
+  color: #b9b3d2 !important;
+  opacity: 1;
+  -webkit-text-fill-color: #b9b3d2 !important;
+}
+.modal .phone-auth-form input:focus {
+  outline: 3px solid rgba(214, 255, 87, .2);
+  border-color: #d6ff57 !important;
+  box-shadow: 0 0 0 3px rgba(214, 255, 87, .12);
+}
+.modal .phone-auth-form input:disabled {
+  opacity: .72;
+  color: #d8d2e8 !important;
+  -webkit-text-fill-color: #d8d2e8 !important;
+}
+.modal .phone-auth-form input:-webkit-autofill,
+.modal .phone-auth-form input:-webkit-autofill:hover,
+.modal .phone-auth-form input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #211a38 inset !important;
+  caret-color: #d6ff57;
+}
