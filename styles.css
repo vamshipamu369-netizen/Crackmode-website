@@ -1667,15 +1667,15 @@ input[type="date"]:focus{outline:3px solid rgba(167,139,250,.22);border-color:#8
 body input,
 body select,
 body textarea {
-  color: #201936;
-  -webkit-text-fill-color: #201936;
-  background-color: #fff;
+  color: #201936 !important;
+  -webkit-text-fill-color: #201936 !important;
+  background-color: #fff !important;
   color-scheme: light;
 }
 body input::placeholder,
 body textarea::placeholder {
-  color: #77728e;
-  -webkit-text-fill-color: #77728e;
+  color: #77728e !important;
+  -webkit-text-fill-color: #77728e !important;
   opacity: 1;
 }
 .home-learning-section .dashboard-empty { color: #d4cdee; }
