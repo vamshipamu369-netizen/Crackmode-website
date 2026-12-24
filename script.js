@@ -374,6 +374,7 @@ if (navLoginButton) {
   const emailOtpCodeLabel = $('#emailOtpCodeLabel');
   const emailOtpSubmit = $('#emailOtpSubmit');
   const changeEmailButton = $('#changeEmailButton');
+  const googleSignInButton = $('#googleSignIn');
 
   googleSignInButton?.addEventListener('click', async (event) => {
     event.preventDefault();
