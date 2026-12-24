@@ -1138,14 +1138,6 @@ if (loginForm) {
           <h2>My Courses</h2>
           <div id="dashboardCourses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your courses...</p></div>
         </article>
-        <article class="dashboard-card dashboard-levels-card">
-          <h2>Learning Levels &amp; Scores</h2>
-          <p>Pass each level's assessment with at least 70% to unlock the next level.</p>
-          <div id="dashboardLevels" class="dashboard-level-list" aria-live="polite">
-            <p class="dashboard-empty">Loading your level progress...</p>
-          </div>
-          <div id="dashboardAssessment" class="dashboard-assessment" hidden></div>
-        </article>
         <article class="dashboard-card">
           <h2>Learning Progress</h2>
           <div id="dashboardLearningProgress" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning progress...</p></div>
@@ -1380,7 +1372,7 @@ function showDashboard(session) {
 
   showElement($('#navLogout'));
   loadDashboardLevels(session);
-  loadDashboardLearningContent(session);
+  if (document.body.classList.contains("dashboard-page")) loadDashboardLearningContent(session);
 }
    
    
@@ -1391,13 +1383,12 @@ function showDashboard(session) {
 async function loadDashboardLevels(session) {
   const list = $('#dashboardLevels');
   const panel = $('#dashboardAssessment');
-  if (!session?.user?.id) return;
-  if (document.body.classList.contains('beginner-page')) { await loadBeginnerProgress(session); return; }
-  if (document.body.classList.contains('beginner-test-page')) { await loadBeginnerTestPage(session); return; }
+  if (document.body.classList.contains('beginner-page') && session?.user?.id) { await loadBeginnerProgress(session); return; }
+  if (document.body.classList.contains('beginner-test-page') && session?.user?.id) { await loadBeginnerTestPage(session); return; }
   if (document.body.classList.contains('beginner-syllabus-page')) return;
   if (!list) return;
   if (panel) { panel.hidden = true; panel.innerHTML = ''; }
-  list.innerHTML = '<p class="dashboard-empty">Loading your level progress...</p>';
+  list.innerHTML = '<p class="dashboard-empty">Loading published tests and levels...</p>';
   const levels = [
     { key: 'beginner', label: 'Beginner', icon: '🌱', subtitle: 'Start your journey', previous: null },
     { key: 'intermediate', label: 'Intermediate', icon: '⚔️', subtitle: 'Build your strength', previous: 'beginner' },
@@ -1406,7 +1397,7 @@ async function loadDashboardLevels(session) {
   ];
   try {
     const [pr, tr] = await Promise.all([
-      supabase.from('student_level_progress').select('level,best_score,total_marks,score_percentage,passed,unlocked,updated_at').eq('student_id', session.user.id),
+      session?.user?.id ? supabase.from('student_level_progress').select('level,best_score,total_marks,score_percentage,passed,unlocked,updated_at').eq('student_id', session.user.id) : Promise.resolve({ data: [], error: null }),
       supabase.from('practice_tests').select('id,title,level,pass_percentage,total_marks').eq('is_published', true).order('created_at', { ascending: true })
     ]);
     if (pr.error) throw pr.error;
@@ -1430,8 +1421,8 @@ async function loadDashboardLevels(session) {
       const buttons = !unlocked ? '' : inBeginnerPage && level.key !== 'beginner' ? '' : !inBeginnerPage && level.key === 'beginner' ? '<button type="button" class="dashboard-button dashboard-open-level">Enter Beginner Level →</button>' : available.length ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('') : '<p class="dashboard-empty">No published assessment is available for this level yet.</p>';
       return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}" data-level="${level.key}"><div class="level-node">${unlocked ? level.icon : '🔒'}</div><div class="dashboard-level-main"><span class="level-kicker">${level.subtitle}</span><h3>${level.label}</h3><p>${status} · Pass mark: ${passMark}%</p><p>Best score: ${escapeHTML(score)}</p>${p?.updated_at ? `<p>Last attempt: ${escapeHTML(formatDate(p.updated_at))}</p>` : ''}<div class="dashboard-level-actions">${buttons}</div></div><div class="dashboard-level-score">${p?.passed ? '🏆 Passed' : unlocked ? '⭐ Ready' : '🔒 Locked'}</div></article>`;
     }).join('');
-    list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => startDashboardAssessment(button.dataset.testId, session)));
-    list.querySelectorAll('.dashboard-open-level').forEach(button => button.addEventListener('click', () => { window.location.href = './beginner.html'; }));
+    list.querySelectorAll('.dashboard-start-test').forEach(button => button.addEventListener('click', () => { if (!session?.user?.id) { showLoginMode(); openModal(loginModal); showAuthMessage('Please sign in to attempt this test and save your score.'); return; } startDashboardAssessment(button.dataset.testId, session); }));
+    list.querySelectorAll('.dashboard-open-level').forEach(button => button.addEventListener('click', () => { if (!session?.user?.id) { showLoginMode(); openModal(loginModal); showAuthMessage('Please sign in to begin the Beginner stages.'); return; } window.location.href = './beginner.html'; }));
     list.querySelectorAll('.dashboard-level-item[data-level="beginner"]').forEach(card => {
       if (!document.body.classList.contains('beginner-page')) {
         card.setAttribute('role', 'link');
@@ -1768,6 +1759,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       }
     } else {
       hideDashboard();
+      if (!document.body.classList.contains("dashboard-page") && !document.body.classList.contains("beginner-page") && !document.body.classList.contains("beginner-test-page") && !document.body.classList.contains("beginner-syllabus-page")) await loadDashboardLevels(null);
       // Do not clear the pending OAuth marker here. getSession() can run
       // before Supabase finishes processing the OAuth URL. The SIGNED_IN
       // listener above will consume the marker when the session is ready.
