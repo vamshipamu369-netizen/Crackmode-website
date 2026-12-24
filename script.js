@@ -1735,6 +1735,14 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
       if (session) {
         showDashboard(session);
+        // Route on the actual Supabase sign-in event as well as during
+        // initial session restoration. This covers delayed OAuth callbacks.
+        if (event === 'SIGNED_IN' &&
+            sessionStorage.getItem('crackmode_google_login_pending') === '1') {
+          sessionStorage.removeItem('crackmode_google_login_pending');
+          window.location.replace(new URL('./dashboard.html', window.location.href).href);
+          return;
+        }
       } else {
         hideDashboard();
       }
