@@ -1769,10 +1769,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       }
     } else {
       hideDashboard();
-      if (sessionStorage.getItem('crackmode_google_login_pending') === '1') {
-        sessionStorage.removeItem('crackmode_google_login_pending');
-        showAuthMessage('Google returned to CrackMode, but no login session was created. Check the Supabase Google provider and redirect URL settings.');
-      }
+      // Do not clear the pending OAuth marker here. getSession() can run
+      // before Supabase finishes processing the OAuth URL. The SIGNED_IN
+      // listener above will consume the marker when the session is ready.
       if (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) window.location.href = './index.html';
     }
 
