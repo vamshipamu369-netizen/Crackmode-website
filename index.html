@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=otp-field-colors-20261224">
+  <link rel="stylesheet" href="./styles.css?v=email-otp-login-20261224">
 </head>
 
 <body>
@@ -698,22 +698,16 @@
 
       <div class="crackmode-auth-alternatives">
         <button type="button" class="btn btn-outline full" id="googleSignIn">Continue with Google</button>
-        <form id="phoneAuthForm" class="phone-auth-form">
-          <label>Mobile number (include country code)
-            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+919876543210" pattern="[0-9+() -]{10,18}" required>
+        <form id="emailOtpForm" class="phone-auth-form">
+          <label>Email address
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
           </label>
-          <label id="phoneNameLabel">Your name
-            <input type="text" name="phone_name" minlength="2" maxlength="80" placeholder="Enter your full name" required>
+          <label id="emailOtpCodeLabel" hidden>Email verification code
+            <input type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit code">
           </label>
-          <label id="phoneEmailLabel">Email (optional)
-            <input type="email" name="phone_email" autocomplete="email" placeholder="you@example.com">
-          </label>
-          <label id="phoneOtpLabel" hidden>SMS verification code
-            <input type="text" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit OTP">
-          </label>
-          <button type="submit" class="btn btn-primary full" id="phoneAuthSubmit">Send SMS code</button>
-        </form>
-      </div>
+          <button type="submit" class="btn btn-primary full" id="emailOtpSubmit">Send email code</button>
+          <button type="button" class="btn btn-outline full" id="changeEmailButton" hidden>Use a different email</button>
+        </form>      </div>
 
       <!-- RESET PASSWORD FORM -->
       <form id="resetPasswordForm" style="display:none;">
@@ -918,7 +912,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=phone-validation-fix-20261224"></script>
+  <script type="module" src="./script.js?v=email-otp-login-20261224"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
