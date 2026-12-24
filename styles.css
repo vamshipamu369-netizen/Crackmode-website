@@ -1644,3 +1644,20 @@ input[type="date"]:focus{outline:3px solid rgba(167,139,250,.22);border-color:#8
   -webkit-box-shadow: 0 0 0 1000px #211a38 inset !important;
   caret-color: #d6ff57;
 }
+
+/* Homepage practice tests and level cards */
+.home-learning-section{background:radial-gradient(ellipse at 8% 0%,rgba(139,92,246,.14),transparent 34%),#100d20}
+.home-learning-section .section-heading{align-items:flex-end;gap:18px}
+.home-level-list{display:grid;gap:16px;margin-top:24px}
+.home-level-list .dashboard-level-item{background:linear-gradient(145deg,#211a38,#181329);color:#f8f7ff;border:1px solid rgba(211,197,255,.18);border-radius:18px;padding:18px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+.home-level-list .dashboard-level-main h3{color:#fff;margin:4px 0}
+.home-level-list .dashboard-level-main p,.home-level-list .dashboard-level-score{color:#c4bddb}
+.home-level-list .dashboard-level-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.home-level-list .dashboard-button,.home-assessment .dashboard-button{background:#d6ff57;color:#17132b;border:0;border-radius:11px;padding:10px 14px;font-weight:800;cursor:pointer}
+.home-level-list .dashboard-level-item.is-locked{opacity:.82}
+.home-assessment{margin-top:24px;padding:22px;background:#211a38;color:#f8f7ff;border:1px solid rgba(211,197,255,.18);border-radius:18px}
+.home-assessment .dashboard-question{margin:14px 0;padding:14px;border:1px solid rgba(211,197,255,.2);border-radius:12px}
+.home-assessment .dashboard-question legend{color:#fff;padding:0 6px}
+.home-assessment .dashboard-answer{display:flex;gap:10px;align-items:center;color:#eee8ff;padding:7px}
+.home-assessment .dashboard-assessment-status{color:#d6ff57}
+@media(max-width:650px){.home-learning-section .section-heading{align-items:flex-start}.home-level-list .dashboard-level-item{grid-template-columns:auto 1fr;padding:14px}.home-level-list .dashboard-level-score{grid-column:2}}
