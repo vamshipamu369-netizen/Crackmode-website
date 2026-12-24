@@ -1681,3 +1681,22 @@ body textarea::placeholder {
 .home-learning-section .dashboard-empty { color: #d4cdee; }
 .home-learning-section .dashboard-level-item { min-width: 0; }
 .home-learning-section .dashboard-level-actions button:disabled { opacity: .6; cursor: not-allowed; }
+
+
+/* CrackMode secure job administration */
+.job-admin-panel{margin:28px 0;padding:24px;border:1px solid #d8cffa;border-radius:20px;background:#faf8ff;color:#211936}
+.job-admin-panel[hidden]{display:none!important}
+.job-admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 24px}
+.job-admin-form label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#29213d}
+.job-admin-form input,.job-admin-form select,.job-admin-form textarea{width:100%;min-width:0;padding:11px 12px;border:1px solid #cfc7df;border-radius:10px;background:#fff!important;color:#211936!important;-webkit-text-fill-color:#211936!important;font:inherit}
+.job-admin-form input::placeholder,.job-admin-form textarea::placeholder{color:#777087!important;-webkit-text-fill-color:#777087!important}
+.job-admin-wide{grid-column:1/-1}
+.job-admin-form-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#jobAdminStatus{font-size:.92rem;color:#51446c}
+.job-admin-list{display:grid;gap:8px}
+.job-admin-list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #e4def0;border-radius:12px;background:#fff}
+.job-admin-list-row small{display:block;color:#706982;margin-top:4px}
+.job-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.job-application-steps{margin:12px 0;padding:12px;border:1px solid rgba(128,110,170,.25);border-radius:10px}
+.job-application-steps summary{cursor:pointer;font-weight:700}
+@media(max-width:640px){.job-admin-form{grid-template-columns:1fr}.job-admin-wide{grid-column:auto}.job-admin-list-row{align-items:flex-start;flex-direction:column}}
