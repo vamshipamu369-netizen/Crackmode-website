@@ -918,7 +918,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=oauth-otp-fix-20261223"></script>
+  <script type="module" src="./script.js?v=google-click-fix-20261224"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
@@ -958,6 +958,44 @@
           closeMenu();
         }, true);
       }
+
+      // Handle Google sign-in independently of the main app module.
+      // Capture phase prevents a broken or stale module handler from swallowing the click.
+      const googleButton = document.getElementById('googleSignIn');
+      googleButton?.addEventListener('click', async event => {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+
+        const authMessage = document.getElementById('authMessage');
+        const originalText = googleButton.textContent;
+        googleButton.disabled = true;
+        googleButton.textContent = 'Connecting to Google...';
+        if (authMessage) authMessage.textContent = 'Opening secure Google sign-in...';
+
+        try {
+          const { supabase } = await import('./supabase-config.js');
+          const redirectTo = new URL('./dashboard.html', window.location.href).href;
+          const { data, error } = await supabase.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo,
+              skipBrowserRedirect: true,
+              queryParams: { prompt: 'select_account' }
+            }
+          });
+
+          if (error) throw error;
+          if (!data?.url) throw new Error('Google sign-in did not return a redirect URL. Check the Supabase Google provider settings.');
+
+          window.location.assign(data.url);
+        } catch (error) {
+          console.error('Independent Google sign-in error:', error);
+          if (authMessage) authMessage.textContent = error?.message || 'Google sign-in could not start. Please try again.';
+          googleButton.disabled = false;
+          googleButton.textContent = originalText || 'Continue with Google';
+        }
+      }, true);
 
       // Allow the login modal close control to work independently as well.
       loginModal?.querySelectorAll('[data-close-modal]').forEach(closeButton => {
