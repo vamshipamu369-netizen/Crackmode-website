@@ -435,15 +435,15 @@ if (navLoginButton) {
     event.preventDefault();
     clearAuthMessage();
 
-    let phone = (phoneOtpPending ? pendingPhone : phoneInput.value.trim()).replace(/[\\s()-]/g, '');
+    let phone = (phoneOtpPending ? pendingPhone : phoneInput.value.trim()).replace(/[\s()-]/g, '');
     const otp = otpInput.value.trim();
     const name = phoneOtpPending ? pendingName : phoneNameInput.value.trim();
     const email = phoneOtpPending ? pendingEmail : phoneEmailInput.value.trim();
 
-    if (/^[6-9]\\d{9}$/.test(phone)) phone = '+91' + phone;
-    else if (/^91[6-9]\\d{9}$/.test(phone)) phone = '+' + phone;
+    if (/^[6-9]\d{9}$/.test(phone)) phone = '+91' + phone;
+    else if (/^91[6-9]\d{9}$/.test(phone)) phone = '+' + phone;
 
-    if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) {
+    if (!/^\+[1-9]\d{7,14}$/.test(phone)) {
       showAuthMessage('Enter a valid mobile number. Indian numbers can be entered as 10 digits or with +91.');
       return;
     }
@@ -483,7 +483,7 @@ if (navLoginButton) {
         return;
       }
 
-      if (!/^\\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
+      if (!/^\d{6}$/.test(otp)) throw new Error('Enter the 6-digit SMS code.');
       const { data, error } = await supabase.auth.verifyOtp({
         phone: pendingPhone,
         token: otp,
