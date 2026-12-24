@@ -1661,3 +1661,23 @@ input[type="date"]:focus{outline:3px solid rgba(167,139,250,.22);border-color:#8
 .home-assessment .dashboard-answer{display:flex;gap:10px;align-items:center;color:#eee8ff;padding:7px}
 .home-assessment .dashboard-assessment-status{color:#d6ff57}
 @media(max-width:650px){.home-learning-section .section-heading{align-items:flex-start}.home-level-list .dashboard-level-item{grid-template-columns:auto 1fr;padding:14px}.home-level-list .dashboard-level-score{grid-column:2}}
+
+
+/* Keep typed text readable against the dark site background. */
+body input,
+body select,
+body textarea {
+  color: #201936;
+  -webkit-text-fill-color: #201936;
+  background-color: #fff;
+  color-scheme: light;
+}
+body input::placeholder,
+body textarea::placeholder {
+  color: #77728e;
+  -webkit-text-fill-color: #77728e;
+  opacity: 1;
+}
+.home-learning-section .dashboard-empty { color: #d4cdee; }
+.home-learning-section .dashboard-level-item { min-width: 0; }
+.home-learning-section .dashboard-level-actions button:disabled { opacity: .6; cursor: not-allowed; }
