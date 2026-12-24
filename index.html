@@ -287,6 +287,35 @@
           </span>
         </div>
 
+        <section class="job-admin-panel" id="jobAdminPanel" hidden aria-labelledby="jobAdminTitle">
+          <div class="section-heading"><div><div class="eyebrow">ADMIN ONLY</div><h2 id="jobAdminTitle">Manage government jobs</h2><p>Add verified notifications, category-wise fees and application instructions.</p></div></div>
+          <form id="jobAdminForm" class="job-admin-form">
+            <input type="hidden" name="id" id="jobEditId">
+            <label>Job title *<input name="title" required maxlength="180" placeholder="e.g. Telangana District Court Recruitment"></label>
+            <label>Department / organisation<input name="organization" maxlength="180"></label>
+            <label>Location<input name="location" maxlength="120"></label>
+            <label>Category<input name="category" placeholder="Telangana or Central"></label>
+            <label>Qualification<input name="qualification" maxlength="300"></label>
+            <label>Age limit<input name="age_limit" maxlength="160" placeholder="As stated in official notification"></label>
+            <label>Vacancies<input name="vacancies" maxlength="100"></label>
+            <label>Salary / pay scale<input name="salary" maxlength="160"></label>
+            <label>Application start date<input type="date" name="application_start_date"></label>
+            <label>Last date<input type="date" name="last_date"></label>
+            <label>General fee<input name="fee_general" placeholder="₹ amount / Nil"></label>
+            <label>OBC fee<input name="fee_obc" placeholder="₹ amount / Nil"></label>
+            <label>SC/ST fee<input name="fee_sc_st" placeholder="₹ amount / Nil"></label>
+            <label>EWS fee<input name="fee_ews" placeholder="₹ amount / Nil"></label>
+            <label>PwD fee<input name="fee_pwd" placeholder="₹ amount / Nil"></label>
+            <label>Official notification URL<input type="url" name="notification_url" placeholder="https://..."></label>
+            <label>Official application URL<input type="url" name="application_url" placeholder="https://..."></label>
+            <label class="job-admin-wide">Job description<textarea name="description" rows="3"></textarea></label>
+            <label class="job-admin-wide">Step-by-step application instructions<textarea name="application_steps" rows="5" placeholder="1. Open official website&#10;2. Register..."></textarea></label>
+            <label>Status<select name="status"><option value="draft">Draft (admin only)</option><option value="upcoming">Upcoming</option><option value="published">Published</option></select></label>
+            <div class="job-admin-wide job-admin-form-actions"><button class="btn btn-primary" type="submit" id="jobAdminSubmit">Save job</button><button class="btn btn-outline" type="button" id="jobAdminReset">Clear form</button><span id="jobAdminStatus" role="status"></span></div>
+          </form>
+          <h3>Existing job notifications</h3><div id="jobAdminList" class="job-admin-list">Loading...</div>
+        </section>
+
         <!-- Jobs are loaded from Supabase by script.js -->
         <div class="job-grid" id="jobGrid"></div>
 
