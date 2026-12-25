@@ -2395,7 +2395,10 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (panel) panel.hidden = true;
     }
     await loadJobs();
-    if (window.crackmodeIsJobAdmin) await loadAdminJobList();
+    if (window.crackmodeIsJobAdmin) {
+      await loadAdminJobList();
+      await loadPendingJobApprovals();
+    }
   }
 
   function setJobFormStatus(message) {
@@ -2421,6 +2424,30 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     list.innerHTML = (data || []).map(job =>
       '<div class="job-admin-list-row"><span><strong>' + escapeHTML(job.title) + '</strong><small>' + escapeHTML(job.status) + (job.last_date ? ' · Last date: ' + escapeHTML(job.last_date) : '') + '</small></span><button type="button" class="btn btn-outline" data-edit-job="' + escapeHTML(job.id) + '">Edit</button></div>'
     ).join('') || '<p>No jobs added yet.</p>';
+  }
+
+  async function loadPendingJobApprovals() {
+    const list = $('#jobPendingList');
+    const count = $('#jobPendingCount');
+    if (!list || !window.crackmodeIsJobAdmin) return;
+    const { data, error } = await supabase.from('crackmode_jobs')
+      .select('id,title,organization,category,notification_url,source_name,discovered_at,source_url')
+      .eq('status', 'draft').not('source_url', 'is', null)
+      .order('discovered_at', { ascending: false });
+    if (error) {
+      list.textContent = 'Unable to load pending discoveries: ' + error.message;
+      if (count) count.textContent = 'Unavailable';
+      return;
+    }
+    const pending = data || [];
+    if (count) count.textContent = pending.length + ' pending';
+    list.innerHTML = pending.map(job => {
+      const source = job.notification_url || job.source_url || '';
+      const sourceLink = source && /^https?:\\/\\//i.test(source)
+        ? '<a class="job-source-link" href="' + escapeHTML(source) + '" target="_blank" rel="noopener noreferrer">Open official source ↗</a>' : '';
+      const discovered = job.discovered_at ? new Date(job.discovered_at).toLocaleString('en-IN') : 'Date unavailable';
+      return '<div class="job-admin-list-row job-pending-row"><div class="job-pending-info"><strong>' + escapeHTML(job.title) + '</strong><small>' + escapeHTML(job.organization || job.source_name || 'Official source') + ' · ' + escapeHTML(job.category || 'Government') + ' · Found: ' + escapeHTML(discovered) + '</small>' + sourceLink + '</div><div class="job-pending-actions"><button type="button" class="btn btn-outline" data-edit-job="' + escapeHTML(job.id) + '">Review / edit</button><button type="button" class="btn btn-primary" data-approve-job="' + escapeHTML(job.id) + '">Approve & publish</button><button type="button" class="btn btn-outline" data-reject-job="' + escapeHTML(job.id) + '">Reject</button></div></div>';
+    }).join('') || '<p>No automatic discoveries are waiting for approval.</p>';
   }
 
   const jobAdminForm = $('#jobAdminForm');
@@ -2456,6 +2483,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       resetJobForm();
       setJobFormStatus('Job saved successfully.');
       await loadAdminJobList();
+      await loadPendingJobApprovals();
       await loadJobs();
     } catch (error) {
       console.error('Save job error:', error);
@@ -2467,10 +2495,28 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
   $('#jobAdminReset')?.addEventListener('click', resetJobForm);
   async function handleJobAdminAction(event) {
+    const approveButton = event.target.closest('[data-approve-job]');
+    const rejectButton = event.target.closest('[data-reject-job]');
     const editButton = event.target.closest('[data-edit-job]');
     const deleteButton = event.target.closest('[data-delete-job]');
-    const id = editButton?.dataset.editJob || deleteButton?.dataset.deleteJob;
+    const id = approveButton?.dataset.approveJob || rejectButton?.dataset.rejectJob || editButton?.dataset.editJob || deleteButton?.dataset.deleteJob;
     if (!id || !window.crackmodeIsJobAdmin) return;
+    if (approveButton) {
+      if (!confirm('Publish this job on the public CrackMode website? Verify the official notification first.')) return;
+      const { error } = await supabase.from('crackmode_jobs').update({ status: 'published' }).eq('id', id).eq('status', 'draft');
+      if (error) { setJobFormStatus(error.message); return; }
+      setJobFormStatus('Job approved and published.');
+      await loadPendingJobApprovals(); await loadAdminJobList(); await loadJobs();
+      return;
+    }
+    if (rejectButton) {
+      if (!confirm('Reject and remove this automatically collected item?')) return;
+      const { error } = await supabase.from('crackmode_jobs').delete().eq('id', id).eq('status', 'draft');
+      if (error) { setJobFormStatus(error.message); return; }
+      setJobFormStatus('Discovery rejected.');
+      await loadPendingJobApprovals(); await loadAdminJobList();
+      return;
+    }
     if (deleteButton) {
       if (!confirm('Delete this job notification?')) return;
       const { error } = await supabase.from('crackmode_jobs').delete().eq('id', id);
@@ -2488,7 +2534,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     if ($('#jobAdminSubmit')) $('#jobAdminSubmit').textContent = 'Update job';
     form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  ['#jobAdminList','#jobGrid','#upcomingJobsGrid'].forEach(selector => {
+  ['#jobAdminList','#jobPendingList','#jobGrid','#upcomingJobsGrid'].forEach(selector => {
     $(selector)?.addEventListener('click', handleJobAdminAction);
   });
 
