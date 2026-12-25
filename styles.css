@@ -1773,3 +1773,28 @@ body textarea::placeholder {
   .job-admin-panel .section-heading h2 { font-size: 27px; line-height: 1.2; }
   .job-admin-panel .section-heading p { color: #e0d9f3 !important; }
 }
+
+
+/* High-contrast study feature panel and clear interactive states */
+.classes-section .feature-row{
+  background:linear-gradient(135deg,#211a38,#30224d);
+  border:1px solid rgba(214,255,87,.22);
+  box-shadow:0 16px 38px rgba(0,0,0,.2);
+}
+.classes-section .feature-row b{color:#fff;font-size:14px}
+.classes-section .feature-row small{color:#d3cbe8;font-size:12px;line-height:1.5}
+.classes-section .feature-icon{color:#17132b;background:#d6ff57}
+.class-bottom .small-link{cursor:pointer;min-height:38px;padding:8px 12px;border-radius:9px;background:rgba(214,255,87,.12);color:#e2ff77}
+.class-bottom .small-link:hover,.class-bottom .small-link:focus-visible{background:#d6ff57;color:#17132b;outline:2px solid #d6ff57;outline-offset:2px}
+.home-level-list .dashboard-level-item{cursor:pointer;transition:transform .18s ease,border-color .18s ease}
+.home-level-list .dashboard-level-item:hover{transform:translateY(-2px);border-color:rgba(214,255,87,.55)}
+.home-level-list .dashboard-level-item.is-locked{cursor:not-allowed}
+.home-level-list .dashboard-button{cursor:pointer;min-height:42px}
+.home-level-list .dashboard-button:focus-visible,.home-level-list .dashboard-level-item:focus-visible{outline:3px solid #d6ff57;outline-offset:3px}
+.apply-form .form-hint{color:#51446f;font-weight:600;line-height:1.5}
+#enrollModal .form-hint{display:block;margin-top:14px;color:#d8d0ed;line-height:1.5}
+button:disabled{opacity:.65;cursor:wait}
+@media(max-width:650px){
+  .classes-section .feature-row{grid-template-columns:1fr;gap:18px;padding:20px}
+  .classes-section .feature-row > div{grid-template-columns:42px 1fr}
+}
