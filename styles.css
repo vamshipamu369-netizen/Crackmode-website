@@ -2594,3 +2594,41 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
   #crackmodeDashboard .dashboard-shortcuts strong { font-size: 12px; }
   #crackmodeDashboard .dashboard-shortcuts small { font-size: 11px; }
 }
+
+/* CRACKMODE CONTENT HUB: exam guide, official links and FAQs */
+.crackmode-exam-hub,.crackmode-official-links,.crackmode-faq{scroll-margin-top:100px}
+.crackmode-exam-hub{background:#f4f6fb}
+.exam-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.exam-category-grid article{padding:22px;border:1px solid #e1e7f0;border-radius:16px;background:#fff;box-shadow:0 8px 24px rgba(25,40,65,.045)}
+.exam-category-grid article>span{font-size:26px}
+.exam-category-grid h3{margin:12px 0 8px;color:#19243a;font-size:18px}
+.exam-category-grid p{margin:0 0 12px;color:#536178;line-height:1.6}
+.exam-category-grid small{display:block;color:#69788f;line-height:1.5}
+.prep-roadmap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;margin-top:32px;padding:28px;border-radius:18px;background:#17243a;color:#eef3ff}
+.prep-roadmap h3{margin:8px 0;color:#fff;font-size:24px}
+.prep-roadmap p{color:#bdc9db;line-height:1.65}
+.prep-roadmap ol{margin:0;padding-left:24px}
+.prep-roadmap li{padding:0 0 17px 5px;color:#d9e5f6}
+.prep-roadmap li:last-child{padding-bottom:0}
+.prep-roadmap li b,.prep-roadmap li span{display:block}
+.prep-roadmap li b{color:#fff;margin-bottom:4px}
+.prep-roadmap li span{color:#b8c5d8;line-height:1.5}
+.application-checklist{margin-top:18px;padding:26px;border:1px solid #dce5f1;border-radius:16px;background:#fff}
+.application-checklist h3{margin-top:0;color:#1d2c44}
+.application-checklist ul{padding-left:22px;color:#4d5c73;line-height:1.9}
+.application-checklist>p{margin-bottom:0;padding:12px 14px;border-radius:10px;background:#fff4e8;color:#814b18;line-height:1.55}
+.crackmode-official-links{background:#fff}
+.official-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.official-link-grid a{display:flex;flex-direction:column;gap:8px;min-width:0;padding:20px;border:1px solid #e0e6ef;border-radius:14px;background:#f8faff;text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+.official-link-grid a:hover{transform:translateY(-2px);border-color:#829bc6}
+.official-link-grid b{color:#1e2d46;font-size:15px}
+.official-link-grid span{color:#58677e;font-size:13px;line-height:1.5}
+.official-link-grid small{margin-top:auto;padding-top:5px;color:#496da8;font-weight:700}
+.official-links-note{margin-top:18px;color:#68758a;font-size:13px;line-height:1.6}
+.crackmode-faq{background:#f4f6fb}
+.faq-list{display:grid;gap:10px;max-width:900px;margin:24px auto 0}
+.faq-list details{padding:18px 20px;border:1px solid #e0e6ef;border-radius:13px;background:#fff}
+.faq-list summary{color:#1c2a41;font-weight:700;cursor:pointer;line-height:1.5}
+.faq-list details p{margin:12px 0 0;color:#58677e;line-height:1.7}
+@media(max-width:850px){.exam-category-grid,.official-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prep-roadmap{grid-template-columns:1fr;gap:12px}}
+@media(max-width:560px){.exam-category-grid,.official-link-grid{grid-template-columns:1fr}.exam-category-grid article,.official-link-grid a{padding:17px}.prep-roadmap,.application-checklist{padding:19px}}
