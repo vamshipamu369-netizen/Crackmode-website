@@ -1197,6 +1197,13 @@ if (loginForm) {
       </div>
 
       <div class="dashboard-section-grid">
+        <article class="dashboard-card dashboard-study-planner-card">
+          <div class="dashboard-card-heading"><span>00</span><h2>Daily Study Planner</h2></div>
+          <p>Set today's study topics, tick them off and build a consistent routine.</p>
+          <div id="dailyStudyPlanner" class="daily-study-planner" aria-live="polite">
+            <p class="dashboard-empty">Preparing your personal study plan...</p>
+          </div>
+        </article>
         <article class="dashboard-card dashboard-primary-card">
           <div class="dashboard-card-heading"><span>01</span><h2>Practice Tests</h2></div>
           <p>Attempt published tests and review your scores.</p>
@@ -1546,6 +1553,7 @@ function showDashboard(session) {
   }
 
   showElement($('#navLogout'));
+  if (document.body.classList.contains('dashboard-page')) renderDailyStudyPlanner(user.id);
   loadDashboardLevels(session);
   if (document.body.classList.contains("dashboard-page")) {
     loadDashboardLearningContent(session);
@@ -1782,6 +1790,79 @@ async function loadDashboardLearningContent(session) {
   if (notifications) setHTML('dashboardNotifications', notifications.length ? notifications.map(item =>
     '<article class="dashboard-list-item"><div><strong>' + escapeHTML(item.title) + '</strong><small>' + escapeHTML(item.message) + '</small><small>' + escapeHTML(item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : '') + '</small></div><span class="dashboard-meta">' + (item.is_read ? 'Read' : 'New') + '</span></article>'
   ).join('') : empty('You have no notifications yet.'));
+}
+
+
+/* Personal daily planner. Plans are stored locally per student and calendar day. */
+function renderDailyStudyPlanner(userId) {
+  const root = $('#dailyStudyPlanner');
+  if (!root || !userId) return;
+  const dateKey = new Date().toLocaleDateString('en-CA');
+  const storageKey = 'crackmode-study-plan:' + userId + ':' + dateKey;
+  let tasks = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    tasks = Array.isArray(saved) ? saved.filter(item => item && typeof item.id === 'string' && typeof item.topic === 'string') : [];
+  } catch (error) {
+    console.warn('Daily study plan could not be read:', error);
+  }
+  const save = () => {
+    try { localStorage.setItem(storageKey, JSON.stringify(tasks)); }
+    catch (error) { console.error('Daily study plan could not be saved:', error); }
+  };
+  const render = () => {
+    const completed = tasks.filter(task => task.done).length;
+    const percent = tasks.length ? Math.round(completed / tasks.length * 100) : 0;
+    root.innerHTML = `
+      <div class="study-planner-summary">
+        <div><strong>${completed}/${tasks.length}</strong><span>topics completed today</span></div>
+        <strong>${percent}%</strong>
+      </div>
+      <div class="study-planner-track" role="progressbar" aria-label="Today's study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div>
+      <form class="study-planner-form" id="dailyStudyPlannerForm">
+        <label class="visually-hidden" for="dailyStudyTopic">Study topic</label>
+        <input id="dailyStudyTopic" name="topic" maxlength="100" required placeholder="Add a topic (e.g. Indian Polity)">
+        <button type="submit" class="dashboard-button">Add topic</button>
+      </form>
+      <div class="study-planner-tasks">
+        ${tasks.length ? tasks.map(task => `
+          <div class="study-planner-task ${task.done ? 'is-complete' : ''}">
+            <label><input type="checkbox" data-study-task="${escapeHTML(task.id)}" ${task.done ? 'checked' : ''}><span>${escapeHTML(task.topic)}</span></label>
+            <button type="button" class="study-planner-remove" data-remove-study-task="${escapeHTML(task.id)}" aria-label="Remove ${escapeHTML(task.topic)}">×</button>
+          </div>`).join('') : '<p class="dashboard-empty">No topics added yet. Add your first study topic above.</p>'}
+      </div>
+      <p class="study-planner-note">Your plan is saved in this browser for today. It resets to a new list tomorrow.</p>
+    `;
+  };
+  if (!root.dataset.plannerBound) {
+    root.dataset.plannerBound = 'true';
+    root.addEventListener('submit', event => {
+      if (event.target.id !== 'dailyStudyPlannerForm') return;
+      event.preventDefault();
+      const input = root.querySelector('#dailyStudyTopic');
+      const topic = String(input?.value || '').trim();
+      if (!topic) return;
+      tasks.push({ id: 'task-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7), topic, done: false });
+      save();
+      render();
+      root.querySelector('#dailyStudyTopic')?.focus();
+    });
+    root.addEventListener('change', event => {
+      const id = event.target?.dataset?.studyTask;
+      if (!id) return;
+      tasks = tasks.map(task => task.id === id ? { ...task, done: event.target.checked } : task);
+      save();
+      render();
+    });
+    root.addEventListener('click', event => {
+      const button = event.target.closest('[data-remove-study-task]');
+      if (!button) return;
+      tasks = tasks.filter(task => task.id !== button.dataset.removeStudyTask);
+      save();
+      render();
+    });
+  }
+  render();
 }
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
