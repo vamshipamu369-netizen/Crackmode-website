@@ -97,6 +97,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   ======================================= */
 
   const loginModal = $('#loginModal');
+  const authWelcomeScreen = $('#authWelcomeScreen');
+  const welcomeCreateAccount = $('#welcomeCreateAccount');
+  const welcomeLogin = $('#welcomeLogin');
   const enrollModal = $('#enrollModal');
 
   const loginForm = $('#loginForm');
@@ -366,6 +369,21 @@ if (navLoginButton) {
   if (showLoginButton) {
     showLoginButton.addEventListener('click', showLoginMode);
   }
+
+  // First-visit welcome screen: open the selected authentication form.
+  welcomeCreateAccount?.addEventListener('click', () => {
+    if (authWelcomeScreen) authWelcomeScreen.hidden = true;
+    showRegisterMode();
+    openModal(loginModal);
+  });
+  welcomeLogin?.addEventListener('click', () => {
+    if (authWelcomeScreen) authWelcomeScreen.hidden = true;
+    showLoginMode();
+    openModal(loginModal);
+  });
+  loginModal?.querySelector('.modal-close')?.addEventListener('click', () => {
+    if (!currentSession?.user && authWelcomeScreen) authWelcomeScreen.hidden = false;
+  });
 
   /* =======================================
      FRIENDLY AUTH ERROR MESSAGES
@@ -2361,21 +2379,18 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   currentSession = initialAuth?.session || null;
   await refreshJobAdmin(currentSession);
 
-  // Require sign-in or account creation before the public homepage is accessible.
-  // Existing signed-in students continue directly to the website.
-  if (!currentSession?.user && loginModal) {
-    showLoginMode();
-    openModal(loginModal);
-    const closeButton = loginModal.querySelector('.modal-close');
-    if (closeButton) closeButton.hidden = true;
-    loginModal.dataset.loginRequired = 'true';
+  // Signed-out visitors see only the welcome choices. Authenticated students enter the site.
+  if (!currentSession?.user) {
     document.body.classList.add('crackmode-auth-required');
-    showAuthMessage('Please log in or create a student account to enter CrackMode.');
+    document.body.classList.remove('crackmode-auth-checking');
+    if (authWelcomeScreen) authWelcomeScreen.hidden = false;
+    if (loginModal) loginModal.dataset.loginRequired = 'true';
   } else {
-    document.body.classList.remove('crackmode-auth-required');
+    document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
+    if (authWelcomeScreen) authWelcomeScreen.hidden = true;
   }
 
-  // Do not allow dismissing the required sign-in screen before authentication.
+  // Prevent dismissing the required login form via backdrop or Escape.
   loginModal?.addEventListener('click', event => {
     if (loginModal.dataset.loginRequired === 'true' && event.target === loginModal) {
       event.preventDefault();
