@@ -2695,3 +2695,19 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
 .job-pending-actions .btn{min-height:36px;padding:7px 11px;font-size:11px}
 .job-source-link{display:inline-flex;margin-top:7px;color:#e4ff85;font-size:11px;font-weight:700}
 @media(max-width:700px){.job-pending-row{align-items:stretch!important}.job-pending-actions{width:100%}.job-pending-actions .btn{flex:1}}
+
+
+/* EMERGENCY WELCOME SCREEN VISIBILITY FIX: never leave the logo by itself. */
+#authWelcomeScreen .auth-welcome-quote,
+#authWelcomeScreen .auth-welcome-quote .welcome-word {
+  min-height: 0 !important; opacity: 1 !important; visibility: visible !important;
+  color: #e6eaf1 !important; -webkit-text-fill-color: #e6eaf1 !important;
+  background: none !important; -webkit-background-clip: initial !important;
+  background-clip: initial !important; transform: none !important; animation: none !important;
+}
+#authWelcomeScreen .auth-welcome-actions,
+#authWelcomeScreen .auth-welcome-actions[aria-hidden="true"] {
+  display: flex !important; opacity: 1 !important; visibility: visible !important;
+  transform: none !important; animation: none !important; pointer-events: auto !important;
+}
+#authWelcomeScreen .auth-welcome-actions button { opacity: 1 !important; visibility: visible !important; }
