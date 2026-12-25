@@ -1163,6 +1163,15 @@ if (loginForm) {
         <p>Track your account, courses and learning activity in one place.</p>
       </div>
 
+      <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
+        <a href="./index.html#jobs"><span>📢</span><strong>Government Jobs</strong><small>Latest notifications</small></a>
+        <a href="./index.html#tests"><span>📝</span><strong>Mock Tests</strong><small>Practice and score</small></a>
+        <a href="./index.html#classes"><span>🎓</span><strong>Online Classes</strong><small>Explore courses</small></a>
+        <a href="./beginner.html"><span>🌱</span><strong>Beginner Practice</strong><small>10 learning stages</small></a>
+        <a href="#dashboardStudyMaterials"><span>📚</span><strong>Study Materials</strong><small>Notes and resources</small></a>
+        <a href="#dashboardLearningProgress"><span>📈</span><strong>My Progress</strong><small>Track your learning</small></a>
+      </nav>
+
       <div class="dashboard-card dashboard-account">
         <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
         <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
@@ -1185,41 +1194,43 @@ if (loginForm) {
       </div>
 
       <div class="dashboard-section-grid">
-        <article class="dashboard-card">
-          <h2>My Courses</h2>
-          <div id="dashboardCourses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your courses...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <h2>Learning Progress</h2>
-          <div id="dashboardLearningProgress" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning progress...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <h2>Learning History</h2>
-          <div id="dashboardLearningHistory" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning history...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <h2>Practice Tests</h2>
+        <article class="dashboard-card dashboard-primary-card">
+          <div class="dashboard-card-heading"><span>01</span><h2>Practice Tests</h2></div>
+          <p>Attempt published tests and review your scores.</p>
           <div id="dashboardPracticeTests" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading published practice tests...</p></div>
         </article>
         <article class="dashboard-card">
-          <h2>Study Materials</h2>
-          <p>Open published notes and downloadable resources.</p><div id="dashboardStudyMaterials" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading study materials...</p></div>
+          <div class="dashboard-card-heading"><span>02</span><h2>My Courses</h2></div>
+          <div id="dashboardCourses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your courses...</p></div>
         </article>
         <article class="dashboard-card">
-          <h2>Upcoming Classes</h2>
+          <div class="dashboard-card-heading"><span>03</span><h2>Study Materials</h2></div>
+          <p>Open published notes and downloadable resources.</p>
+          <div id="dashboardStudyMaterials" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading study materials...</p></div>
+        </article>
+        <article class="dashboard-card">
+          <div class="dashboard-card-heading"><span>04</span><h2>Upcoming Classes</h2></div>
           <div id="dashboardUpcomingClasses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading upcoming classes...</p></div>
         </article>
         <article class="dashboard-card">
-          <h2>Achievements</h2>
-          <p class="dashboard-empty">Certificates and milestones will appear here when achievement tracking is added.</p>
+          <div class="dashboard-card-heading"><span>05</span><h2>Learning Progress</h2></div>
+          <div id="dashboardLearningProgress" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning progress...</p></div>
         </article>
         <article class="dashboard-card">
-          <h2>Recent Activity</h2>
+          <div class="dashboard-card-heading"><span>06</span><h2>Learning History</h2></div>
+          <div id="dashboardLearningHistory" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning history...</p></div>
+        </article>
+        <article class="dashboard-card">
+          <div class="dashboard-card-heading"><span>07</span><h2>Notifications</h2></div>
+          <div id="dashboardNotifications" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading notifications...</p></div>
+        </article>
+        <article class="dashboard-card">
+          <div class="dashboard-card-heading"><span>08</span><h2>Recent Activity</h2></div>
           <div id="dashboardRecentActivity" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading recent activity...</p></div>
         </article>
         <article class="dashboard-card">
-          <h2>Notifications</h2>
-          <div id="dashboardNotifications" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading notifications...</p></div>
+          <div class="dashboard-card-heading"><span>09</span><h2>Achievements</h2></div>
+          <p class="dashboard-empty">Certificates and milestones will appear here when achievement tracking is added.</p>
         </article>
       </div>
 
