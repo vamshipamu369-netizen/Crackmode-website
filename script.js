@@ -2022,14 +2022,36 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   const contactForm = $('#contactForm');
 
   if (contactForm) {
-    contactForm.addEventListener('submit', event => {
+    contactForm.addEventListener('submit', async event => {
       event.preventDefault();
-
-      showToast(
-        'Contact form is currently a demo. Online submission is not connected yet.'
-      );
-
-      contactForm.reset();
+      const values = new FormData(contactForm);
+      const request = {
+        name: String(values.get('name') || '').trim(),
+        contact: String(values.get('contact') || '').trim(),
+        topic: String(values.get('topic') || '').trim(),
+        message: String(values.get('message') || '').trim() || null,
+        student_id: currentSession?.user?.id || null
+      };
+      const button = contactForm.querySelector('button[type="submit"]');
+      const status = contactForm.querySelector('.form-hint');
+      if (!request.name || !request.contact) {
+        if (status) status.textContent = 'Please enter your name and contact details.';
+        return;
+      }
+      if (button) { button.disabled = true; button.textContent = 'Sending enquiry...'; }
+      if (status) status.textContent = 'Submitting your enquiry securely...';
+      try {
+        const { error } = await supabase.from('contact_enquiries').insert(request);
+        if (error) throw error;
+        contactForm.reset();
+        if (status) status.textContent = 'Your enquiry has been received. Our team will contact you.';
+        showToast('Enquiry submitted successfully.');
+      } catch (error) {
+        console.error('Contact enquiry submission error:', error);
+        if (status) status.textContent = error?.message || 'Unable to submit your enquiry. Please try again.';
+      } finally {
+        if (button) { button.disabled = false; button.innerHTML = 'Prepare enquiry <span>→</span>'; }
+      }
     });
   }
 
