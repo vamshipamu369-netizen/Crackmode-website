@@ -1979,11 +1979,14 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (button) { button.disabled = true; button.textContent = 'Sending enquiry...'; }
       if (hint) hint.textContent = 'Submitting your enquiry securely...';
       try {
-        const { error } = await supabase.from('course_enquiries').insert({
-          name, contact, course,
-          student_id: currentSession?.user?.id || null
-        });
+        const { data: savedRequest, error } = await supabase.from('course_enquiries')
+          .insert({ name, contact, course, student_id: currentSession?.user?.id || null })
+          .select('id').single();
         if (error) throw error;
+        const notification = await supabase.functions.invoke('notify-admin-request', {
+          body: { request_type: 'course_enquiry', request_id: savedRequest.id }
+        });
+        if (notification.error) console.error('Course enquiry email notification failed:', notification.error);
         enrollForm.reset();
         if (hint) hint.textContent = 'Your enquiry has been sent. The CrackMode team can follow up using the contact details you provided.';
         showToast('Course enquiry submitted successfully.');
@@ -2041,8 +2044,13 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (button) { button.disabled = true; button.textContent = 'Sending enquiry...'; }
       if (status) status.textContent = 'Submitting your enquiry securely...';
       try {
-        const { error } = await supabase.from('contact_enquiries').insert(request);
+        const { data: savedRequest, error } = await supabase.from('contact_enquiries')
+          .insert(request).select('id').single();
         if (error) throw error;
+        const notification = await supabase.functions.invoke('notify-admin-request', {
+          body: { request_type: 'contact_enquiry', request_id: savedRequest.id }
+        });
+        if (notification.error) console.error('Contact enquiry email notification failed:', notification.error);
         contactForm.reset();
         if (status) status.textContent = 'Your enquiry has been received. Our team will contact you.';
         showToast('Enquiry submitted successfully.');
@@ -2117,8 +2125,13 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (button) { button.disabled = true; button.textContent = 'Sending request...'; }
       if (applicationFormStatus) applicationFormStatus.textContent = 'Submitting securely...';
       try {
-        const { error } = await supabase.from('exam_application_requests').insert(request);
+        const { data: savedRequest, error } = await supabase.from('exam_application_requests')
+          .insert(request).select('id').single();
         if (error) throw error;
+        const notification = await supabase.functions.invoke('notify-admin-request', {
+          body: { request_type: 'exam_application', request_id: savedRequest.id }
+        });
+        if (notification.error) console.error('Exam application email notification failed:', notification.error);
         examApplicationForm.reset();
         if (applicationFormStatus) applicationFormStatus.textContent = 'Your request has been received and saved to your account.';
         showToast('Application assistance request submitted.');
