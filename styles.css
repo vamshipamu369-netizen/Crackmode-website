@@ -2681,3 +2681,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
 .quick-grid > .quick-feature-link > span:last-child {min-width:0}
 .quick-grid > .quick-feature-link b {color:var(--text,#202b40)}
 .quick-grid > .quick-feature-link small {line-height:1.45}
+
+
+/* Automatic government-job discovery approval queue */
+.job-approval-queue{margin:22px 0 28px;padding:18px;border:1px solid rgba(214,255,87,.28);border-radius:15px;background:rgba(12,10,28,.42)}
+.job-approval-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.job-approval-heading h3{color:#fff;font-size:18px}
+#jobPendingCount{padding:5px 10px;border-radius:20px;background:rgba(214,255,87,.14);color:#e4ff85;font-size:12px;font-weight:800}
+.job-approval-queue>p{margin:8px 0 14px;color:#d4cdee;font-size:12px}
+.job-pending-info{min-width:0;flex:1}
+.job-pending-info strong{display:block;overflow-wrap:anywhere}
+.job-pending-actions{display:flex;gap:7px;flex-wrap:wrap}
+.job-pending-actions .btn{min-height:36px;padding:7px 11px;font-size:11px}
+.job-source-link{display:inline-flex;margin-top:7px;color:#e4ff85;font-size:11px;font-weight:700}
+@media(max-width:700px){.job-pending-row{align-items:stretch!important}.job-pending-actions{width:100%}.job-pending-actions .btn{flex:1}}
