@@ -1166,10 +1166,13 @@ if (loginForm) {
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
         <a href="./index.html#jobs"><span>📢</span><strong>Government Jobs</strong><small>Latest notifications</small></a>
         <a href="./index.html#tests"><span>📝</span><strong>Mock Tests</strong><small>Practice and score</small></a>
+        <a href="./index.html#exam-hub"><span>🧭</span><strong>Exam Guide</strong><small>Eligibility and preparation</small></a>
+        <a href="./index.html#official-links"><span>🏛️</span><strong>Official Websites</strong><small>Verify recruitment notices</small></a>
         <a href="./index.html#classes"><span>🎓</span><strong>Online Classes</strong><small>Explore courses</small></a>
         <a href="./beginner.html"><span>🌱</span><strong>Beginner Practice</strong><small>10 learning stages</small></a>
         <a href="#dashboardStudyMaterials"><span>📚</span><strong>Study Materials</strong><small>Notes and resources</small></a>
         <a href="#dashboardLearningProgress"><span>📈</span><strong>My Progress</strong><small>Track your learning</small></a>
+        <a href="./index.html#faqs"><span>❓</span><strong>Help &amp; FAQs</strong><small>Answers and guidance</small></a>
       </nav>
 
       <div class="dashboard-card dashboard-account">
