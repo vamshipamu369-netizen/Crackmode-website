@@ -1209,13 +1209,19 @@ if (loginForm) {
                 <th>Registration Date</th>
               </tr>
             </thead>
+            <tbody id="adminStudentsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+          </table>
+        </div>
 
-            <tbody id="adminStudentsBody">
-              <tr>
-                <td colspan="4">Loading...</td>
-              </tr>
-            </tbody>
-                      </table>
+        <hr class="admin-divider">
+        <h2>Course Enquiries</h2>
+        <p id="adminCourseEnquiryStatus" class="admin-status">Loading class enquiries...</p>
+        <button type="button" class="dashboard-button" id="refreshCourseEnquiries">Refresh Enquiries</button>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Name</th><th>Phone / Email</th><th>Course</th></tr></thead>
+            <tbody id="adminCourseEnquiriesBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+          </table>
         </div>
 
       </div>
@@ -1243,6 +1249,32 @@ if (loginForm) {
   /* =======================================
      ADMIN STUDENT LIST
   ======================================= */
+
+  async function loadAdminCourseEnquiries() {
+    const status = $('#adminCourseEnquiryStatus');
+    const body = $('#adminCourseEnquiriesBody');
+    if (!status || !body || !currentSession?.user?.id) return;
+    status.textContent = 'Loading course enquiries...';
+    body.innerHTML = '<tr><td colspan="4">Loading...</td></tr>';
+    try {
+      const { data, error } = await supabase.from('course_enquiries')
+        .select('name,contact,course,created_at')
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      const rows = data || [];
+      body.innerHTML = rows.length ? rows.map(item => '<tr><td>' +
+        escapeHTML(item.created_at ? new Date(item.created_at).toLocaleString('en-IN') : '') +
+        '</td><td>' + escapeHTML(item.name) + '</td><td>' + escapeHTML(item.contact) +
+        '</td><td>' + escapeHTML(item.course) + '</td></tr>').join('') :
+        '<tr><td colspan="4">No course enquiries received yet.</td></tr>';
+      status.textContent = 'Total course enquiries: ' + rows.length;
+    } catch (error) {
+      console.error('Course enquiry inbox error:', error);
+      status.textContent = 'Could not load enquiries. ' + (error.message || 'Run the admin inbox SQL setup.');
+      body.innerHTML = '<tr><td colspan="4">Enquiry inbox unavailable.</td></tr>';
+    }
+  }
 
   async function loadAdminStudents(forceRefresh = false) {
     const adminDashboard = $('#adminDashboard');
@@ -1303,6 +1335,7 @@ if (loginForm) {
 
       status.textContent = `Total registered students: ${students.length}`;
       adminLoadedUserId = user.id;
+      await loadAdminCourseEnquiries();
 
     } catch (error) {
       console.error('Admin student loading error:', error);
