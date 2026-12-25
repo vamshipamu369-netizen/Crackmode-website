@@ -275,6 +275,11 @@
 
         <section class="job-admin-panel" id="jobAdminPanel" hidden aria-labelledby="jobAdminTitle">
           <div class="section-heading"><div><div class="eyebrow">ADMIN ONLY</div><h2 id="jobAdminTitle">Manage government jobs</h2><p>Add verified notifications, category-wise fees and application instructions.</p></div></div>
+          <div class="job-approval-queue">
+            <div class="job-approval-heading"><h3>Automatic discoveries awaiting approval</h3><span id="jobPendingCount">0 pending</span></div>
+            <p>Automatically collected links remain private until you verify and approve them.</p>
+            <div id="jobPendingList" class="job-admin-list" aria-live="polite">Loading pending discoveries...</div>
+          </div>
           <form id="jobAdminForm" class="job-admin-form">
             <input type="hidden" name="id" id="jobEditId">
             <label>Job title *<input name="title" required maxlength="180" placeholder="e.g. Telangana District Court Recruitment"></label>
