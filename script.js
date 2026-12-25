@@ -1412,7 +1412,13 @@ function showDashboard(session) {
 
   showElement($('#navLogout'));
   loadDashboardLevels(session);
-  if (document.body.classList.contains("dashboard-page")) loadDashboardLearningContent(session);
+  if (document.body.classList.contains("dashboard-page")) {
+    loadDashboardLearningContent(session);
+    const targetId = window.location.hash.slice(1);
+    if (['dashboardStudyMaterials','dashboardPracticeTests','dashboardLearningProgress'].includes(targetId)) {
+      requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }
 }
    
    
@@ -1791,6 +1797,10 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   $('#refreshAdminStudents')?.addEventListener('click', () => {
     adminLoadedUserId = '';
     loadAdminStudents(true);
+  });
+
+  $('#refreshCourseEnquiries')?.addEventListener('click', () => {
+    loadAdminCourseEnquiries();
   });
 
 
