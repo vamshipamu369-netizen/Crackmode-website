@@ -1841,3 +1841,58 @@ button:disabled{opacity:.65;cursor:wait}
 #adminDashboard table{width:100%;min-width:520px;border-collapse:collapse}
 #adminDashboard th,#adminDashboard td{padding:10px;text-align:left;border-bottom:1px solid rgba(211,197,255,.18);color:inherit;font-size:13px}
 #adminDashboard th{color:#d6ff57}
+
+
+/* GLOBAL CRACKMODE DARK THEME POLISH: remove remaining white panels and preserve readable contrast */
+:root{
+  --ink:#f8f7ff;
+  --muted:#c4bddb;
+  --pale:#151027;
+  --line:rgba(211,197,255,.18);
+  --white:#211a38;
+}
+body{background:#100d20;color:#f8f7ff}
+.site-header{background:rgba(17,13,34,.96)}
+.quick-strip,.section,.resources-section,.classes-section,.contact-section{background-color:#100d20;color:#f8f7ff}
+.hero-card,.floating-note,.quick-grid>div,.job-card,.class-card,.feature-row,
+.contact-form,.modal,.contact-detail>span,.resource-list,.resource-item,
+.notice-box,.filter,.job-admin-panel,.job-admin-list-row{
+  background:linear-gradient(145deg,#29213f,#1b1630)!important;
+  color:#f8f7ff!important;
+  border-color:rgba(211,197,255,.18)!important;
+}
+.contact-form,.modal{box-shadow:0 22px 55px rgba(0,0,0,.28)}
+.contact-form label,.modal label,.contact-grid label,
+.contact-form h3,.modal h2,.contact-form strong{color:#f8f7ff!important}
+.contact-grid>div:first-child>p,.contact-detail small,.form-hint,
+.modal>p,.resource-item small,.contact-form small{color:#c4bddb!important}
+body input,body select,body textarea,
+.contact-form input,.contact-form select,.contact-form textarea,
+.modal input,.modal select,.modal textarea,
+.job-admin-form input,.job-admin-form select,.job-admin-form textarea{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  caret-color:#d6ff57;
+  background:#171329!important;
+  border:1px solid rgba(192,132,252,.42)!important;
+  color-scheme:dark;
+}
+body input::placeholder,body textarea::placeholder,
+.contact-form input::placeholder,.contact-form textarea::placeholder,
+.modal input::placeholder,.modal textarea::placeholder{
+  color:#b9b3d2!important;
+  -webkit-text-fill-color:#b9b3d2!important;
+  opacity:1;
+}
+body input:focus,body select:focus,body textarea:focus{
+  border-color:#d6ff57!important;
+  outline:2px solid rgba(214,255,87,.16);
+  box-shadow:0 0 0 3px rgba(214,255,87,.1);
+}
+select option{background:#211a38;color:#fff}
+.btn-outline,.btn-white{background:#29213f;color:#d6ff57;border-color:rgba(214,255,87,.45)}
+.job-card a,.resource-item a{background:rgba(167,139,250,.18);color:#d6ff57}
+@media(max-width:768px){
+  .contact-form,.modal{padding:20px}
+  .contact-grid{gap:28px}
+}
