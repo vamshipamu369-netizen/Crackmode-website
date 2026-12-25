@@ -14,10 +14,23 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=admin-inbox-20261225b">
+  <link rel="stylesheet" href="./styles.css?v=auth-welcome-gate-20261225b">
 </head>
 
-<body>
+<body class="crackmode-auth-checking">
+
+  <!-- FIRST-VISIT SIGN-IN GATE -->
+  <section class="auth-welcome-screen" id="authWelcomeScreen" aria-labelledby="authWelcomeTitle">
+    <div class="auth-welcome-card">
+      <div class="auth-welcome-brand"><span class="brand-mark">CM</span><span>Crack<span>Mode</span><small>TELANGANA · JOBS · PREP</small></span></div>
+      <div class="eyebrow">WELCOME TO CRACKMODE</div>
+      <h1 id="authWelcomeTitle">Your next goal starts here.</h1>
+      <p>Sign in or create your student account to explore Telangana government job updates, exam preparation and online classes.</p>
+      <button type="button" class="btn btn-primary full auth-welcome-primary" id="welcomeCreateAccount">Create a student account</button>
+      <button type="button" class="btn btn-outline full auth-welcome-secondary" id="welcomeLogin">Already have an account? Sign in</button>
+      <small class="auth-welcome-note">A student account is required to enter CrackMode.</small>
+    </div>
+  </section>
 
   <!-- TOP BAR -->
   <div class="topbar">
@@ -956,7 +969,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=login-gate-20261225a"></script>
+  <script type="module" src="./script.js?v=auth-welcome-gate-20261225b"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
