@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=feature-fixes-20261225a">
+  <link rel="stylesheet" href="./styles.css?v=admin-inbox-20261225b">
 </head>
 
 <body>
@@ -436,25 +436,28 @@
 
         </div>
 
-        <div class="feature-row">
+        <div class="feature-row" aria-label="Student learning shortcuts">
 
-          <div>
+          <a class="feature-tile" href="./dashboard.html#dashboardStudyMaterials">
             <span class="feature-icon">▤</span>
             <b>Study materials</b>
             <small>Notes and downloadable resources</small>
-          </div>
+            <span class="feature-tile-action">Open resources →</span>
+          </a>
 
-          <div>
+          <a class="feature-tile" href="./dashboard.html#dashboardPracticeTests">
             <span class="feature-icon">◷</span>
             <b>Practice tests</b>
             <small>Test your understanding</small>
-          </div>
+            <span class="feature-tile-action">View tests →</span>
+          </a>
 
-          <div>
+          <a class="feature-tile" href="./dashboard.html#dashboardLearningProgress">
             <span class="feature-icon">▣</span>
             <b>Progress tracking</b>
             <small>Keep learning consistently</small>
-          </div>
+            <span class="feature-tile-action">View progress →</span>
+          </a>
 
         </div>
 
@@ -953,7 +956,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=feature-fixes-20261225a"></script>
+  <script type="module" src="./script.js?v=admin-inbox-20261225b"></script>
   <script>
     (() => {
       const button = document.getElementById('menuToggle');
