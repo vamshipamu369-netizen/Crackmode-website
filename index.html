@@ -1062,6 +1062,48 @@
   <script type="module" src="./script.js?v=auth-welcome-gate-20261225b"></script>
   <script>
     (() => {
+      // Recovery UI: do not leave visitors on the logo if the app module or
+      // Supabase session check is slow or unavailable.
+      const revealWelcomeFallback = () => {
+        if (!document.body.classList.contains('crackmode-auth-checking')) return;
+        document.body.classList.add('crackmode-auth-required');
+        document.body.classList.remove('crackmode-auth-checking');
+        const screen = document.getElementById('authWelcomeScreen');
+        const quote = document.getElementById('authWelcomeTitle');
+        const actions = document.getElementById('authWelcomeActions');
+        if (screen) screen.hidden = false;
+        if (quote) quote.style.opacity = '1';
+        if (actions) {
+          actions.style.opacity = '1';
+          actions.style.visibility = 'visible';
+          actions.style.transform = 'none';
+          actions.setAttribute('aria-hidden', 'false');
+          actions.querySelectorAll('button').forEach(item => { item.tabIndex = 0; });
+        }
+      };
+      window.setTimeout(revealWelcomeFallback, 7000);
+
+      const openWelcomeAuth = (register) => {
+        const screen = document.getElementById('authWelcomeScreen');
+        const modal = document.getElementById('loginModal');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const resetForm = document.getElementById('resetPasswordForm');
+        const showRegister = document.getElementById('showRegister');
+        const showLogin = document.getElementById('showLogin');
+        const forgot = document.getElementById('forgotPassword');
+        if (screen) screen.hidden = true;
+        if (modal) { modal.classList.add('active'); modal.style.display = 'flex'; }
+        if (loginForm) loginForm.style.display = register ? 'none' : '';
+        if (registerForm) registerForm.style.display = register ? '' : 'none';
+        if (resetForm) resetForm.style.display = 'none';
+        if (showRegister) showRegister.style.display = register ? 'none' : '';
+        if (showLogin) showLogin.style.display = register ? '' : 'none';
+        if (forgot) forgot.style.display = register ? 'none' : '';
+      };
+      document.getElementById('welcomeCreateAccount')?.addEventListener('click', () => openWelcomeAuth(true), true);
+      document.getElementById('welcomeLogin')?.addEventListener('click', () => openWelcomeAuth(false), true);
+
       const button = document.getElementById('menuToggle');
       const nav = document.getElementById('mainNav');
       if (!button || !nav) return;
