@@ -1935,3 +1935,165 @@ body.crackmode-auth-required > :not(#authWelcomeScreen):not(#loginModal) {
 .auth-welcome-note { display:block; margin-top:22px; color:#aaa2c4; font-size:12px; }
 body.crackmode-auth-required #loginModal { z-index:2000; }
 @media(max-width:480px) { .auth-welcome-card { border-radius:22px; } .auth-welcome-card h1 { font-size:34px; } }
+
+
+/* CRACKMODE ACADEMIC IDENTITY REFRESH */
+/* Clean academic palette: navy, teal, warm white and restrained saffron. */
+:root {
+  --ink: #1f2937;
+  --muted: #64748b;
+  --navy: #17324d;
+  --blue: #0f766e;
+  --blue2: #15958a;
+  --pale: #f2f6f8;
+  --line: #dce5eb;
+  --green: #0f766e;
+  --purple: #0f766e;
+  --white: #ffffff;
+  --shadow: 0 12px 32px rgba(23,50,77,.08);
+}
+html, body { background: #f7f9fb !important; color: #1f2937 !important; }
+body { font-family: 'DM Sans', sans-serif; }
+.topbar { background: #17324d !important; color: #e8f0f5 !important; }
+.site-header { background: rgba(255,255,255,.97) !important; border-color: #dce5eb !important; }
+.brand-mark { background: #0f766e !important; color: #fff !important; border-radius: 12px !important; }
+.brand-accent, #mainNav > a:hover { color: #0f766e !important; }
+#mainNav > a { color: #334155 !important; }
+.menu-toggle { background: #edf4f5 !important; color: #17324d !important; }
+.btn-primary, .dashboard-button.primary, button.primary {
+  background: #0f766e !important; color: #fff !important;
+  border-color: #0f766e !important; box-shadow: 0 5px 14px rgba(15,118,110,.14) !important;
+}
+.btn-primary:hover, .dashboard-button.primary:hover, button.primary:hover { background: #115e59 !important; }
+.btn-outline, .btn-white {
+  background: #fff !important; color: #0f766e !important; border: 1px solid #9fc9c4 !important;
+}
+.btn-outline:hover, .btn-white:hover { background: #eaf5f3 !important; color: #115e59 !important; }
+.hero, .quick-strip, .section, .resources-section, .classes-section, .contact-section {
+  background: #f7f9fb !important; color: #1f2937 !important;
+}
+.hero h1, .section-heading h2, .hero-copy h1, h1, h2, h3, h4 {
+  color: #17324d;
+}
+.hero-copy h1 em, .eyebrow, .section-heading .eyebrow { color: #0f766e !important; }
+.eyebrow-dot { background: #d97706 !important; }
+.hero-card, .floating-note, .quick-grid > div, .job-card, .class-card,
+.feature-row, .contact-form, .contact-detail > span, .resource-list,
+.resource-item, .notice-box, .filter, .job-admin-list-row,
+.dashboard-card, .dashboard-panel, .stat-card {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border: 1px solid #dce5eb !important;
+  box-shadow: 0 10px 28px rgba(23,50,77,.06) !important;
+}
+.hero-card p, .section p, .job-card p, .class-card p, .resource-item p,
+.contact-detail small, .feature-row small, .dashboard-card p {
+  color: #64748b !important;
+}
+.feature-icon, .quick-grid .icon, .resource-icon {
+  background: #e6f4f1 !important; color: #0f766e !important;
+}
+.classes-section .feature-row {
+  background: #fff !important; border: 1px solid #dce5eb !important;
+  box-shadow: 0 8px 24px rgba(23,50,77,.06) !important;
+}
+.classes-section .feature-row b, .feature-row .feature-tile b { color: #17324d !important; }
+.classes-section .feature-row small, .feature-row .feature-tile small { color: #64748b !important; }
+.class-bottom .small-link, .feature-row .feature-tile-action {
+  background: #e6f4f1 !important; color: #0f766e !important;
+}
+.class-bottom .small-link:hover, .class-bottom .small-link:focus-visible {
+  background: #0f766e !important; color: #fff !important;
+}
+.job-card a, .resource-item a { background: #e6f4f1 !important; color: #0f766e !important; }
+.filter, .filter button, .tab-button { color: #334155 !important; }
+.filter.active, .filter button.active, .tab-button.active {
+  background: #0f766e !important; color: #fff !important;
+}
+.notice-box { border-left: 4px solid #d97706 !important; background: #fffaf0 !important; }
+.contact-form label, .contact-grid label, .contact-form h3, .modal h2,
+.modal label, .contact-form strong { color: #17324d !important; }
+.contact-grid > div:first-child > p, .contact-detail small, .form-hint,
+.modal > p, .resource-item small, .contact-form small { color: #64748b !important; }
+body input, body select, body textarea,
+.contact-form input, .contact-form select, .contact-form textarea,
+.modal input, .modal select, .modal textarea,
+.job-admin-form input, .job-admin-form select, .job-admin-form textarea {
+  background: #fff !important; color: #1f2937 !important;
+  -webkit-text-fill-color: #1f2937 !important; caret-color: #0f766e !important;
+  border: 1px solid #cbd5e1 !important; color-scheme: light !important;
+}
+body input::placeholder, body textarea::placeholder,
+.contact-form input::placeholder, .contact-form textarea::placeholder,
+.modal input::placeholder, .modal textarea::placeholder {
+  color: #94a3b8 !important; -webkit-text-fill-color: #94a3b8 !important; opacity: 1;
+}
+body input:focus, body select:focus, body textarea:focus {
+  border-color: #0f766e !important; outline: 3px solid rgba(15,118,110,.12) !important;
+  box-shadow: 0 0 0 3px rgba(15,118,110,.08) !important;
+}
+select option { background: #fff !important; color: #1f2937 !important; }
+.modal { background: #fff !important; color: #1f2937 !important; border: 1px solid #dce5eb !important; }
+.modal-close { color: #64748b !important; }
+footer, .site-footer { background: #17324d !important; color: #e8f0f5 !important; }
+footer h2, footer h3, footer p, footer a, .site-footer h2, .site-footer p, .site-footer a { color: #e8f0f5 !important; }
+footer a:hover, .site-footer a:hover { color: #f4b35e !important; }
+/* Admin tools retain clear contrast without the gaming-style purple panels. */
+.job-admin-panel {
+  background: #fff !important; color: #1f2937 !important;
+  border: 1px solid #dce5eb !important; box-shadow: 0 12px 30px rgba(23,50,77,.07) !important;
+}
+.job-admin-panel .section-heading, .job-admin-panel .section-heading > div,
+.job-admin-panel .section-heading h2, .job-admin-panel h2, #jobAdminTitle,
+.job-admin-form label { color: #17324d !important; text-shadow: none !important; }
+.job-admin-panel .eyebrow { color: #0f766e !important; }
+.job-admin-panel .section-heading p, .job-admin-panel > p, #jobAdminStatus { color: #64748b !important; }
+.job-admin-form input, .job-admin-form select, .job-admin-form textarea {
+  background: #fff !important; color: #1f2937 !important; -webkit-text-fill-color: #1f2937 !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.job-admin-form input::placeholder, .job-admin-form textarea::placeholder {
+  color: #94a3b8 !important; -webkit-text-fill-color: #94a3b8 !important;
+}
+.job-admin-form input:focus, .job-admin-form select:focus, .job-admin-form textarea:focus {
+  border-color: #0f766e !important; outline: 3px solid rgba(15,118,110,.12) !important;
+}
+.job-admin-list-row, .job-admin-list-row strong, .job-admin-list-row span { background: #f8fafc !important; color: #1f2937 !important; }
+.job-admin-list-row small { color: #64748b !important; }
+#adminDashboard th { color: #0f766e !important; }
+.admin-divider { border-color: #dce5eb !important; }
+/* Learning-level cards use calm academic status colours. */
+.beginner-page-wrap .dashboard-card { background: #fff !important; color: #1f2937 !important; border-color: #dce5eb !important; }
+.beginner-page-wrap .beginner-tests-card h2, .beginner-page-wrap .beginner-tests-card > p { color: #17324d !important; }
+.beginner-page-wrap .beginner-stage-card { background: #f8fafc !important; border-color: #dce5eb !important; color: #1f2937 !important; }
+.beginner-page-wrap .beginner-stage-card h3 { color: #17324d !important; }
+.beginner-page-wrap .beginner-stage-card p, .beginner-page-wrap .beginner-stage-card small,
+.beginner-page-wrap .beginner-syllabus-grid ul, .beginner-page-wrap .beginner-syllabus-note { color: #64748b !important; }
+.beginner-page-wrap .beginner-stage-card.is-current { background: #e6f4f1 !important; border-color: #0f766e !important; }
+.beginner-page-wrap .beginner-stage-card.is-passed { background: #edf7f0 !important; border-color: #3b8c61 !important; }
+.beginner-page-wrap .beginner-stage-card.is-locked { background: #f1f5f9 !important; opacity: 1; }
+.beginner-page-wrap .beginner-stage-icon { background: #e6f4f1 !important; color: #0f766e !important; }
+.beginner-page-wrap .beginner-syllabus-grid article { background: #fff !important; border-color: #dce5eb !important; }
+.beginner-page-wrap .beginner-syllabus-grid h2 { color: #17324d !important; }
+.beginner-page-wrap .beginner-page-links .btn { color: #0f766e !important; border-color: #9fc9c4 !important; }
+.beginner-page-wrap .beginner-page-links .btn:hover { background: #0f766e !important; color: #fff !important; }
+/* Welcome screen: professional, simple and welcoming. */
+.auth-welcome-screen {
+  background: radial-gradient(ellipse at 90% 10%,rgba(15,118,110,.08),transparent 34%), #f3f6f8 !important;
+}
+.auth-welcome-card {
+  background: #fff !important; color: #1f2937 !important;
+  border: 1px solid #dce5eb !important; border-radius: 22px !important;
+  box-shadow: 0 24px 64px rgba(23,50,77,.12) !important;
+}
+.auth-welcome-brand .brand-mark { background: #17324d !important; color: #fff !important; }
+.auth-welcome-brand > span:last-child > span { color: #0f766e !important; }
+.auth-welcome-brand small { color: #64748b !important; }
+.auth-welcome-card h1 { color: #17324d !important; }
+.auth-welcome-primary { background: #0f766e !important; color: #fff !important; }
+.auth-welcome-primary:hover { background: #115e59 !important; }
+.auth-welcome-secondary { background: #fff !important; color: #17324d !important; border: 1px solid #cbd5e1 !important; }
+.auth-welcome-secondary:hover { background: #f1f7f6 !important; border-color: #0f766e !important; }
+.auth-welcome-note { color: #64748b !important; }
+button:focus-visible, a:focus-visible { outline: 3px solid rgba(15,118,110,.35) !important; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
