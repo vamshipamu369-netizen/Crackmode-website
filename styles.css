@@ -2655,3 +2655,29 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
 #crackmodeDashboard .study-planner-note{margin:12px 0 0;color:#91a1b7;font-size:12px}
 #crackmodeDashboard .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:560px){#crackmodeDashboard .study-planner-form{flex-direction:column}#crackmodeDashboard .study-planner-form .dashboard-button{width:100%}}
+
+/* Make homepage quick feature tiles visibly interactive */
+.quick-grid > .quick-feature-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  padding:10px 12px;
+  margin:-10px -12px;
+  border-radius:14px;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.quick-grid > .quick-feature-link:hover,
+.quick-grid > .quick-feature-link:focus-visible {
+  background:rgba(111,135,190,.10);
+  transform:translateY(-2px);
+  outline:none;
+  box-shadow:0 0 0 2px rgba(111,135,190,.28);
+}
+.quick-grid > .quick-feature-link:focus-visible {outline:2px solid var(--blue);outline-offset:3px}
+.quick-grid > .quick-feature-link > span:last-child {min-width:0}
+.quick-grid > .quick-feature-link b {color:var(--text,#202b40)}
+.quick-grid > .quick-feature-link small {line-height:1.45}
