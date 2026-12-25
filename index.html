@@ -225,35 +225,6 @@
     </section>
 
     <!-- EXAM APPLICATION ASSISTANCE -->
-    <section class="section apply-section" id="apply">
-      <div class="container apply-grid">
-        <div class="apply-copy">
-          <div class="eyebrow">APPLICATION SUPPORT · YOUR NEXT MOVE</div>
-          <h2>Found your exam?<br><em>Let’s apply smart.</em></h2>
-          <p>Need help understanding an official notification, checking your documents or completing an exam application? Send a request to the CrackMode team.</p>
-          <div class="apply-points">
-            <span>✓ Notification and eligibility checklist</span>
-            <span>✓ Document preparation guidance</span>
-            <span>✓ Step-by-step form filling support</span>
-          </div>
-          <p class="apply-disclaimer">CrackMode provides guidance only. You must review and submit your application yourself through the official recruitment website. We do not guarantee selection.</p>
-        </div>
-        <form class="apply-form" id="examApplicationForm">
-          <div class="apply-form-heading"><span>📝</span><div><strong>I want to apply</strong><small>Request exam application assistance</small></div></div>
-          <label>Full name<input name="full_name" required maxlength="100" placeholder="Your name"></label>
-          <label>Mobile number<input name="phone" type="tel" required pattern="[0-9+() -]{8,18}" placeholder="+91 98765 43210"></label>
-          <label>Email (optional)<input name="email" type="email" placeholder="you@example.com"></label>
-          <label>Which exam / job are you applying for?<input name="exam_name" required maxlength="180" placeholder="e.g. TGPSC Group 4"></label>
-          <label>Recruitment category<select name="category" required><option value="">Choose category</option><option>Telangana Government</option><option>Central Government</option><option>Banking</option><option>Railway</option><option>Other</option></select></label>
-          <label>What help do you need?<select name="help_type" required><option value="">Choose support</option><option>Eligibility and notification guidance</option><option>Document checklist</option><option>Online form filling guidance</option><option>Application fee / payment guidance</option><option>Other</option></select></label>
-          <label>Additional details<textarea name="notes" rows="3" maxlength="1000" placeholder="Tell us anything important (optional)"></textarea></label>
-          <button class="btn btn-primary full" type="submit">Send application request ↗</button>
-          <p class="form-hint" id="applicationFormStatus" role="status">Sign in first. Your request will be saved privately to your student account.</p>
-        </form>
-      </div>
-    </section>
-
-    <!-- GOVERNMENT JOBS -->
     <section class="section" id="jobs">
       <div class="container">
 
@@ -330,6 +301,37 @@
           </form>
           <h3>Existing job notifications</h3><div id="jobAdminList" class="job-admin-list">Loading...</div>
         </section>
+
+    <section class="section apply-section" id="apply">
+      <div class="container apply-grid">
+        <div class="apply-copy">
+          <div class="eyebrow">APPLICATION SUPPORT · YOUR NEXT MOVE</div>
+          <h2>Found your exam?<br><em>Let’s apply smart.</em></h2>
+          <p>Need help understanding an official notification, checking your documents or completing an exam application? Send a request to the CrackMode team.</p>
+          <div class="apply-points">
+            <span>✓ Notification and eligibility checklist</span>
+            <span>✓ Document preparation guidance</span>
+            <span>✓ Step-by-step form filling support</span>
+          </div>
+          <p class="apply-disclaimer">CrackMode provides guidance only. You must review and submit your application yourself through the official recruitment website. We do not guarantee selection.</p>
+        </div>
+        <form class="apply-form" id="examApplicationForm">
+          <div class="apply-form-heading"><span>📝</span><div><strong>I want to apply</strong><small>Request exam application assistance</small></div></div>
+          <label>Full name<input name="full_name" required maxlength="100" placeholder="Your name"></label>
+          <label>Mobile number<input name="phone" type="tel" required pattern="[0-9+() -]{8,18}" placeholder="+91 98765 43210"></label>
+          <label>Email (optional)<input name="email" type="email" placeholder="you@example.com"></label>
+          <label>Which exam / job are you applying for?<input name="exam_name" required maxlength="180" placeholder="e.g. TGPSC Group 4"></label>
+          <label>Recruitment category<select name="category" required><option value="">Choose category</option><option>Telangana Government</option><option>Central Government</option><option>Banking</option><option>Railway</option><option>Other</option></select></label>
+          <label>What help do you need?<select name="help_type" required><option value="">Choose support</option><option>Eligibility and notification guidance</option><option>Document checklist</option><option>Online form filling guidance</option><option>Application fee / payment guidance</option><option>Other</option></select></label>
+          <label>Additional details<textarea name="notes" rows="3" maxlength="1000" placeholder="Tell us anything important (optional)"></textarea></label>
+          <button class="btn btn-primary full" type="submit">Send application request ↗</button>
+          <p class="form-hint" id="applicationFormStatus" role="status">Sign in first. Your request will be saved privately to your student account.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- GOVERNMENT JOBS -->
+    
 
         <!-- Jobs are loaded from Supabase by script.js -->
         <div class="job-grid" id="jobGrid"></div>
