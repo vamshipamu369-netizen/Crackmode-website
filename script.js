@@ -1787,6 +1787,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
         }
       } else {
         hideDashboard();
+        refreshJobAdmin(null);
       }
     }, 0);
   });
@@ -2149,7 +2150,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   });
 
   $('#jobAdminReset')?.addEventListener('click', resetJobForm);
-  $('#jobAdminList')?.addEventListener('click', async event => {
+  async function handleJobAdminAction(event) {
     const editButton = event.target.closest('[data-edit-job]');
     const deleteButton = event.target.closest('[data-delete-job]');
     const id = editButton?.dataset.editJob || deleteButton?.dataset.deleteJob;
@@ -2170,6 +2171,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     if ($('#jobEditId')) $('#jobEditId').value = id;
     if ($('#jobAdminSubmit')) $('#jobAdminSubmit').textContent = 'Update job';
     form?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  ['#jobAdminList','#jobGrid','#upcomingJobsGrid'].forEach(selector => {
+    $(selector)?.addEventListener('click', handleJobAdminAction);
   });
 
   /* =======================================
