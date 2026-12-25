@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function playWelcomeSequence() {
     if (!authWelcomeScreen || !welcomeQuote || !welcomeActions) return;
-    const words = (welcomeQuote.dataset.originalQuote || welcomeQuote.textContent).trim().split(/\\s+/);
+    const words = (welcomeQuote.dataset.originalQuote || welcomeQuote.textContent).trim().split(/\s+/);
     welcomeQuote.dataset.originalQuote = words.join(' ');
     welcomeQuote.innerHTML = words.map((word, index) =>
       `<span class="welcome-word" style="--word-index:${index}">${word}</span>`
