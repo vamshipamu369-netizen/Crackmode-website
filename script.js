@@ -2431,7 +2431,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     const count = $('#jobPendingCount');
     if (!list || !window.crackmodeIsJobAdmin) return;
     const { data, error } = await supabase.from('crackmode_jobs')
-      .select('id,title,organization,category,notification_url,source_name,discovered_at,source_url')
+      .select('id,title,organization,category,notification_url,source_name,discovered_at,source_url,qualification,age_limit,vacancies,salary,application_start_date,last_date,fee_general,fee_obc,fee_sc_st,fee_ews,fee_pwd')
       .eq('status', 'draft').not('source_url', 'is', null)
       .order('discovered_at', { ascending: false });
     if (error) {
@@ -2446,7 +2446,16 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       const sourceLink = source && /^https?:\\/\\//i.test(source)
         ? '<a class="job-source-link" href="' + escapeHTML(source) + '" target="_blank" rel="noopener noreferrer">Open official source ↗</a>' : '';
       const discovered = job.discovered_at ? new Date(job.discovered_at).toLocaleString('en-IN') : 'Date unavailable';
-      return '<div class="job-admin-list-row job-pending-row"><div class="job-pending-info"><strong>' + escapeHTML(job.title) + '</strong><small>' + escapeHTML(job.organization || job.source_name || 'Official source') + ' · ' + escapeHTML(job.category || 'Government') + ' · Found: ' + escapeHTML(discovered) + '</small>' + sourceLink + '</div><div class="job-pending-actions"><button type="button" class="btn btn-outline" data-edit-job="' + escapeHTML(job.id) + '">Review / edit</button><button type="button" class="btn btn-primary" data-approve-job="' + escapeHTML(job.id) + '">Approve & publish</button><button type="button" class="btn btn-outline" data-reject-job="' + escapeHTML(job.id) + '">Reject</button></div></div>';
+      const fields = [
+        ['Qualification', job.qualification], ['Age limit', job.age_limit],
+        ['Vacancies', job.vacancies], ['Salary', job.salary],
+        ['Application start', job.application_start_date], ['Last date', job.last_date],
+        ['General fee', job.fee_general], ['OBC fee', job.fee_obc],
+        ['SC/ST fee', job.fee_sc_st], ['EWS fee', job.fee_ews], ['PwD fee', job.fee_pwd]
+      ];
+      const completed = fields.filter(item => item[1]).length;
+      const details = fields.map(item => '<span><b>' + escapeHTML(item[0]) + ':</b> ' + escapeHTML(item[1] || 'Needs verification') + '</span>').join(' · ');
+      return '<div class="job-admin-list-row job-pending-row"><div class="job-pending-info"><strong>' + escapeHTML(job.title) + '</strong><small>' + escapeHTML(job.organization || job.source_name || 'Official source') + ' · ' + escapeHTML(job.category || 'Government') + ' · Found: ' + escapeHTML(discovered) + ' · ' + completed + '/' + fields.length + ' details extracted</small><p class="job-pending-extracted">' + details + '</p>' + sourceLink + '</div><div class="job-pending-actions"><button type="button" class="btn btn-outline" data-edit-job="' + escapeHTML(job.id) + '">Review / edit</button><button type="button" class="btn btn-primary" data-approve-job="' + escapeHTML(job.id) + '">Approve & publish</button><button type="button" class="btn btn-outline" data-reject-job="' + escapeHTML(job.id) + '">Reject</button></div></div>';
     }).join('') || '<p>No automatic discoveries are waiting for approval.</p>';
   }
 
@@ -2502,7 +2511,11 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     const id = approveButton?.dataset.approveJob || rejectButton?.dataset.rejectJob || editButton?.dataset.editJob || deleteButton?.dataset.deleteJob;
     if (!id || !window.crackmodeIsJobAdmin) return;
     if (approveButton) {
-      if (!confirm('Publish this job on the public CrackMode website? Verify the official notification first.')) return;
+      const { data: approvalJob, error: approvalReadError } = await supabase.from('crackmode_jobs').select('title,qualification,age_limit,vacancies,last_date,notification_url').eq('id', id).single();
+      if (approvalReadError) { setJobFormStatus(approvalReadError.message); return; }
+      const missing = ['qualification','age_limit','vacancies','last_date'].filter(key => !approvalJob?.[key]);
+      const warning = missing.length ? '\\n\\nStill blank: ' + missing.join(', ') + '. Please review the official notification and edit these fields before publishing.' : '';
+      if (!confirm('Publish this job on the public CrackMode website? All extracted details must be checked against the official notification.' + warning)) return;
       const { error } = await supabase.from('crackmode_jobs').update({ status: 'published' }).eq('id', id).eq('status', 'draft');
       if (error) { setJobFormStatus(error.message); return; }
       setJobFormStatus('Job approved and published.');
