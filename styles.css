@@ -1798,3 +1798,25 @@ button:disabled{opacity:.65;cursor:wait}
   .classes-section .feature-row{grid-template-columns:1fr;gap:18px;padding:20px}
   .classes-section .feature-row > div{grid-template-columns:42px 1fr}
 }
+
+
+/* Beginner journey: keep cards readable on the dark CrackMode theme */
+.beginner-page-wrap .dashboard-card{background:#211a38!important;color:#f8f7ff!important;border:1px solid rgba(211,197,255,.2)}
+.beginner-page-wrap .beginner-tests-card h2,
+.beginner-page-wrap .beginner-tests-card>p{color:#f8f7ff}
+.beginner-page-wrap .beginner-stage-card{background:#30264b;border-color:rgba(211,197,255,.25);color:#fff}
+.beginner-page-wrap .beginner-stage-card h3{color:#fff}
+.beginner-page-wrap .beginner-stage-card p,
+.beginner-page-wrap .beginner-stage-card small{color:#d5cdeb}
+.beginner-page-wrap .beginner-stage-card.is-current{background:#39305b;border-color:#d6ff57}
+.beginner-page-wrap .beginner-stage-card.is-passed{background:#1d493e;border-color:#6ed7a8}
+.beginner-page-wrap .beginner-stage-card.is-locked{background:#28213b;opacity:1}
+.beginner-page-wrap .beginner-stage-icon{background:#d6ff57;color:#17132b}
+.beginner-page-wrap .beginner-syllabus-grid article{background:#30264b;border-color:rgba(211,197,255,.2)}
+.beginner-page-wrap .beginner-syllabus-grid h2{color:#fff}
+.beginner-page-wrap .beginner-syllabus-grid ul,
+.beginner-page-wrap .beginner-syllabus-note{color:#d5cdeb}
+.beginner-page-wrap .beginner-page-links .btn{color:#d6ff57;border-color:#d6ff57}
+.beginner-page-wrap .beginner-page-links .btn:hover{background:#d6ff57;color:#17132b}
+.beginner-page-wrap .beginner-stage-card button{cursor:pointer;min-height:42px}
+@media(max-width:650px){.beginner-page-wrap .beginner-stage-card{align-items:flex-start;flex-wrap:wrap}.beginner-page-wrap .beginner-stage-card button{margin-left:56px}}
