@@ -4,6 +4,7 @@
 Every discovered item is inserted as status=draft. This script never publishes jobs.
 """
 import hashlib
+from io import BytesIO
 import json
 import os
 import re
@@ -52,15 +53,43 @@ class LinkParser(HTMLParser):
             self.links.append(self.current)
             self.current = None
 
-def fetch(url):
-    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml"})
+class DocumentTextParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.hidden_depth = 0
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() in ("script", "style", "noscript"):
+            self.hidden_depth += 1
+        elif tag.lower() in ("p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4"):
+            self.parts.append("\\n")
+    def handle_endtag(self, tag):
+        if tag.lower() in ("script", "style", "noscript") and self.hidden_depth:
+            self.hidden_depth -= 1
+        elif tag.lower() in ("p", "div", "tr", "li", "h1", "h2", "h3", "h4"):
+            self.parts.append("\\n")
+    def handle_data(self, data):
+        if not self.hidden_depth:
+            self.parts.append(data)
+
+def fetch_document(url):
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"})
     with urlopen(request, timeout=25) as response:
-        content_type = response.headers.get("Content-Type", "")
-        raw = response.read(3_000_000)
+        content_type = response.headers.get("Content-Type", "").lower()
+        raw = response.read(8_000_000)
+        if "pdf" in content_type or raw.startswith(b"%PDF"):
+            try:
+                from pypdf import PdfReader
+                reader = PdfReader(BytesIO(raw))
+                return "\\n".join(page.extract_text() or "" for page in reader.pages[:80])
+            except Exception as error:
+                print(f"[WARN] PDF text extraction failed for {url}: {error}", file=sys.stderr)
+                return ""
         charset = response.headers.get_content_charset() or "utf-8"
-        if "html" not in content_type.lower() and not raw.lstrip().lower().startswith((b"<!doctype html", b"<html")):
-            return ""
-        return raw.decode(charset, errors="replace")
+        html = raw.decode(charset, errors="replace")
+        parser = DocumentTextParser()
+        parser.feed(html)
+        return re.sub(r"[ \\t]+", " ", " ".join(parser.parts)).replace("\\r", "")
 
 def normalized_link(base, href):
     absolute = urljoin(base, href.strip())
@@ -108,13 +137,93 @@ def already_exists(source_url):
     _, body = api_request("GET", path)
     return bool(json.loads(body.decode("utf-8") or "[]"))
 
+def _label_value(text, labels, max_length=240):
+    lines = [re.sub(r"\\s+", " ", line).strip(" :.-\\t") for line in text.splitlines()]
+    labels_re = "|".join(labels)
+    pattern = re.compile(r"^(?:" + labels_re + r")\\s*[:：-]?\\s*(.*)$", re.I)
+    for index, line in enumerate(lines):
+        match = pattern.match(line)
+        if not match:
+            continue
+        value = match.group(1).strip()
+        if not value and index + 1 < len(lines):
+            value = lines[index + 1].strip()
+        if value and len(value) <= max_length and not re.match(r"^(important dates|fee details|how to apply|general instructions)$", value, re.I):
+            return value
+    return ""
+
+def extract_job_details(url):
+    text = fetch_document(url)
+    if not text:
+        return {}
+    text = re.sub(r"\\s+", " ", text)
+    details = {}
+    qualification = _label_value(text, [
+        r"educational qualification(?:s)?", r"essential qualification(?:s)?",
+        r"minimum qualification", r"required qualification", r"qualification"
+    ], 500)
+    age = _label_value(text, [r"age limit", r"age criteria", r"age as on"], 180)
+    vacancies = _label_value(text, [r"total vacancies", r"number of vacancies", r"vacancies", r"posts available"], 120)
+    salary = _label_value(text, [r"pay scale", r"pay level", r"salary", r"remuneration", r"monthly emoluments"], 180)
+    fee_general = _label_value(text, [r"application fee.*general", r"general category fee", r"general.*fee"], 100)
+    fee_obc = _label_value(text, [r"application fee.*obc", r"obc.*fee"], 100)
+    fee_sc_st = _label_value(text, [r"application fee.*sc.?/?st", r"sc.?/?st.*fee"], 100)
+    fee_ews = _label_value(text, [r"ews.*fee", r"fee.*ews"], 100)
+    fee_pwd = _label_value(text, [r"pwd.*fee", r"fee.*pwd", r"divyang.*fee"], 100)
+    for key, value in {
+        "qualification": qualification, "age_limit": age, "vacancies": vacancies,
+        "salary": salary, "fee_general": fee_general, "fee_obc": fee_obc,
+        "fee_sc_st": fee_sc_st, "fee_ews": fee_ews, "fee_pwd": fee_pwd
+    }.items():
+        if value:
+            details[key] = value
+    # Only accept explicit dates adjacent to application date labels.
+    date_patterns = [
+        r"(?:online application|application process|registration)\\s*(?:starts?|will start|from)\\s*[:：-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})",
+        r"(?:last date|closing date|last date for submission)\\s*[:：-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})"
+    ]
+    def iso_date(raw):
+        for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y", "%d-%m-%y", "%d %B %Y", "%d %b %Y"):
+            try:
+                return datetime.strptime(raw, fmt).date().isoformat()
+            except ValueError:
+                pass
+        return None
+    start = re.search(date_patterns[0], text, re.I)
+    end = re.search(date_patterns[1], text, re.I)
+    if start and iso_date(start.group(1)):
+        details["application_start_date"] = iso_date(start.group(1))
+    if end and iso_date(end.group(1)):
+        details["last_date"] = iso_date(end.group(1))
+    return details
+
+def enrich_existing(source_url, details):
+    if not details:
+        return False
+    path = "crackmode_jobs?select=id," + ",".join(details) + "&source_url=eq." + quote(source_url, safe="")
+    _, body = api_request("GET", path)
+    rows = json.loads(body.decode("utf-8") or "[]")
+    if not rows:
+        return False
+    row = rows[0]
+    missing = {key: value for key, value in details.items() if not row.get(key)}
+    if not missing:
+        return False
+    api_request("PATCH", "crackmode_jobs?id=eq." + quote(str(row["id"]), safe=""), missing)
+    return True
+
 def save_candidate(source, title, source_url):
+    try:
+        extracted = extract_job_details(source_url)
+    except Exception as error:
+        print(f"[WARN] Could not read notification {source_url}: {error}", file=sys.stderr)
+        extracted = {}
     record = {
         "title": title,
         "organization": source["name"],
         "location": source["location"],
         "category": source["category"],
-        "description": "Automatically collected candidate. Review the official source and complete eligibility, vacancy, fee and date details before publishing.",
+        "description": "Automatically collected candidate. Extracted details are suggestions from the linked official page/PDF. Verify every field against the original notification before publishing.",
         "notification_url": source_url,
         "application_url": "",
         "status": "draft",
@@ -122,6 +231,7 @@ def save_candidate(source, title, source_url):
         "source_name": source["name"],
         "discovered_at": datetime.now(timezone.utc).isoformat(),
     }
+    record.update(extracted)
     try:
         api_request("POST", "crackmode_jobs", record)
         return "inserted"
@@ -142,6 +252,12 @@ def main():
             totals["candidates"] += len(candidates)
             for link, title in candidates.items():
                 if already_exists(link):
+                    try:
+                        if enrich_existing(link, extract_job_details(link)):
+                            totals.setdefault("existing_enriched", 0)
+                            totals["existing_enriched"] += 1
+                    except Exception as error:
+                        print(f"[WARN] Could not enrich existing item {link}: {error}", file=sys.stderr)
                     totals["duplicates"] += 1
                     continue
                 result = save_candidate(source, title, link)
