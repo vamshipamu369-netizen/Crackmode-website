@@ -89,7 +89,7 @@ def fetch_document(url):
         html = raw.decode(charset, errors="replace")
         parser = DocumentTextParser()
         parser.feed(html)
-        return re.sub(r"[ \\t]+", " ", " ".join(parser.parts)).replace("\\r", "")
+        return re.sub(r"[ \\t]+", " ", "".join(parser.parts)).replace("\\r", "")
 
 def normalized_link(base, href):
     absolute = urljoin(base, href.strip())
@@ -156,7 +156,7 @@ def extract_job_details(url):
     text = fetch_document(url)
     if not text:
         return {}
-    text = re.sub(r"\\s+", " ", text)
+    text = re.sub(r"\\r", "", text)
     details = {}
     qualification = _label_value(text, [
         r"educational qualification(?:s)?", r"essential qualification(?:s)?",
