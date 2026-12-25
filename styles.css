@@ -2472,3 +2472,125 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
 .auth-welcome-quote .welcome-word {
   padding: 0 .035em;
 }
+
+/* STUDENT DASHBOARD: clear sections, shortcuts and responsive card layout */
+#crackmodeDashboard {
+  min-height: 70vh;
+  padding: 38px 0 56px !important;
+  background: #151c29 !important;
+  color: #e6eaf1 !important;
+}
+#crackmodeDashboard .dashboard-heading { margin-bottom: 22px; }
+#crackmodeDashboard .dashboard-heading h1 {
+  color: #f2f5fb !important;
+  letter-spacing: -.035em;
+}
+#crackmodeDashboard .dashboard-heading > p:last-child { color: #aab5c6 !important; }
+#crackmodeDashboard .dashboard-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 14px;
+  margin: 22px 0 26px;
+}
+#crackmodeDashboard .dashboard-shortcuts a {
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 17px;
+  min-width: 0;
+  text-decoration: none;
+  border: 1px solid #3b4a60;
+  border-radius: 14px;
+  background: linear-gradient(145deg,#26364d,#202c3e);
+  color: #e6eaf1;
+  transition: transform .18s ease,border-color .18s ease,background .18s ease;
+}
+#crackmodeDashboard .dashboard-shortcuts a:hover {
+  transform: translateY(-2px);
+  border-color: #829bc6;
+  background: #2b3c55;
+}
+#crackmodeDashboard .dashboard-shortcuts a > span {
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #354966;
+  font-size: 21px;
+}
+#crackmodeDashboard .dashboard-shortcuts strong { color: #edf2fb; font-size: 14px; }
+#crackmodeDashboard .dashboard-shortcuts small { color: #aab8cc; font-size: 12px; margin-top: 3px; }
+#crackmodeDashboard .dashboard-section-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: start;
+  gap: 16px;
+}
+#crackmodeDashboard .dashboard-section-grid > .dashboard-card {
+  min-width: 0;
+  margin: 0 !important;
+  padding: 22px !important;
+  border: 1px solid #3b4a60 !important;
+  border-radius: 16px !important;
+  background: #222e40 !important;
+  color: #e6eaf1 !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.16) !important;
+}
+#crackmodeDashboard .dashboard-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+#crackmodeDashboard .dashboard-card-heading > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #354966;
+  color: #b9c9e5;
+  font-size: 11px;
+  font-weight: 800;
+}
+#crackmodeDashboard .dashboard-card-heading h2 {
+  margin: 0 !important;
+  color: #edf2fb !important;
+  font-size: 18px;
+}
+#crackmodeDashboard .dashboard-section-grid .dashboard-empty,
+#crackmodeDashboard .dashboard-section-grid p { color: #aab5c6; }
+#crackmodeDashboard .dashboard-account {
+  border: 1px solid #3b4a60 !important;
+  border-radius: 16px !important;
+  background: #222e40 !important;
+  color: #e6eaf1 !important;
+}
+#crackmodeDashboard .dashboard-profile-grid p {
+  border-color: #3b4a60 !important;
+  background: #1b2738 !important;
+}
+#crackmodeDashboard .dashboard-profile-grid span { color: #aab5c6; }
+#crackmodeDashboard .dashboard-profile-grid strong { color: #edf2fb; }
+#crackmodeDashboard .dashboard-section-grid .dashboard-list-item,
+#crackmodeDashboard .dashboard-section-grid .dashboard-mini-card {
+  border-color: #3b4a60;
+  background: #1b2738;
+  color: #e6eaf1;
+}
+#crackmodeDashboard .dashboard-content-link { color: #a9c2f0; }
+@media(max-width:760px) {
+  #crackmodeDashboard .dashboard-shortcuts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #crackmodeDashboard .dashboard-section-grid { grid-template-columns: 1fr; }
+}
+@media(max-width:420px) {
+  #crackmodeDashboard .dashboard-shortcuts { gap: 9px; }
+  #crackmodeDashboard .dashboard-shortcuts a { padding: 12px; grid-template-columns: 34px minmax(0,1fr); column-gap: 8px; }
+  #crackmodeDashboard .dashboard-shortcuts a > span { width: 34px; height: 34px; font-size: 18px; }
+  #crackmodeDashboard .dashboard-shortcuts strong { font-size: 12px; }
+  #crackmodeDashboard .dashboard-shortcuts small { font-size: 11px; }
+}
