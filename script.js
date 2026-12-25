@@ -1224,6 +1224,28 @@ if (loginForm) {
           </table>
         </div>
 
+        <hr class="admin-divider">
+        <h2>Job / Exam Application Assistance Requests</h2>
+        <p id="adminExamRequestStatus" class="admin-status">Loading application requests...</p>
+        <button type="button" class="dashboard-button" id="refreshExamRequests">Refresh Application Requests</button>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Email</th><th>Exam / Job</th><th>Category</th><th>Help needed</th><th>Notes</th><th>Status</th></tr></thead>
+            <tbody id="adminExamRequestsBody"><tr><td colspan="9">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider">
+        <h2>Contact Enquiries</h2>
+        <p id="adminContactEnquiryStatus" class="admin-status">Loading contact enquiries...</p>
+        <button type="button" class="dashboard-button" id="refreshContactEnquiries">Refresh Contact Enquiries</button>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Name</th><th>Phone / Email</th><th>Topic</th><th>Message</th></tr></thead>
+            <tbody id="adminContactEnquiriesBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
       </div>
     </div>
   `;
@@ -1273,6 +1295,58 @@ if (loginForm) {
       console.error('Course enquiry inbox error:', error);
       status.textContent = 'Could not load enquiries. ' + (error.message || 'Run the admin inbox SQL setup.');
       body.innerHTML = '<tr><td colspan="4">Enquiry inbox unavailable.</td></tr>';
+    }
+  }
+
+  async function loadAdminExamRequests() {
+    const status = $('#adminExamRequestStatus');
+    const body = $('#adminExamRequestsBody');
+    if (!status || !body || !currentSession?.user?.id) return;
+    status.textContent = 'Loading application assistance requests...';
+    body.innerHTML = '<tr><td colspan="9">Loading...</td></tr>';
+    try {
+      const { data, error } = await supabase.from('exam_application_requests')
+        .select('full_name,phone,email,exam_name,category,help_type,notes,status,created_at')
+        .order('created_at', { ascending: false }).limit(100);
+      if (error) throw error;
+      const rows = data || [];
+      body.innerHTML = rows.length ? rows.map(item => '<tr><td>' +
+        escapeHTML(formatDate(item.created_at)) + '</td><td>' + escapeHTML(item.full_name) +
+        '</td><td>' + escapeHTML(item.phone) + '</td><td>' + escapeHTML(item.email || 'Not provided') +
+        '</td><td>' + escapeHTML(item.exam_name) + '</td><td>' + escapeHTML(item.category) +
+        '</td><td>' + escapeHTML(item.help_type) + '</td><td>' + escapeHTML(item.notes || '') +
+        '</td><td>' + escapeHTML(item.status) + '</td></tr>').join('') :
+        '<tr><td colspan="9">No application assistance requests received yet.</td></tr>';
+      status.textContent = 'Total application assistance requests: ' + rows.length;
+    } catch (error) {
+      console.error('Admin application requests inbox error:', error);
+      status.textContent = 'Could not load application requests. ' + (error.message || 'Check admin read access.');
+      body.innerHTML = '<tr><td colspan="9">Application request inbox unavailable.</td></tr>';
+    }
+  }
+
+  async function loadAdminContactEnquiries() {
+    const status = $('#adminContactEnquiryStatus');
+    const body = $('#adminContactEnquiriesBody');
+    if (!status || !body || !currentSession?.user?.id) return;
+    status.textContent = 'Loading contact enquiries...';
+    body.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    try {
+      const { data, error } = await supabase.from('contact_enquiries')
+        .select('name,contact,topic,message,created_at')
+        .order('created_at', { ascending: false }).limit(100);
+      if (error) throw error;
+      const rows = data || [];
+      body.innerHTML = rows.length ? rows.map(item => '<tr><td>' +
+        escapeHTML(formatDate(item.created_at)) + '</td><td>' + escapeHTML(item.name) +
+        '</td><td>' + escapeHTML(item.contact) + '</td><td>' + escapeHTML(item.topic) +
+        '</td><td>' + escapeHTML(item.message || '') + '</td></tr>').join('') :
+        '<tr><td colspan="5">No contact enquiries received yet.</td></tr>';
+      status.textContent = 'Total contact enquiries: ' + rows.length;
+    } catch (error) {
+      console.error('Admin contact enquiries inbox error:', error);
+      status.textContent = 'Could not load contact enquiries. ' + (error.message || 'Check admin read access.');
+      body.innerHTML = '<tr><td colspan="5">Contact enquiry inbox unavailable.</td></tr>';
     }
   }
 
@@ -1335,7 +1409,7 @@ if (loginForm) {
 
       status.textContent = `Total registered students: ${students.length}`;
       adminLoadedUserId = user.id;
-      await loadAdminCourseEnquiries();
+      await Promise.all([loadAdminCourseEnquiries(), loadAdminExamRequests(), loadAdminContactEnquiries()]);
 
     } catch (error) {
       console.error('Admin student loading error:', error);
@@ -1401,6 +1475,8 @@ function showDashboard(session) {
     showElement(adminDashboard);
     loadAdminStudents();
     loadAdminCourseEnquiries();
+    loadAdminExamRequests();
+    loadAdminContactEnquiries();
   } else {
     hideElement(adminDashboard);
   }
@@ -1802,6 +1878,14 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
   $('#refreshCourseEnquiries')?.addEventListener('click', () => {
     loadAdminCourseEnquiries();
+  });
+
+  $('#refreshExamRequests')?.addEventListener('click', () => {
+    loadAdminExamRequests();
+  });
+
+  $('#refreshContactEnquiries')?.addEventListener('click', () => {
+    loadAdminContactEnquiries();
   });
 
 
