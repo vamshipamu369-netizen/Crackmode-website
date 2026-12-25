@@ -100,6 +100,32 @@ document.addEventListener('DOMContentLoaded', async () => {
   const authWelcomeScreen = $('#authWelcomeScreen');
   const welcomeCreateAccount = $('#welcomeCreateAccount');
   const welcomeLogin = $('#welcomeLogin');
+
+  const welcomeQuote = $('#authWelcomeTitle');
+  const welcomeActions = $('#authWelcomeActions');
+
+  function playWelcomeSequence() {
+    if (!authWelcomeScreen || !welcomeQuote || !welcomeActions) return;
+    const words = (welcomeQuote.dataset.originalQuote || welcomeQuote.textContent).trim().split(/\\s+/);
+    welcomeQuote.dataset.originalQuote = words.join(' ');
+    welcomeQuote.innerHTML = words.map((word, index) =>
+      `<span class="welcome-word" style="--word-index:${index}">${word}</span>`
+    ).join(' ');
+    authWelcomeScreen.classList.remove('is-sequencing', 'is-ready');
+    welcomeActions.setAttribute('aria-hidden', 'true');
+    welcomeActions.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+    void authWelcomeScreen.offsetWidth;
+    authWelcomeScreen.classList.add('is-sequencing');
+    const revealDelay = 1700 + words.length * 430 + 450;
+    window.setTimeout(() => {
+      if (!authWelcomeScreen.hidden && authWelcomeScreen.classList.contains('is-sequencing')) {
+        authWelcomeScreen.classList.add('is-ready');
+        welcomeActions.setAttribute('aria-hidden', 'false');
+        welcomeActions.querySelectorAll('button').forEach(button => { button.tabIndex = 0; });
+      }
+    }, revealDelay);
+  }
+
   const enrollModal = $('#enrollModal');
 
   const loginForm = $('#loginForm');
@@ -2384,6 +2410,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     document.body.classList.add('crackmode-auth-required');
     document.body.classList.remove('crackmode-auth-checking');
     if (authWelcomeScreen) authWelcomeScreen.hidden = false;
+    playWelcomeSequence();
     if (loginModal) loginModal.dataset.loginRequired = 'true';
   } else {
     document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
