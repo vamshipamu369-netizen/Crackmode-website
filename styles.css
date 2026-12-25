@@ -1700,3 +1700,76 @@ body textarea::placeholder {
 .job-application-steps{margin:12px 0;padding:12px;border:1px solid rgba(128,110,170,.25);border-radius:10px}
 .job-application-steps summary{cursor:pointer;font-weight:700}
 @media(max-width:640px){.job-admin-form{grid-template-columns:1fr}.job-admin-wide{grid-column:auto}.job-admin-list-row{align-items:flex-start;flex-direction:column}}
+
+
+/* ADMIN JOB PANEL: restore strong contrast on the dark CrackMode theme */
+.job-admin-panel {
+  background: radial-gradient(ellipse at 100% 0%, rgba(167,139,250,.22), transparent 42%), linear-gradient(145deg,#292044,#171329) !important;
+  color: #f8f7ff !important;
+  border: 1px solid rgba(214,255,87,.38) !important;
+  box-shadow: 0 22px 55px rgba(0,0,0,.28);
+}
+.job-admin-panel .section-heading,
+.job-admin-panel .section-heading > div {
+  color: #f8f7ff !important;
+}
+.job-admin-panel .section-heading h2,
+.job-admin-panel h2,
+#jobAdminTitle {
+  color: #ffffff !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.22);
+}
+.job-admin-panel .eyebrow {
+  color: #d6ff57 !important;
+}
+.job-admin-panel .section-heading p,
+.job-admin-panel > p {
+  color: #d4cdee !important;
+}
+.job-admin-form label {
+  color: #f4efff !important;
+}
+.job-admin-form input,
+.job-admin-form select,
+.job-admin-form textarea {
+  background: #fff !important;
+  color: #211936 !important;
+  -webkit-text-fill-color: #211936 !important;
+  border: 1px solid #cfc5e8 !important;
+}
+.job-admin-form input::placeholder,
+.job-admin-form textarea::placeholder {
+  color: #716982 !important;
+  -webkit-text-fill-color: #716982 !important;
+  opacity: 1;
+}
+.job-admin-form input:focus,
+.job-admin-form select:focus,
+.job-admin-form textarea:focus {
+  border-color: #d6ff57 !important;
+  outline: 3px solid rgba(214,255,87,.2);
+  box-shadow: 0 0 0 3px rgba(214,255,87,.12);
+}
+#jobAdminStatus {
+  color: #e7e0fb !important;
+}
+.job-admin-list-row {
+  background: #211a38 !important;
+  border-color: rgba(211,197,255,.22) !important;
+  color: #ffffff !important;
+}
+.job-admin-list-row strong,
+.job-admin-list-row span {
+  color: #ffffff !important;
+}
+.job-admin-list-row small {
+  color: #c4bddb !important;
+}
+.job-admin-actions button {
+  color: #17132b;
+}
+@media (max-width:640px) {
+  .job-admin-panel { padding: 18px !important; }
+  .job-admin-panel .section-heading h2 { font-size: 27px; line-height: 1.2; }
+  .job-admin-panel .section-heading p { color: #e0d9f3 !important; }
+}
