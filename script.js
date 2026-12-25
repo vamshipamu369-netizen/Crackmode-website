@@ -1400,6 +1400,7 @@ function showDashboard(session) {
   if (isAdmin) {
     showElement(adminDashboard);
     loadAdminStudents();
+    loadAdminCourseEnquiries();
   } else {
     hideElement(adminDashboard);
   }
