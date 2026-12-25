@@ -2358,6 +2358,35 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   ======================================= */
 
   const { data: initialAuth } = await supabase.auth.getSession();
-  await refreshJobAdmin(initialAuth?.session || null);
+  currentSession = initialAuth?.session || null;
+  await refreshJobAdmin(currentSession);
+
+  // Require sign-in or account creation before the public homepage is accessible.
+  // Existing signed-in students continue directly to the website.
+  if (!currentSession?.user && loginModal) {
+    showLoginMode();
+    openModal(loginModal);
+    const closeButton = loginModal.querySelector('.modal-close');
+    if (closeButton) closeButton.hidden = true;
+    loginModal.dataset.loginRequired = 'true';
+    document.body.classList.add('crackmode-auth-required');
+    showAuthMessage('Please log in or create a student account to enter CrackMode.');
+  } else {
+    document.body.classList.remove('crackmode-auth-required');
+  }
+
+  // Do not allow dismissing the required sign-in screen before authentication.
+  loginModal?.addEventListener('click', event => {
+    if (loginModal.dataset.loginRequired === 'true' && event.target === loginModal) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (loginModal?.dataset.loginRequired === 'true' && event.key === 'Escape') {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
 
 });
