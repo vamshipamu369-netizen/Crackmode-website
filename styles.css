@@ -1820,3 +1820,24 @@ button:disabled{opacity:.65;cursor:wait}
 .beginner-page-wrap .beginner-page-links .btn:hover{background:#d6ff57;color:#17132b}
 .beginner-page-wrap .beginner-stage-card button{cursor:pointer;min-height:42px}
 @media(max-width:650px){.beginner-page-wrap .beginner-stage-card{align-items:flex-start;flex-wrap:wrap}.beginner-page-wrap .beginner-stage-card button{margin-left:56px}}
+
+
+/* Clickable student learning shortcuts */
+.feature-row .feature-tile{
+  display:grid;grid-template-columns:42px 1fr;column-gap:12px;align-items:center;
+  min-width:0;padding:12px;border-radius:12px;text-decoration:none;color:inherit;
+  transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.feature-row .feature-tile:hover,.feature-row .feature-tile:focus-visible{
+  background:rgba(214,255,87,.09);transform:translateY(-2px);
+  box-shadow:0 0 0 1px rgba(214,255,87,.35);outline:none;
+}
+.feature-row .feature-tile .feature-icon{grid-row:span 3}
+.feature-row .feature-tile b{color:#fff}
+.feature-row .feature-tile small{color:#d5cdeb}
+.feature-row .feature-tile-action{grid-column:2;color:#d6ff57;font-size:11px;font-weight:800;margin-top:5px}
+.admin-divider{border:0;border-top:1px solid rgba(211,197,255,.2);margin:28px 0}
+#adminDashboard .table-scroll{overflow-x:auto}
+#adminDashboard table{width:100%;min-width:520px;border-collapse:collapse}
+#adminDashboard th,#adminDashboard td{padding:10px;text-align:left;border-bottom:1px solid rgba(211,197,255,.18);color:inherit;font-size:13px}
+#adminDashboard th{color:#d6ff57}
