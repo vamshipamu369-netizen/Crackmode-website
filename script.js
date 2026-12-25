@@ -1919,23 +1919,37 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   const enrollForm = $('#enrollForm');
 
   if (enrollForm) {
-    enrollForm.addEventListener('submit', event => {
+    enrollForm.addEventListener('submit', async event => {
       event.preventDefault();
-
       const name = $('#enrollForm [name="name"]')?.value.trim();
       const contact = $('#enrollForm [name="contact"]')?.value.trim();
+      const course = $('#enrollForm [name="course"]')?.value.trim();
+      const button = enrollForm.querySelector('button[type="submit"]');
+      const hint = enrollModal?.querySelector('.form-hint');
 
-      if (!name || !contact) {
-        showToast('Please fill in all enquiry fields.');
+      if (!name || !contact || !course) {
+        if (hint) hint.textContent = 'Please enter your name and phone number or email.';
         return;
       }
 
-      showToast(
-        'Enquiry form is currently a demo. Online submission is not connected yet.'
-      );
-
-      enrollForm.reset();
-      closeModal(enrollModal);
+      if (button) { button.disabled = true; button.textContent = 'Sending enquiry...'; }
+      if (hint) hint.textContent = 'Submitting your enquiry securely...';
+      try {
+        const { error } = await supabase.from('course_enquiries').insert({
+          name, contact, course,
+          student_id: currentSession?.user?.id || null
+        });
+        if (error) throw error;
+        enrollForm.reset();
+        if (hint) hint.textContent = 'Your enquiry has been sent. The CrackMode team can follow up using the contact details you provided.';
+        showToast('Course enquiry submitted successfully.');
+        setTimeout(() => closeModal(enrollModal), 1400);
+      } catch (error) {
+        console.error('Course enquiry submission error:', error);
+        if (hint) hint.textContent = error.message || 'Could not send your enquiry. Please try again.';
+      } finally {
+        if (button) { button.disabled = false; button.textContent = 'Submit enquiry'; }
+      }
     });
   }
 
