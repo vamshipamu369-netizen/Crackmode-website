@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=brand-first-splash-20261226c">
+  <link rel="stylesheet" href="./styles.css?v=logo-sequence-fix-20261226d">
 </head>
 
 <body class="crackmode-auth-checking">
@@ -1059,7 +1059,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=brand-first-splash-20261226c"></script>
+  <script type="module" src="./script.js?v=logo-sequence-fix-20261226d"></script>
   <script>
     (() => {
       // Recovery UI: do not leave visitors on the logo if the app module or
@@ -1082,7 +1082,7 @@
           actions.querySelectorAll('button').forEach(item => { item.tabIndex = 0; });
         }
       };
-      window.setTimeout(revealWelcomeFallback, 1800);
+      window.setTimeout(revealWelcomeFallback, 9000);
 
       const openWelcomeAuth = (register) => {
         const screen = document.getElementById('authWelcomeScreen');
