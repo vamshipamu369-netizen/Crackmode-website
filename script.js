@@ -2579,11 +2579,18 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
      INITIALIZE JOBS
   ======================================= */
 
+  // Load job/admin data, then read the session again. The first session read can
+  // become stale if a student signs in while refreshJobAdmin is still running.
   const { data: initialAuth } = await supabase.auth.getSession();
   currentSession = initialAuth?.session || null;
   await refreshJobAdmin(currentSession);
 
-  // Signed-out visitors see only the welcome choices. Authenticated students enter the site.
+  // Re-check Supabase after the async work so an older signed-out result cannot
+  // re-apply the auth gate over a successful login.
+  const { data: latestAuth, error: latestAuthError } = await supabase.auth.getSession();
+  if (latestAuthError) console.error('Final session check failed:', latestAuthError);
+  currentSession = latestAuth?.session || currentSession || null;
+
   if (!currentSession?.user) {
     document.body.classList.add('crackmode-auth-required');
     document.body.classList.remove('crackmode-auth-checking');
@@ -2593,6 +2600,8 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   } else {
     document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
     if (authWelcomeScreen) authWelcomeScreen.hidden = true;
+    if (loginModal) loginModal.dataset.loginRequired = 'false';
+    showDashboard(currentSession);
   }
 
   // Prevent dismissing the required login form via backdrop or Escape.
