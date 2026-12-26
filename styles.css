@@ -2738,3 +2738,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
   width: 100% !important;
   pointer-events: auto !important;
 }
+
+/* HOMEPAGE RECOVERY: keep the real landing-page content visible on mobile and desktop. */
+main { display:block !important; visibility:visible !important; min-height:1px; }
