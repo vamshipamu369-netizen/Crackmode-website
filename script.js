@@ -97,6 +97,27 @@ document.addEventListener('DOMContentLoaded', async () => {
   ======================================= */
 
   const loginModal = $('#loginModal');
+  const menuToggle = $('#menuToggle');
+  const mainNav = $('#mainNav');
+
+  // Mobile navigation toggle: open/close the menu and keep accessibility state in sync.
+  if (menuToggle && mainNav && !menuToggle.dataset.menuReady) {
+    menuToggle.dataset.menuReady = 'true';
+    menuToggle.addEventListener('click', event => {
+      event.preventDefault();
+      const isOpen = mainNav.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+  }
+
   const authWelcomeScreen = $('#authWelcomeScreen');
   const welcomeCreateAccount = $('#welcomeCreateAccount');
   const welcomeLogin = $('#welcomeLogin');
@@ -292,7 +313,7 @@ if (navLoginButton) {
 
       if (session && session.user) {
         currentSession = session;
-        window.location.href = './dashboard.html';
+        window.location.href = './index.html#home';
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
 
@@ -591,7 +612,7 @@ if (navLoginButton) {
 
         if (data.session) {
           showDashboard(data.session);
-          window.location.href = './dashboard.html';
+          window.location.href = './index.html#home';
           closeModal(loginModal);
 
           registerForm.reset();
@@ -678,8 +699,11 @@ if (loginForm) {
       // Save the active session
       currentSession = data.session;
 
+      // Keep the student on the full homepage after login instead of sending
+      // them to the currently empty dashboard.html placeholder.
+      document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
+      if (authWelcomeScreen) authWelcomeScreen.hidden = true;
       showDashboard(data.session);
-      window.location.href = './dashboard.html';
 
       // Update navigation button
       const navLoginButton = document.querySelector(
@@ -1872,7 +1896,7 @@ function openStudentDashboard(session) {
     return;
   }
 
-  window.location.href = './dashboard.html';
+  window.location.href = './index.html#home';
 }
 
 $('#dashboardAvatarForm')?.addEventListener('submit', async event => {
