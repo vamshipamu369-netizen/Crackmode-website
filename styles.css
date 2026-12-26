@@ -2711,3 +2711,30 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
   transform: none !important; animation: none !important; pointer-events: auto !important;
 }
 #authWelcomeScreen .auth-welcome-actions button { opacity: 1 !important; visibility: visible !important; }
+
+
+/* FIX: keep welcome text and sign-in buttons visible even if JavaScript is delayed. */
+#authWelcomeScreen .auth-welcome-card > .auth-welcome-quote,
+#authWelcomeScreen .auth-welcome-card > .auth-welcome-actions,
+#authWelcomeScreen .auth-welcome-card > .auth-welcome-actions > button {
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  animation: none !important;
+}
+#authWelcomeScreen .auth-welcome-card > .auth-welcome-quote {
+  display: block !important;
+  min-height: 0 !important;
+  color: #e6eaf1 !important;
+  -webkit-text-fill-color: #e6eaf1 !important;
+}
+#authWelcomeScreen .auth-welcome-card > .auth-welcome-actions {
+  flex-direction: column !important;
+  gap: 10px !important;
+  pointer-events: auto !important;
+}
+#authWelcomeScreen .auth-welcome-card > .auth-welcome-actions > button {
+  width: 100% !important;
+  pointer-events: auto !important;
+}
