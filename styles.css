@@ -2741,3 +2741,64 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(169,185,216,.5) 
 
 /* HOMEPAGE RECOVERY: keep the real landing-page content visible on mobile and desktop. */
 main { display:block !important; visibility:visible !important; min-height:1px; }
+
+
+/* WELCOME SPLASH: show CrackMode branding first, then reveal sign-in choices. */
+#authWelcomeScreen .auth-welcome-brand.auth-welcome-logo {
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  width:auto !important;
+  max-width:100%;
+  margin:0 auto 28px;
+  opacity:1;
+  visibility:visible;
+  transform:none;
+  animation:none;
+  font-size:clamp(30px,7vw,48px);
+  font-weight:900;
+  line-height:1.05;
+  color:#f8f7ff;
+}
+#authWelcomeScreen .auth-welcome-brand.auth-welcome-logo .brand-mark {
+  display:grid;
+  place-items:center;
+  width:clamp(64px,15vw,92px);
+  height:clamp(64px,15vw,92px);
+  border-radius:22px;
+  font-size:clamp(25px,6vw,38px);
+  flex:0 0 auto;
+}
+#authWelcomeScreen .auth-welcome-brand.auth-welcome-logo > span:last-child > span { color:#d6ff57 !important; }
+#authWelcomeScreen .auth-welcome-brand.auth-welcome-logo small {
+  display:block;
+  margin-top:9px;
+  font-size:10px;
+  letter-spacing:2.5px;
+  color:#b9b3d2 !important;
+}
+#authWelcomeScreen.is-sequencing .auth-welcome-brand.auth-welcome-logo {
+  animation:crackModeLogoEnter 850ms cubic-bezier(.2,.75,.25,1) both !important;
+}
+#authWelcomeScreen .auth-welcome-actions,
+#authWelcomeScreen .auth-welcome-actions[aria-hidden="true"] {
+  display:flex !important;
+  opacity:0 !important;
+  visibility:hidden !important;
+  transform:translateY(12px) !important;
+  animation:none !important;
+  pointer-events:none !important;
+}
+#authWelcomeScreen.is-ready .auth-welcome-actions {
+  opacity:1 !important;
+  visibility:visible !important;
+  transform:none !important;
+  pointer-events:auto !important;
+  transition:opacity .45s ease, transform .45s ease;
+}
+#authWelcomeScreen.is-ready .auth-welcome-actions button {
+  opacity:1 !important;
+  visibility:visible !important;
+  pointer-events:auto !important;
+}
