@@ -100,23 +100,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
 
-  // Mobile navigation toggle: open/close the menu and keep accessibility state in sync.
-  if (menuToggle && mainNav && !menuToggle.dataset.menuReady) {
-    menuToggle.dataset.menuReady = 'true';
-    menuToggle.addEventListener('click', event => {
-      event.preventDefault();
-      const isOpen = mainNav.classList.toggle('active');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-    });
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation');
-      });
-    });
-  }
+  // The standalone fallback in index.html owns mobile menu clicks.
+  // Do not attach a second toggle here: two handlers cancel each other out.
 
   const authWelcomeScreen = $('#authWelcomeScreen');
   const welcomeCreateAccount = $('#welcomeCreateAccount');
