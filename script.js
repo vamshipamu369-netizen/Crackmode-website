@@ -2452,7 +2452,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     if (count) count.textContent = pending.length + ' pending';
     list.innerHTML = pending.map(job => {
       const source = job.notification_url || job.source_url || '';
-      const sourceLink = source && /^https?:\\/\\//i.test(source)
+      const sourceLink = source && /^https?:\/\//i.test(source)
         ? '<a class="job-source-link" href="' + escapeHTML(source) + '" target="_blank" rel="noopener noreferrer">Open official source ↗</a>' : '';
       const discovered = job.discovered_at ? new Date(job.discovered_at).toLocaleString('en-IN') : 'Date unavailable';
       const fields = [
