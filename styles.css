@@ -3489,3 +3489,82 @@ body input:focus, body select:focus, body textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* FINAL MOBILE NAV REPAIR: compact, scrollable, and always show every tab. */
+@media (max-width: 768px) {
+  .site-header { position: sticky !important; z-index: 1000 !important; }
+  .site-header .nav-wrap { position: relative !important; min-height: 68px !important; }
+  #mainNav,
+  #mainNav.active,
+  #mainNav.open {
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    z-index: 1001 !important;
+    display: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 92px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    box-sizing: border-box !important;
+    flex: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    margin: 0 !important;
+    padding: 14px 18px 18px !important;
+    background: #f7fbf7 !important;
+    color: #294b3a !important;
+    border: 1px solid #dce9df !important;
+    border-top: 0 !important;
+    border-radius: 0 0 16px 16px !important;
+    box-shadow: 0 16px 30px rgba(38,70,51,.12) !important;
+  }
+  #mainNav.active,
+  #mainNav.open { display: flex !important; }
+  #mainNav > a {
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 10px 5px !important;
+    margin: 0 !important;
+    color: #294b3a !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  #mainNav > a:hover,
+  #mainNav > a:focus-visible {
+    color: #557c48 !important;
+    background: #edf5ee !important;
+    border-radius: 8px !important;
+  }
+  #mainNav .nav-login,
+  #mainNav #navLogout {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    margin: 4px 0 0 !important;
+  }
+  .menu-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    color: #315d46 !important;
+    background: #edf5ef !important;
+    border: 1px solid #dce9df !important;
+    border-radius: 10px !important;
+  }
+}
