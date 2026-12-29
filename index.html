@@ -1047,7 +1047,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=dashboard-overlay-fix-20261229j"></script>
+  <script type="module" src="./script.js?v=google-oauth-dashboard-intent-20261229k"></script>
   <script>
     (() => {
       // Recovery UI: do not leave visitors on the logo if the app module or
@@ -1150,6 +1150,8 @@
         if (authMessage) authMessage.textContent = 'Opening secure Google sign-in...';
 
         try {
+          // Preserve the student's intent across the full-page OAuth redirect.
+          sessionStorage.setItem('crackmode_open_dashboard_after_oauth', '1');
           const { supabase } = await import('./supabase-config.js');
           // Return directly to the dashboard so Supabase can restore the OAuth
           // session on the page that owns the authenticated student experience.
@@ -1168,6 +1170,7 @@
 
           window.location.assign(data.url);
         } catch (error) {
+          sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
           console.error('Independent Google sign-in error:', error);
           if (authMessage) authMessage.textContent = error?.message || 'Google sign-in could not start. Please try again.';
           googleButton.disabled = false;
