@@ -298,7 +298,7 @@ if (navLoginButton) {
 
       if (session && session.user) {
         currentSession = session;
-        window.location.href = './index.html#home';
+        window.location.href = './dashboard.html';
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
 
@@ -597,7 +597,7 @@ if (navLoginButton) {
 
         if (data.session) {
           showDashboard(data.session);
-          window.location.href = './index.html#home';
+          window.location.href = './dashboard.html';
           closeModal(loginModal);
 
           registerForm.reset();
@@ -1881,7 +1881,7 @@ function openStudentDashboard(session) {
     return;
   }
 
-  window.location.href = './index.html#home';
+  window.location.href = './dashboard.html';
 }
 
 $('#dashboardAvatarForm')?.addEventListener('submit', async event => {
