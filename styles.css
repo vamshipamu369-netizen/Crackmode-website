@@ -2948,3 +2948,57 @@ textarea:focus {
     width: min(320px, 84vw) !important;
   }
 }
+
+
+/* FINAL ASPIRANT PALETTE OVERRIDES: apply to visible page components */
+body { background:#F8FAFC !important; color:#0F172A !important; }
+.site-header { background:#2563EB !important; border-bottom:1px solid #1D4ED8 !important; }
+.site-header #mainNav > a { color:#fff !important; }
+.site-header #mainNav > a:hover { color:#FDE68A !important; }
+.site-header .menu-toggle { background:#fff !important; color:#0F172A !important; }
+.site-header .nav-login { background:#F59E0B !important; border-color:#F59E0B !important; color:#0F172A !important; }
+.topbar { background:#0F172A !important; color:#F8FAFC !important; }
+.btn-primary, .hero-actions .btn-primary, .auth-welcome-primary {
+  background:#F59E0B !important; border-color:#F59E0B !important; color:#0F172A !important;
+  box-shadow:0 8px 20px rgba(245,158,11,.24) !important;
+}
+.btn-primary:hover { background:#FBBF24 !important; border-color:#FBBF24 !important; }
+.btn-outline { color:#2563EB !important; border-color:#93C5FD !important; background:#fff !important; }
+.hero {
+  background:radial-gradient(circle at 85% 20%,rgba(6,182,212,.15) 0,transparent 32%),linear-gradient(120deg,#F8FAFC,#EFF6FF) !important;
+}
+.hero h1, .section-heading h2, .resources-grid h2, .contact-grid h2 { color:#0F172A !important; }
+.hero h1 em { color:#2563EB !important; }
+.eyebrow, .text-link, .hero-note .check { color:#2563EB !important; }
+.eyebrow-dot { background:#06B6D4 !important; }
+.hero-card, .job-card, .feature-card, .resource-card, .class-card {
+  background:#fff !important; border-color:#E2E8F0 !important;
+  box-shadow:0 12px 30px rgba(15,23,42,.07) !important;
+}
+.visual-icon, .quick-icon, .feature-icon, .note-icon {
+  background:#EFF6FF !important; color:#2563EB !important;
+}
+.progress-track { background:#DBEAFE !important; }
+.progress-track span { background:#06B6D4 !important; }
+.live-pill, .section-pill { background:#DBEAFE !important; color:#1D4ED8 !important; }
+.filter.active, .filter:hover { background:#2563EB !important; border-color:#2563EB !important; color:#fff !important; }
+.job-card:hover { border-color:#60A5FA !important; }
+.job-card a { background:#EFF6FF !important; color:#1D4ED8 !important; }
+.job-card a:hover { background:#2563EB !important; color:#fff !important; }
+.classes-section .feature-row {
+  background:linear-gradient(135deg,#EFF6FF,#ECFEFF) !important;
+  border:1px solid #BAE6FD !important;
+  box-shadow:0 12px 30px rgba(15,23,42,.06) !important;
+}
+.classes-section .feature-row b { color:#0F172A !important; }
+.classes-section .feature-row small { color:#526078 !important; }
+.art-live { background:linear-gradient(130deg,#2563EB,#1D4ED8) !important; }
+.art-recorded { background:linear-gradient(130deg,#0891B2,#06B6D4) !important; }
+.cta-section { background:linear-gradient(120deg,#0F172A,#1D4ED8) !important; }
+.eyebrow-light { color:#FDE68A !important; }
+.contact-section { background:#F8FAFC !important; }
+.contact-detail > span { background:#EFF6FF !important; color:#2563EB !important; }
+.footer { background:#0F172A !important; }
+.brand-footer .brand-accent { color:#F59E0B !important; }
+.toast { background:#0F172A !important; }
+input:focus, select:focus, textarea:focus { border-color:#2563EB !important; box-shadow:0 0 0 3px rgba(37,99,235,.12) !important; }
