@@ -438,6 +438,7 @@ if (navLoginButton) {
     clearAuthMessage();
     setButtonLoading(googleSignInButton, true, 'Connecting to Google...');
     try {
+      sessionStorage.setItem('crackmode_open_dashboard_after_oauth', '1');
       const redirectTo = new URL('./index.html', window.location.href).href;
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -447,6 +448,7 @@ if (navLoginButton) {
       if (!data?.url) throw new Error('Google sign-in did not return a redirect URL. Check Google provider settings in Supabase.');
       window.location.assign(data.url);
     } catch (error) {
+      sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
       console.error('Google sign-in start failed:', error);
       showAuthMessage(error?.message || 'Google sign-in could not start. Check your connection and Supabase Google provider settings.');
       setButtonLoading(googleSignInButton, false);
@@ -2154,9 +2156,11 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       }
 
       if (session) {
-        const oauthCallback = new URLSearchParams(window.location.search).has('code') ||
+        const oauthCallback = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1' ||
+          new URLSearchParams(window.location.search).has('code') ||
           /(?:^|[&#])access_token=/.test(window.location.hash);
         if (event === 'SIGNED_IN' && oauthCallback) {
+          sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
           openStudentDashboard(session);
         } else {
           showDashboard(session);
