@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" role="img" aria-labelledby="title desc">
+<title id="title">CrackMode Exam Prep and Reading</title><desc id="desc">An open book with a graduation cap and lightning bolt, above the CrackMode wordmark.</desc>
+<defs><linearGradient id="bookBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#173B9B"/></linearGradient><linearGradient id="bookWarm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F59E0B"/><stop offset="1" stop-color="#EF4444"/></linearGradient><linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#2563EB"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>
+<g transform="translate(120 18)">
+<path d="M38 118 Q112 92 203 150 L203 354 Q118 308 38 335Z" fill="url(#bookBlue)"/>
+<path d="M203 150 Q292 92 382 118 L382 335 Q294 308 203 354Z" fill="url(#bookWarm)"/>
+<path d="M203 150 L203 354" fill="none" stroke="#fff" stroke-width="9"/>
+<path d="M38 118 L38 335 Q116 316 203 354 Q292 316 382 335 L382 118" fill="none" stroke="#fff" stroke-width="8"/>
+<path d="M70 38 L197 0 L319 43 L192 88Z" fill="url(#cap)"/>
+<path d="M102 63 L102 130 L126 116 L151 134 L151 79" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<path d="M200 88 L106 225 L192 225 L150 370 L305 185 L220 185 L263 104" fill="none" stroke="#fff" stroke-width="18" stroke-linejoin="miter"/>
+<path d="M200 88 L106 225 L192 225 L150 370 L305 185 L220 185 L263 104" fill="none" stroke="#F59E0B" stroke-width="5" stroke-linejoin="miter"/>
+<path d="M330 35 l10 -24 10 24 24 10 -24 10 -10 24 -10 -24 -24 -10Z" fill="#F59E0B"/>
+<path d="M300 65 l8 -18 8 18 18 8 -18 8 -8 18 -8 -18 -18 -8Z" fill="#F59E0B"/>
+</g>
+<text x="380" y="468" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="93" font-weight="800" letter-spacing="-4" fill="#0F172A">crack<tspan fill="#F59E0B">mode</tspan></text>
+<circle cx="548" cy="434" r="22" fill="#F59E0B"/><path d="M555 411 L536 439 H549 L541 458 L564 430 H551Z" fill="#fff"/>
+<text x="380" y="520" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="29" letter-spacing="3" fill="#0F172A">EXAM PREP &amp; READING</text>
+</svg>
