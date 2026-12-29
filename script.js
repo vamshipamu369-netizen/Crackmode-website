@@ -2166,7 +2166,10 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
           showDashboard(session);
         }
         refreshJobAdmin(session);
-      } else {
+      } else if (event === 'SIGNED_OUT') {
+        // Only an explicit sign-out should clear an already-open dashboard.
+        // INITIAL_SESSION can arrive without a session during OAuth/session
+        // restoration; hiding the dashboard for that event causes a login bounce.
         hideDashboard();
         refreshJobAdmin(null);
       }
