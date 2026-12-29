@@ -1047,7 +1047,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=public-home-persistent-auth-20261229i"></script>
+  <script type="module" src="./script.js?v=dashboard-overlay-fix-20261229j"></script>
   <script>
     (() => {
       // Recovery UI: do not leave visitors on the logo if the app module or
@@ -1124,6 +1124,10 @@
       const loginModal = document.getElementById('loginModal');
       if (studentLoginButton && loginModal) {
         studentLoginButton.addEventListener('click', () => {
+          // The main app handler owns authenticated dashboard navigation.
+          // Do not place the login modal over the dashboard for signed-in users.
+          if (studentLoginButton.textContent.trim() === 'My Dashboard') return;
+
           loginModal.classList.add('active');
           loginModal.style.display = 'flex';
           document.body.style.overflow = 'hidden';
