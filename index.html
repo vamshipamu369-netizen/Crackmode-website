@@ -1047,7 +1047,7 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=dashboard-inline-render-20261229g"></script>
+  <script type="module" src="./script.js?v=dashboard-auth-mint-repair-20261229h"></script>
   <script>
     (() => {
       // Recovery UI: do not leave visitors on the logo if the app module or
@@ -1149,7 +1149,7 @@
           const { supabase } = await import('./supabase-config.js');
           // Return directly to the dashboard so Supabase can restore the OAuth
           // session on the page that owns the authenticated student experience.
-          const redirectTo = new URL('./dashboard.html', window.location.href).href;
+          const redirectTo = new URL('./index.html', window.location.href).href;
           const { data, error } = await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
