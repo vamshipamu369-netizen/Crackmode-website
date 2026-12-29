@@ -505,7 +505,7 @@ if (navLoginButton) {
       currentSession = saved.session;
       document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
       if (authWelcomeScreen) authWelcomeScreen.hidden = true;
-      showDashboard(saved.session);
+      openStudentDashboard(saved.session);
       closeModal(loginModal);
       loginForm?.reset();
       showAuthMessage('Email verified. Your dashboard is ready.', true);
@@ -600,7 +600,7 @@ if (navLoginButton) {
         pendingVerificationEmail = email;
 
         if (data.session) {
-          showDashboard(data.session);
+          openStudentDashboard(data.session);
           closeModal(loginModal);
 
           registerForm.reset();
@@ -691,7 +691,7 @@ if (loginForm) {
       // them to the currently empty dashboard.html placeholder.
       document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
       if (authWelcomeScreen) authWelcomeScreen.hidden = true;
-      showDashboard(data.session);
+      openStudentDashboard(data.session);
 
       // Update navigation button
       const navLoginButton = document.querySelector(
@@ -1233,6 +1233,10 @@ if (loginForm) {
      CREATE DASHBOARD
   ======================================= */
 
+  // Tracks an intentional dashboard visit separately from Supabase session restoration.
+  // Auth state refreshes must not hide a dashboard the student has opened.
+  let dashboardManuallyOpened = false;
+
   const dashboard = document.createElement('section');
 
   dashboard.id = 'crackmodeDashboard';
@@ -1589,7 +1593,7 @@ function showDashboard(session) {
 
   const email = user.email || '';
 
-  dashboard.style.display = (document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) ? 'block' : 'none';
+  dashboard.style.display = (dashboardManuallyOpened || document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page')) ? 'block' : 'none';
 
   const dateOfBirth = user.user_metadata?.date_of_birth || '';
   const profileName = $('#dashboardStudentName');
@@ -1956,7 +1960,8 @@ function openStudentDashboard(session) {
   }
 
   // The real student dashboard is rendered dynamically on index.html.
-  // dashboard.html is only a placeholder, so never redirect there.
+  // Keep it visible across later Supabase auth-state refresh events.
+  dashboardManuallyOpened = true;
   showDashboard(session);
   dashboard.style.display = 'block';
   if (mainElement) mainElement.style.display = 'none';
@@ -2043,6 +2048,7 @@ $('#dashboardProfileForm')?.addEventListener('submit', async event => {
 ======================================= */
 
 function hideDashboard() {
+  dashboardManuallyOpened = false;
   currentSession = null;
   adminLoadedUserId = '';
 
@@ -2148,7 +2154,13 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       }
 
       if (session) {
-        showDashboard(session);
+        const oauthCallback = new URLSearchParams(window.location.search).has('code') ||
+          /(?:^|[&#])access_token=/.test(window.location.hash);
+        if (event === 'SIGNED_IN' && oauthCallback) {
+          openStudentDashboard(session);
+        } else {
+          showDashboard(session);
+        }
         refreshJobAdmin(session);
       } else {
         hideDashboard();
