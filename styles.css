@@ -3099,3 +3099,120 @@ input:focus, select:focus, textarea:focus { border-color:#2563EB !important; out
  #mainNav>a { color:#fff !important; }
  #mainNav>a:hover { color:#FDE68A !important; }
 }
+
+
+/* CRACKMODE MINT LEMON THEME: bright, soft and readable */
+:root {
+  color-scheme: light;
+  --ink:#1f2937 !important;
+  --muted:#64748b !important;
+  --navy:#163b32 !important;
+  --blue:#059669 !important;
+  --blue2:#047857 !important;
+  --pale:#f0fdf4 !important;
+  --line:#d1fae5 !important;
+  --green:#10b981 !important;
+  --purple:#65a30d !important;
+  --accent:#eab308 !important;
+  --coral:#f59e0b !important;
+  --cyan:#34d399 !important;
+  --white:#ffffff !important;
+  --shadow:0 12px 32px rgba(22,101,52,.09) !important;
+}
+html,body { background:#f7fff9 !important; color:#1f2937 !important; color-scheme:light !important; }
+.topbar { background:#163b32 !important; color:#ecfdf5 !important; }
+.site-header { background:rgba(236,253,245,.97) !important; border-bottom:1px solid #a7f3d0 !important; box-shadow:0 8px 24px rgba(16,185,129,.10) !important; }
+.site-header .brand,.site-header .brand-accent,#mainNav>a { color:#164e3b !important; }
+.site-header #mainNav>a:hover { color:#65a30d !important; }
+.site-header .brand small { color:#527568 !important; }
+.site-header .nav-login { background:#fde68a !important; border-color:#facc15 !important; color:#365314 !important; }
+.menu-toggle { background:#d1fae5 !important; color:#14532d !important; }
+#mainNav { background:#ecfdf5 !important; }
+.hero { background:radial-gradient(ellipse at 82% 16%,rgba(253,230,138,.62),transparent 33%),radial-gradient(ellipse at 10% 85%,rgba(167,243,208,.72),transparent 36%),linear-gradient(135deg,#f0fdf4,#fffbeb 58%,#ecfdf5) !important; }
+.hero:after { opacity:0 !important; }
+.hero h1,.section-heading h2,.resources-grid h2,.contact-grid h2,.apply-copy h2,
+.hero-card h3,.job-card h3,.class-card h3,.quick-grid b,.quick-grid h3,
+.beginner-stage-card h3,.beginner-syllabus-grid h2 { color:#1f2937 !important; }
+.hero h1 em,.resources-grid h2 em,.apply-copy h2 em { color:#059669 !important; }
+.eyebrow,.text-link,.resource-no,.resource-arrow,.job-card .job-org { color:#047857 !important; }
+.eyebrow-dot { background:#eab308 !important; box-shadow:0 0 12px rgba(234,179,8,.35) !important; }
+.hero-lead,.hero-note,.section-heading p,.job-card p,.class-card p { color:#52665b !important; }
+.hero-card,.floating-note,.quick-grid>div,.job-card,.class-card,.feature-row,
+.contact-form,.apply-form,.dashboard-card,.dashboard-panel,.dashboard-widget,
+.job-admin-panel,.beginner-stage-card,.beginner-syllabus-grid article,
+.beginner-result,.home-level-list .dashboard-level-item {
+  background:#fff !important; color:#1f2937 !important; border:1px solid #d1fae5 !important;
+  box-shadow:0 12px 30px rgba(22,101,52,.07) !important;
+}
+.hero-card { border-radius:26px !important; }
+.visual-icon { background:linear-gradient(135deg,#10b981,#a3e635) !important; color:#164e3b !important; }
+.visual-orbit { border-color:rgba(5,150,105,.18) !important; }
+.hero-spark { color:#eab308 !important; }
+.live-pill { background:#ecfccb !important; color:#3f6212 !important; }
+.progress-track { background:#d1fae5 !important; }
+.progress-track span { background:linear-gradient(90deg,#34d399,#a3e635) !important; }
+.quick-icon,.feature-icon,.note-icon,.beginner-stage-icon {
+  background:#d1fae5 !important; color:#047857 !important; border-color:#a7f3d0 !important;
+}
+.note-purple { background:#fef9c3 !important; color:#a16207 !important; }
+.section,.quick-strip,.classes-section,.contact-section,.resources-section,.home-learning-section,
+.beginner-subject-section { background:#f7fff9 !important; color:#1f2937 !important; }
+.classes-section,.contact-section { background:linear-gradient(180deg,#f0fdf4,#fffbeb) !important; }
+.quick-grid>div:hover { background:#f0fdf4 !important; }
+.filter { background:#fff !important; color:#36534a !important; border-color:#bbf7d0 !important; }
+.filter.active,.filter:hover,.tab-button.active { background:#059669 !important; color:#fff !important; border-color:#059669 !important; }
+.job-card:hover,.class-card:hover { border-color:#86efac !important; box-shadow:0 18px 40px rgba(22,101,52,.12) !important; }
+.job-card a,.small-link,.class-bottom .small-link { background:#ecfdf5 !important; color:#047857 !important; }
+.job-card a:hover,.small-link:hover,.class-bottom .small-link:hover { background:#059669 !important; color:#fff !important; }
+.section-pill { background:#fef9c3 !important; color:#854d0e !important; }
+.notice-box { background:#fffbeb !important; border-color:#fde68a !important; color:#713f12 !important; }
+.notice-symbol { background:#fef3c7 !important; color:#a16207 !important; }
+.art-live { background:linear-gradient(130deg,#059669,#34d399) !important; }
+.art-recorded { background:linear-gradient(130deg,#65a30d,#a3e635) !important; }
+.art-big span { color:#fef08a !important; }
+.apply-section { background:linear-gradient(135deg,#ecfdf5,#fffbeb) !important; }
+.apply-form input,.apply-form select,.apply-form textarea,
+body input,body select,body textarea,.modal input,.modal select,.modal textarea {
+  background:#fff !important; color:#1f2937 !important; -webkit-text-fill-color:#1f2937 !important;
+  border-color:#bbf7d0 !important; color-scheme:light !important;
+}
+body input::placeholder,body textarea::placeholder { color:#94a3b8 !important; -webkit-text-fill-color:#94a3b8 !important; }
+body input:focus,body select:focus,body textarea:focus {
+  border-color:#10b981 !important; outline:3px solid rgba(16,185,129,.13) !important;
+  box-shadow:0 0 0 3px rgba(16,185,129,.08) !important;
+}
+.btn-primary,.hero-actions .btn-primary,.apply-form .btn-primary,.dashboard-button.primary,
+button.primary,.auth-welcome-primary {
+  background:linear-gradient(115deg,#fde68a,#facc15) !important; color:#365314 !important;
+  border-color:#eab308 !important; box-shadow:0 8px 20px rgba(234,179,8,.20) !important;
+}
+.btn-primary:hover { background:#facc15 !important; color:#365314 !important; }
+.btn-outline,.btn-white,.btn-light { background:#fff !important; color:#047857 !important; border-color:#86efac !important; }
+.cta-section { background:radial-gradient(circle at 85% 10%,rgba(190,242,100,.25),transparent 30%),linear-gradient(120deg,#14532d,#047857) !important; }
+.cta-section h2,.cta-section p { color:#fff !important; }
+.eyebrow-light { color:#fef08a !important; }
+.footer { background:#163b32 !important; color:#ecfdf5 !important; }
+.footer h2,.footer h3,.footer p,.footer a,.footer-bottom,.footer-links a { color:#d1fae5 !important; }
+.brand-footer .brand-accent,.footer-links a:hover { color:#fde68a !important; }
+.toast { background:#14532d !important; color:#fff !important; }
+.modal { background:#fff !important; color:#1f2937 !important; border:1px solid #bbf7d0 !important; }
+.modal h2,.modal label,.contact-form label,.contact-grid label { color:#1f2937 !important; }
+.beginner-stage-card.is-current { background:#ecfdf5 !important; border-color:#10b981 !important; }
+.beginner-stage-card.is-passed { background:#f0fdf4 !important; border-color:#86efac !important; }
+.beginner-stage-card.is-locked { background:#f8fafc !important; }
+.beginner-test-summary>* { background:#ecfccb !important; color:#365314 !important; }
+.beginner-complete-note { background:#ecfdf5 !important; color:#065f46 !important; }
+.beginner-result-score { color:#059669 !important; }
+.job-admin-panel { background:#fff !important; color:#1f2937 !important; border-color:#bbf7d0 !important; }
+.job-admin-panel h2,.job-admin-panel label { color:#1f2937 !important; }
+.job-admin-list-row { background:#f0fdf4 !important; color:#1f2937 !important; border-color:#d1fae5 !important; }
+#authWelcomeScreen { background:radial-gradient(ellipse at 85% 12%,rgba(253,230,138,.5),transparent 34%),linear-gradient(135deg,#f0fdf4,#fffbeb) !important; }
+#authWelcomeScreen .auth-welcome-card { background:rgba(255,255,255,.96) !important; color:#1f2937 !important; border:1px solid #bbf7d0 !important; box-shadow:0 24px 64px rgba(22,101,52,.12) !important; }
+#authWelcomeScreen .auth-welcome-quote { color:#1f2937 !important; -webkit-text-fill-color:#1f2937 !important; }
+#authWelcomeScreen .auth-welcome-actions button { background:linear-gradient(115deg,#fde68a,#facc15) !important; color:#365314 !important; border-color:#eab308 !important; }
+#authWelcomeScreen .auth-welcome-secondary { background:#fff !important; color:#047857 !important; border-color:#86efac !important; }
+@media(max-width:768px) {
+  #mainNav { background:#ecfdf5 !important; border-color:#a7f3d0 !important; box-shadow:0 18px 30px rgba(22,101,52,.13) !important; }
+  #mainNav>a { color:#164e3b !important; }
+  #mainNav>a:hover { color:#65a30d !important; }
+}
