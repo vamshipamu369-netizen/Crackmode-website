@@ -3002,3 +3002,100 @@ body { background:#F8FAFC !important; color:#0F172A !important; }
 .brand-footer .brand-accent { color:#F59E0B !important; }
 .toast { background:#0F172A !important; }
 input:focus, select:focus, textarea:focus { border-color:#2563EB !important; box-shadow:0 0 0 3px rgba(37,99,235,.12) !important; }
+
+
+/* COMPLETE LIGHT ASPIRANT THEME OVERRIDE
+   This intentionally comes last to replace older legacy purple/dark theme blocks. */
+:root {
+ --ink:#0F172A !important; --muted:#526078 !important; --navy:#0F172A !important;
+ --blue:#2563EB !important; --blue2:#1D4ED8 !important; --pale:#F8FAFC !important;
+ --line:#E2E8F0 !important; --green:#06B6D4 !important; --purple:#EF4444 !important;
+ --accent:#F59E0B !important; --coral:#EF4444 !important; --cyan:#06B6D4 !important;
+ --white:#fff !important; --shadow:0 12px 35px rgba(15,23,42,.09) !important;
+}
+html, body { background:#F8FAFC !important; color:#0F172A !important; }
+.topbar { background:#0F172A !important; color:#F8FAFC !important; }
+.site-header { background:#2563EB !important; border-bottom:1px solid #1D4ED8 !important; box-shadow:0 8px 24px rgba(37,99,235,.16) !important; }
+.site-header .brand, .site-header .brand-accent, #mainNav>a, #mainNav>a:hover { color:#fff !important; }
+.site-header #mainNav>a:hover { color:#FDE68A !important; }
+#mainNav { background:#2563EB !important; }
+#mainNav .nav-login, .site-header .nav-login { background:#F59E0B !important; color:#0F172A !important; border-color:#F59E0B !important; }
+.menu-toggle { background:#fff !important; color:#0F172A !important; }
+.hero { background:radial-gradient(ellipse at 78% 18%,rgba(6,182,212,.15),transparent 34%),linear-gradient(135deg,#F8FAFC,#EFF6FF) !important; }
+.hero:after { opacity:0 !important; }
+.hero h1, .hero h1 em, .resources-grid h2, .resources-grid h2 em { color:#0F172A !important; }
+.hero h1 em, .resources-grid h2 em { color:#2563EB !important; }
+.hero-lead, .hero-note { color:#526078 !important; }
+.eyebrow, .apply-copy h2 em { color:#2563EB !important; }
+.eyebrow-dot { background:#06B6D4 !important; box-shadow:none !important; }
+.hero-card, .floating-note, .quick-grid>div, .job-card, .class-card, .notice-box,
+.apply-form, .home-level-list .dashboard-level-item, .beginner-stage-card,
+.beginner-syllabus-grid article, .beginner-result, .job-empty-state {
+ background:#fff !important; color:#0F172A !important; border:1px solid #E2E8F0 !important;
+ box-shadow:0 10px 28px rgba(15,23,42,.07) !important;
+}
+.hero-card p, .mini-label, .progress-label, .floating-note, .quick-grid p, .quick-grid small,
+.job-card p, .class-card p, .job-card small, .class-card small,
+.section-heading p, .beginner-stage-card p, .beginner-syllabus-grid ul { color:#526078 !important; }
+.live-pill { background:#ECFEFF !important; color:#0E7490 !important; }
+.visual-icon { background:linear-gradient(135deg,#2563EB,#06B6D4) !important; color:#fff !important; }
+.progress-track { background:#DBEAFE !important; }
+.progress-track span { background:#06B6D4 !important; }
+.quick-icon, .feature-icon, .note-icon { background:#EFF6FF !important; color:#2563EB !important; border-color:#DBEAFE !important; }
+.quick-grid strong, .quick-grid h3, .job-card h3, .class-card h3, .job-card strong, .class-card strong { color:#0F172A !important; }
+.quick-grid>div:hover { background:#EFF6FF !important; }
+.section, .quick-strip, .classes-section, .contact-section, .resources-section,
+.home-learning-section, .beginner-subject-section {
+ background:#F8FAFC !important; color:#0F172A !important;
+}
+.section-heading h2, .contact-grid h2, .apply-copy h2, .beginner-syllabus-grid h2,
+.beginner-stage-card h3 { color:#0F172A !important; }
+.filter { background:#fff !important; color:#334155 !important; border-color:#CBD5E1 !important; }
+.filter.active, .filter:hover { background:#2563EB !important; color:#fff !important; border-color:#2563EB !important; }
+.job-card:hover, .class-card:hover { border-color:#93C5FD !important; }
+.job-card a, .small-link { background:#EFF6FF !important; color:#1D4ED8 !important; }
+.job-card a:hover, .small-link:hover { background:#2563EB !important; color:#fff !important; }
+.classes-section .feature-row, .feature-row {
+ background:linear-gradient(135deg,#EFF6FF,#ECFEFF) !important; color:#0F172A !important;
+ border:1px solid #BAE6FD !important; box-shadow:0 10px 28px rgba(15,23,42,.06) !important;
+}
+.feature-row p, .feature-row small, .classes-section .feature-row small { color:#526078 !important; }
+.apply-section { background:linear-gradient(135deg,#EFF6FF,#FFF7ED) !important; color:#0F172A !important; }
+.apply-points, .apply-disclaimer { color:#526078 !important; }
+.apply-form h3, .apply-form label { color:#0F172A !important; }
+.apply-form input, .apply-form select, .apply-form textarea,
+input, select, textarea { background:#fff !important; color:#0F172A !important; border-color:#CBD5E1 !important; }
+.apply-form input:focus, .apply-form select:focus, .apply-form textarea:focus,
+input:focus, select:focus, textarea:focus { border-color:#2563EB !important; outline-color:rgba(37,99,235,.15) !important; }
+.btn-primary, .hero-actions .btn-primary, .apply-form .btn-primary {
+ background:#F59E0B !important; color:#0F172A !important; border-color:#F59E0B !important;
+ box-shadow:0 8px 20px rgba(245,158,11,.22) !important;
+}
+.btn-primary:hover { background:#FBBF24 !important; }
+.btn-light, .btn-white { background:#fff !important; color:#1D4ED8 !important; border-color:#CBD5E1 !important; }
+.btn-outline { background:#fff !important; color:#2563EB !important; border-color:#93C5FD !important; }
+.cta-section { background:linear-gradient(120deg,#0F172A,#1D4ED8) !important; color:#fff !important; }
+.cta-section h2, .cta-section p { color:#fff !important; }
+.eyebrow-light { color:#FDE68A !important; }
+.contact-grid, .contact-grid p, .contact-grid label { color:#0F172A !important; }
+.contact-detail>span { background:#EFF6FF !important; color:#2563EB !important; }
+.footer { background:#0F172A !important; color:#E2E8F0 !important; border-color:rgba(255,255,255,.12) !important; }
+.footer-top>p, .footer-links, .footer-bottom { color:#CBD5E1 !important; }
+.brand-footer .brand-accent { color:#F59E0B !important; }
+.toast { background:#0F172A !important; color:#fff !important; }
+.beginner-stage-card.is-current { background:#EFF6FF !important; border-color:#2563EB !important; }
+.beginner-stage-card.is-passed { background:#ECFEFF !important; border-color:#06B6D4 !important; }
+.beginner-stage-card.is-locked { background:#F1F5F9 !important; }
+.beginner-stage-icon, .beginner-test-summary>* { background:#EFF6FF !important; color:#1D4ED8 !important; }
+.beginner-complete-note { background:#ECFEFF !important; color:#0E7490 !important; }
+.beginner-result-score { color:#2563EB !important; }
+.home-level-list .dashboard-level-item { color:#0F172A !important; }
+#authWelcomeScreen { background:#F8FAFC !important; color:#0F172A !important; }
+#authWelcomeScreen .auth-welcome-brand, #authWelcomeScreen .auth-welcome-actions { color:#0F172A !important; }
+#authWelcomeScreen .auth-welcome-actions button { background:#F59E0B !important; color:#0F172A !important; border-color:#F59E0B !important; }
+.modal { background:#fff !important; color:#0F172A !important; }
+@media(max-width:768px) {
+ #mainNav { background:#2563EB !important; border:1px solid #1D4ED8 !important; box-shadow:0 18px 30px rgba(15,23,42,.18) !important; }
+ #mainNav>a { color:#fff !important; }
+ #mainNav>a:hover { color:#FDE68A !important; }
+}
