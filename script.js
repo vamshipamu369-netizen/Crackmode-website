@@ -438,7 +438,7 @@ if (navLoginButton) {
     clearAuthMessage();
     setButtonLoading(googleSignInButton, true, 'Connecting to Google...');
     try {
-      const redirectTo = new URL('./dashboard.html', window.location.href).href;
+      const redirectTo = new URL('./index.html', window.location.href).href;
       const { data, error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: { redirectTo, skipBrowserRedirect: false }
@@ -503,8 +503,12 @@ if (navLoginButton) {
       if (saveError) throw saveError;
       if (!saved?.session) throw new Error('Your login session could not be saved. Please try again.');
       currentSession = saved.session;
-      showAuthMessage('Email verified. Opening your dashboard...', true);
-      window.location.replace(new URL('./dashboard.html', window.location.href).href);
+      document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
+      if (authWelcomeScreen) authWelcomeScreen.hidden = true;
+      showDashboard(saved.session);
+      closeModal(loginModal);
+      loginForm?.reset();
+      showAuthMessage('Email verified. Your dashboard is ready.', true);
     } catch (error) {
       console.error('Email OTP authentication error:', error);
       showAuthMessage(error?.message || 'Email verification failed. Please try again.');
@@ -1150,6 +1154,77 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-answer{color:#eee8ff}
     #crackmodeDashboard .dashboard-answer input{accent-color:#d6ff57}
     @media(max-width:600px){#crackmodeDashboard .dashboard-list-item{align-items:flex-start;flex-direction:column}#crackmodeDashboard .dashboard-profile-actions{align-items:stretch;flex-direction:column}#crackmodeDashboard .dashboard-profile-actions>*{width:100%}}
+
+    /* CRACKMODE STUDENT DASHBOARD: refined mint + lemon theme */
+    #crackmodeDashboard {
+      background: radial-gradient(circle at 8% 0%, rgba(167,243,208,.42), transparent 34%), linear-gradient(145deg,#f0fdf4,#fbfff5 58%,#fffdf0) !important;
+      color: #1f2937 !important;
+    }
+    #crackmodeDashboard .dashboard-heading {
+      color: #1f2937 !important;
+      background: linear-gradient(120deg,#a7f3d0,#d1fae5 58%,#fde68a) !important;
+      border: 1px solid rgba(31,41,55,.08) !important;
+      box-shadow: 0 14px 32px rgba(52,101,76,.12) !important;
+    }
+    #crackmodeDashboard .dashboard-heading .dashboard-eyebrow,
+    #crackmodeDashboard .dashboard-eyebrow { color: #287653 !important; }
+    #crackmodeDashboard .dashboard-heading > p:last-child { color: #365448 !important; }
+    #crackmodeDashboard .dashboard-card {
+      background: rgba(255,255,255,.94) !important;
+      color: #1f2937 !important;
+      border: 1px solid rgba(52,101,76,.14) !important;
+      box-shadow: 0 10px 28px rgba(31,41,55,.07) !important;
+    }
+    #crackmodeDashboard .dashboard-card h2,
+    #crackmodeDashboard .dashboard-card h3 { color: #1f2937 !important; }
+    #crackmodeDashboard .dashboard-card p,
+    #crackmodeDashboard .dashboard-empty { color: #53645a !important; }
+    #crackmodeDashboard .dashboard-profile-grid p,
+    #crackmodeDashboard .dashboard-profile-form,
+    #crackmodeDashboard .dashboard-avatar-form,
+    #crackmodeDashboard .dashboard-list-item,
+    #crackmodeDashboard .dashboard-mini-card,
+    #crackmodeDashboard .dashboard-progress-summary,
+    #crackmodeDashboard .dashboard-assessment {
+      background: #f5fff8 !important;
+      color: #1f2937 !important;
+      border: 1px solid #d5f2df !important;
+    }
+    #crackmodeDashboard .dashboard-profile-grid span,
+    #crackmodeDashboard .dashboard-profile-grid strong,
+    #crackmodeDashboard .dashboard-list-item strong,
+    #crackmodeDashboard .dashboard-mini-card h3,
+    #crackmodeDashboard .dashboard-assessment-heading,
+    #crackmodeDashboard .dashboard-question legend { color: #1f2937 !important; }
+    #crackmodeDashboard .dashboard-profile-grid span,
+    #crackmodeDashboard .dashboard-list-item small,
+    #crackmodeDashboard .dashboard-meta,
+    #crackmodeDashboard .dashboard-assessment-heading p,
+    #crackmodeDashboard .dashboard-assessment-status { color: #64756a !important; }
+    #crackmodeDashboard .dashboard-button {
+      color: #1f2937 !important;
+      background: linear-gradient(120deg,#a7f3d0,#fde68a) !important;
+      border: 1px solid rgba(31,41,55,.08) !important;
+      box-shadow: 0 4px 12px rgba(52,101,76,.10);
+    }
+    #crackmodeDashboard .dashboard-button:hover { filter: brightness(.97); }
+    #crackmodeDashboard .dashboard-content-link,
+    #crackmodeDashboard .dashboard-resource-link { color: #24734f !important; }
+    #crackmodeDashboard .dashboard-progress-summary strong { color: #24734f !important; }
+    #crackmodeDashboard .dashboard-progress-summary span,
+    #crackmodeDashboard .dashboard-answer { color: #34483b !important; }
+    #crackmodeDashboard .dashboard-answer input { accent-color: #2f9b68 !important; }
+    #crackmodeDashboard .dashboard-question { border-color: #d5f2df !important; background: #fff !important; }
+    #crackmodeDashboard .dashboard-level-item.level-beginner,
+    #crackmodeDashboard .dashboard-level-item.level-intermediate,
+    #crackmodeDashboard .dashboard-level-item.level-advanced,
+    #crackmodeDashboard .dashboard-level-item.level-expert {
+      background: linear-gradient(120deg,#f3fff7,#fffbea) !important;
+      border-color: #cdebd8 !important;
+    }
+    #crackmodeDashboard .dashboard-level-item h3,
+    #crackmodeDashboard .dashboard-level-score { color: #1f2937 !important; }
+    #crackmodeDashboard .dashboard-level-item p { color: #596b60 !important; }
   `;
 
   document.head.appendChild(dashboardStyles);
@@ -2070,14 +2145,6 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (session) {
         showDashboard(session);
         refreshJobAdmin(session);
-        // Route on the actual Supabase sign-in event as well as during
-        // initial session restoration. This covers delayed OAuth callbacks.
-        if (event === 'SIGNED_IN' &&
-            sessionStorage.getItem('crackmode_google_login_pending') === '1') {
-          sessionStorage.removeItem('crackmode_google_login_pending');
-          window.location.replace(new URL('./dashboard.html', window.location.href).href);
-          return;
-        }
       } else {
         hideDashboard();
         refreshJobAdmin(null);
@@ -2096,13 +2163,6 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
     if (data.session) {
       showDashboard(data.session);
-      // Google OAuth returns to the configured site root. Once Supabase has
-      // exchanged the callback and restored the session, open the dashboard.
-      if (sessionStorage.getItem('crackmode_google_login_pending') === '1') {
-        sessionStorage.removeItem('crackmode_google_login_pending');
-        window.location.replace(new URL('./dashboard.html', window.location.href).href);
-        return;
-      }
     } else {
       hideDashboard();
       if (!document.body.classList.contains("dashboard-page") && !document.body.classList.contains("beginner-page") && !document.body.classList.contains("beginner-test-page") && !document.body.classList.contains("beginner-syllabus-page")) await loadDashboardLevels(null);
