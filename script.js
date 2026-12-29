@@ -2183,7 +2183,15 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     if (error) throw error;
 
     if (data.session) {
-      showDashboard(data.session);
+      // Supabase may finish OAuth URL processing before the auth-state listener
+      // is attached. Consume the intent here as a second, reliable callback path.
+      const shouldOpenDashboard = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1';
+      if (shouldOpenDashboard) {
+        sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
+        openStudentDashboard(data.session);
+      } else {
+        showDashboard(data.session);
+      }
     } else {
       hideDashboard();
       if (!document.body.classList.contains("dashboard-page") && !document.body.classList.contains("beginner-page") && !document.body.classList.contains("beginner-test-page") && !document.body.classList.contains("beginner-syllabus-page")) await loadDashboardLevels(null);
@@ -2687,7 +2695,13 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   }
 
   if (currentSession?.user) {
-    showDashboard(currentSession);
+    const oauthDashboardPending = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1';
+    if (oauthDashboardPending) {
+      sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
+      openStudentDashboard(currentSession);
+    } else {
+      showDashboard(currentSession);
+    }
   } else {
     hideDashboard();
   }
