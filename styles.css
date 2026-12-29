@@ -2901,3 +2901,50 @@ textarea:focus {
 .brand-footer .brand-accent { color: #F59E0B; }
 .footer { background: #0F172A; }
 .toast { background: #0F172A; }
+
+
+/* CRACKMODE CUSTOM LOGO ASSET */
+.brand-image {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: 205px;
+  max-width: 42vw;
+}
+.brand-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 66px;
+  object-fit: contain;
+}
+.site-header .brand-image { filter: none; }
+.site-header .brand-logo-img { max-height: 62px; }
+.brand-footer.brand-image { width: 190px; }
+.brand-footer .brand-logo-img { max-height: 70px; }
+#authWelcomeScreen .auth-welcome-brand.auth-welcome-logo {
+  display: flex !important;
+  width: min(390px, 82vw) !important;
+  max-width: 82vw !important;
+  margin: 0 auto 28px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#authWelcomeScreen .auth-welcome-logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 290px;
+  object-fit: contain;
+}
+@media (max-width: 650px) {
+  .brand-image { width: 165px; max-width: 48vw; }
+  .site-header .brand-logo-img { max-height: 52px; }
+  .brand-footer.brand-image { width: 175px; }
+  #authWelcomeScreen .auth-welcome-brand.auth-welcome-logo {
+    width: min(320px, 84vw) !important;
+  }
+}
