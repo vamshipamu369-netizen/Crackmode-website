@@ -2142,6 +2142,11 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
         return;
       }
 
+      const authNavButton = document.querySelector('#mainNav button.nav-login');
+      if (authNavButton) {
+        authNavButton.textContent = session?.user ? 'My Dashboard' : 'Student Login';
+      }
+
       if (session) {
         showDashboard(session);
         refreshJobAdmin(session);
@@ -2653,31 +2658,22 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   if (latestAuthError) console.error('Final session check failed:', latestAuthError);
   currentSession = latestAuth?.session || currentSession || null;
 
-  if (!currentSession?.user) {
-    document.body.classList.add('crackmode-auth-required');
-    document.body.classList.remove('crackmode-auth-checking');
-    if (authWelcomeScreen) authWelcomeScreen.hidden = false;
-    playWelcomeSequence();
-    if (loginModal) loginModal.dataset.loginRequired = 'true';
-  } else {
-    document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
-    if (authWelcomeScreen) authWelcomeScreen.hidden = true;
-    if (loginModal) loginModal.dataset.loginRequired = 'false';
-    showDashboard(currentSession);
+  // Public homepage behaviour: authentication is optional for browsing.
+  // Supabase keeps a valid session between visits, but restoring it must never
+  // force-open the private dashboard or block the public homepage.
+  document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
+  if (authWelcomeScreen) authWelcomeScreen.hidden = true;
+  if (loginModal) loginModal.dataset.loginRequired = 'false';
+
+  const authNavButton = document.querySelector('#mainNav button.nav-login');
+  if (authNavButton) {
+    authNavButton.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
   }
 
-  // Prevent dismissing the required login form via backdrop or Escape.
-  loginModal?.addEventListener('click', event => {
-    if (loginModal.dataset.loginRequired === 'true' && event.target === loginModal) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-  }, true);
-  document.addEventListener('keydown', event => {
-    if (loginModal?.dataset.loginRequired === 'true' && event.key === 'Escape') {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
-  }, true);
+  if (currentSession?.user) {
+    showDashboard(currentSession);
+  } else {
+    hideDashboard();
+  }
 
 });
