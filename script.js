@@ -298,7 +298,7 @@ if (navLoginButton) {
 
       if (session && session.user) {
         currentSession = session;
-        window.location.href = './dashboard.html';
+        openStudentDashboard(session);
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
 
@@ -597,7 +597,6 @@ if (navLoginButton) {
 
         if (data.session) {
           showDashboard(data.session);
-          window.location.href = './dashboard.html';
           closeModal(loginModal);
 
           registerForm.reset();
@@ -1881,7 +1880,25 @@ function openStudentDashboard(session) {
     return;
   }
 
-  window.location.href = './dashboard.html';
+  // The real student dashboard is rendered dynamically on index.html.
+  // dashboard.html is only a placeholder, so never redirect there.
+  showDashboard(session);
+  dashboard.style.display = 'block';
+  if (mainElement) mainElement.style.display = 'none';
+
+  const topbar = document.querySelector('.topbar');
+  const footer = document.querySelector('.footer');
+  if (topbar) topbar.style.display = 'none';
+  if (footer) footer.style.display = 'none';
+
+  const nav = document.getElementById('mainNav');
+  const toggle = document.getElementById('menuToggle');
+  nav?.classList.remove('active');
+  toggle?.setAttribute('aria-expanded', 'false');
+  toggle?.setAttribute('aria-label', 'Open navigation');
+  if (toggle) toggle.textContent = '☰';
+
+  window.scrollTo({ top: 0, behavior: 'auto' });
 }
 
 $('#dashboardAvatarForm')?.addEventListener('submit', async event => {
