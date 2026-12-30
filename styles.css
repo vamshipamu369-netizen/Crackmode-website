@@ -3568,3 +3568,109 @@ body input:focus, body select:focus, body textarea:focus {
     border-radius: 10px !important;
   }
 }
+
+
+/* =========================================
+   COMPACT SHORTCUT HOME + FOCUSED TAB PAGES
+========================================= */
+.shortcut-home {
+  padding: 44px 0 58px;
+  min-height: calc(100vh - 150px);
+  background: #f0fdf4;
+}
+.shortcut-home-heading { margin-bottom: 26px; }
+.shortcut-home-heading h1 {
+  margin: 8px 0 5px;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(25px, 4vw, 36px);
+  line-height: 1.15;
+  color: #1f2937;
+}
+.shortcut-home-heading p { color: #526078; font-size: 14px; }
+.shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.shortcut-card {
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid #d9eee2;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(31,41,55,.045);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.shortcut-card:hover {
+  transform: translateY(-2px);
+  border-color: #86d8ae;
+  box-shadow: 0 9px 22px rgba(31,41,55,.08);
+}
+.shortcut-icon {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 21px;
+  font-weight: 700;
+}
+.shortcut-card > span:nth-child(2) { min-width: 0; display: grid; gap: 3px; }
+.shortcut-card b { color: #1f2937; font-size: 14px; line-height: 1.3; }
+.shortcut-card small { color: #64748b; font-size: 11px; line-height: 1.35; }
+.shortcut-arrow { margin-left: auto; color: #16a34a; font-size: 18px; }
+.tab-page-toolbar {
+  padding: 13px max(24px, calc((100% - 1160px)/2));
+  background: #f0fdf4;
+  border-bottom: 1px solid #d9eee2;
+}
+.tab-page-toolbar a { color: #166534; font-size: 13px; font-weight: 700; }
+body.crackmode-tab-view main > section { display: none !important; }
+body.crackmode-tab-view main > section[data-tab-page="true"] {
+  display: block !important;
+  min-height: 65vh;
+}
+body.crackmode-tab-view .site-header { position: relative; }
+body.crackmode-tab-view .topbar { display: none; }
+.daily-plan-section { background: #f8fffa; }
+.daily-plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 25px;
+}
+.daily-plan-grid article {
+  padding: 22px;
+  border: 1px solid #d9eee2;
+  border-radius: 14px;
+  background: #fff;
+}
+.daily-plan-grid article > span {
+  color: #16a34a;
+  font-size: 12px;
+  font-weight: 800;
+}
+.daily-plan-grid h3 { margin: 8px 0 5px; font-size: 17px; }
+.daily-plan-grid b { color: #166534; font-size: 13px; }
+.daily-plan-grid p, .daily-plan-note { color: #64748b; font-size: 13px; }
+.daily-plan-note { margin-top: 18px; }
+@media (max-width: 760px) {
+  .shortcut-home { padding: 28px 0 40px; }
+  .shortcut-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .shortcut-card { min-height: 88px; padding: 12px 10px; gap: 9px; border-radius: 12px; }
+  .shortcut-icon { width: 36px; height: 36px; flex-basis: 36px; font-size: 18px; }
+  .shortcut-card b { font-size: 12px; }
+  .shortcut-card small { font-size: 10px; }
+  .shortcut-arrow { font-size: 15px; }
+  .daily-plan-grid { grid-template-columns: 1fr; }
+  .tab-page-toolbar { padding: 12px 18px; }
+}
+@media (max-width: 360px) {
+  .shortcut-grid { grid-template-columns: 1fr; }
+}
