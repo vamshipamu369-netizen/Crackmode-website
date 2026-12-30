@@ -1226,7 +1226,81 @@ if (loginForm) {
     }
     #crackmodeDashboard .dashboard-level-item h3,
     #crackmodeDashboard .dashboard-level-score { color: #1f2937 !important; }
-    #crackmodeDashboard .dashboard-level-item p { color: #596b60 !important; }
+    #crackmodeDashboard,
+    #crackmodeDashboard .dashboard-card,
+    #crackmodeDashboard .dashboard-level-item,
+    #crackmodeDashboard .dashboard-list-item,
+    #crackmodeDashboard .dashboard-mini-card,
+    #crackmodeDashboard .dashboard-progress-summary,
+    #crackmodeDashboard .dashboard-assessment,
+    #crackmodeDashboard .dashboard-question,
+    #crackmodeDashboard .dashboard-profile-form,
+    #crackmodeDashboard .dashboard-avatar-form {
+      background: #151D32 !important;
+      color: #F8FAFC !important;
+      border-color: #283550 !important;
+    }
+    #crackmodeDashboard .dashboard-profile-grid p,
+    #crackmodeDashboard .dashboard-profile-form,
+    #crackmodeDashboard .dashboard-avatar-form,
+    #crackmodeDashboard .dashboard-list-item,
+    #crackmodeDashboard .dashboard-mini-card,
+    #crackmodeDashboard .dashboard-progress-summary,
+    #crackmodeDashboard .dashboard-question {
+      background: #1C2740 !important;
+      border-color: #283550 !important;
+    }
+    #crackmodeDashboard .dashboard-heading {
+      background: #151D32 !important;
+      color: #F8FAFC !important;
+      border: 1px solid #283550 !important;
+      border-left: 4px solid #3B82F6 !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,.22) !important;
+    }
+    #crackmodeDashboard .dashboard-heading h1,
+    #crackmodeDashboard .dashboard-card h2,
+    #crackmodeDashboard .dashboard-card h3,
+    #crackmodeDashboard .dashboard-profile-grid strong,
+    #crackmodeDashboard .dashboard-list-item strong,
+    #crackmodeDashboard .dashboard-mini-card h3,
+    #crackmodeDashboard .dashboard-assessment-heading,
+    #crackmodeDashboard .dashboard-question legend,
+    #crackmodeDashboard .dashboard-level-item h3,
+    #crackmodeDashboard .dashboard-level-score { color: #F8FAFC !important; }
+    #crackmodeDashboard .dashboard-eyebrow,
+    #crackmodeDashboard .dashboard-resource-link,
+    #crackmodeDashboard .dashboard-content-link { color: #60A5FA !important; }
+    #crackmodeDashboard .dashboard-heading > p:last-child,
+    #crackmodeDashboard .dashboard-empty,
+    #crackmodeDashboard .dashboard-profile-grid span,
+    #crackmodeDashboard .dashboard-list-item small,
+    #crackmodeDashboard .dashboard-meta,
+    #crackmodeDashboard .dashboard-assessment-heading p,
+    #crackmodeDashboard .dashboard-assessment-status,
+    #crackmodeDashboard .dashboard-level-item p { color: #AAB6CC !important; }
+    #crackmodeDashboard .dashboard-button {
+      background: #3B82F6 !important;
+      color: #FFFFFF !important;
+      border: 1px solid #3B82F6 !important;
+      box-shadow: none !important;
+    }
+    #crackmodeDashboard .dashboard-button:hover {
+      background: #60A5FA !important;
+      color: #0B1020 !important;
+    }
+    #crackmodeDashboard #dashboardLogout { background: #EF4444 !important; border-color: #EF4444 !important; color: #fff !important; }
+    #crackmodeDashboard .dashboard-answer { color: #F8FAFC !important; }
+    #crackmodeDashboard .dashboard-answer input { accent-color: #3B82F6 !important; }
+    #crackmodeDashboard .dashboard-level-item.level-beginner,
+    #crackmodeDashboard .dashboard-level-item.level-intermediate,
+    #crackmodeDashboard .dashboard-level-item.level-advanced,
+    #crackmodeDashboard .dashboard-level-item.level-expert {
+      background: #1C2740 !important;
+      border-color: #283550 !important;
+    }
+    #crackmodeDashboard .dashboard-level-item.is-locked { background: #11192B !important; }
+    #crackmodeDashboard .dashboard-level-item:after { border-color: #283550 !important; }
+    #crackmodeDashboard .level-node { border-color: #283550 !important; box-shadow: none !important; }
   `;
 
   document.head.appendChild(dashboardStyles);
