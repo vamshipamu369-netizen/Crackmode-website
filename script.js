@@ -1766,7 +1766,7 @@ async function loadDashboardLevels(session) {
   }
   try {
     const { data, error } = await supabase.from('practice_tests')
-      .select('id,title,level,pass_percentage,total_marks')
+      .select('id,title,level,pass_percentage,total_marks,starts_at,duration_minutes,scheduled')
       .eq('is_published', true)
       .order('created_at', { ascending: true });
     if (error) throw error;
@@ -1796,7 +1796,7 @@ async function loadDashboardLevels(session) {
       !inBeginnerPage && level.key === 'beginner'
         ? '<button type="button" class="dashboard-button dashboard-open-level">Enter Beginner Level →</button>'
         : available.length
-          ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('')
+          ? available.map(test => { const startAt = test.scheduled && test.starts_at ? new Date(test.starts_at) : null; const isUpcoming = startAt && startAt.getTime() > Date.now(); const isExpired = startAt && startAt.getTime() + Number(test.duration_minutes || 20) * 60000 < Date.now(); const timing = isUpcoming ? 'Starts ' + formatDate(test.starts_at) : isExpired ? 'Exam window ended' : 'Available now'; return `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}" ${isUpcoming || isExpired ? 'disabled' : ''}>${escapeHTML(test.title || 'Start assessment')} · ${timing} · ${Number(test.duration_minutes || 20)} min · Pass ${Number(test.pass_percentage ?? 70)}%</button>`; }).join('')
           : `<p class="dashboard-empty">${testsUnavailable ? 'Tests are temporarily unavailable. Please try again later.' : 'No published assessment is available for this level yet.'}</p>`;
     return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}" data-level="${level.key}">
       <div class="level-node">${unlocked ? level.icon : '🔒'}</div>
@@ -1853,23 +1853,39 @@ async function startDashboardAssessment(testId, session) {
   if (error) { panel.innerHTML = `<p class="dashboard-empty">${escapeHTML(error.message || 'Could not open this assessment.')}</p>`; return; }
   const test = data;
   if (!test || !Array.isArray(test.questions) || !test.questions.length) { panel.innerHTML = '<p class="dashboard-empty">This assessment has no questions yet.</p>'; return; }
-  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}%</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div><form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}" required><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
-  panel.querySelector('.dashboard-close-test')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
-  panel.querySelector('#dashboardAssessmentForm')?.addEventListener('submit', async event => {
-    event.preventDefault();
-    const form = event.currentTarget;
+  const durationSeconds = Math.max(60, Number(test.duration_minutes || 20) * 60);
+  const deadline = Date.now() + durationSeconds * 1000;
+  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}% · <strong id="dashboardAssessmentTimer" aria-live="off">${Math.floor(durationSeconds / 60)}:00</strong> remaining</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div><form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}"><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
+  let timerId = null;
+  let submitted = false;
+  const stopTimer = () => { if (timerId !== null) { clearInterval(timerId); timerId = null; } };
+  panel.querySelector('.dashboard-close-test')?.addEventListener('click', () => { stopTimer(); panel.hidden = true; panel.innerHTML = ''; });
+  const form = panel.querySelector('#dashboardAssessmentForm');
+  const submitAssessment = async (autoSubmitted = false) => {
+    if (submitted) return;
+    submitted = true;
+    stopTimer();
     const button = form.querySelector('.dashboard-submit-test');
     const status = form.querySelector('.dashboard-assessment-status');
     const answers = test.questions.map(q => { const selected = form.querySelector(`input[name="question_${CSS.escape(q.id)}"]:checked`); return { question_id: q.id, selected_option: selected ? Number(selected.value) : null }; });
-    if (answers.some(a => a.selected_option === null)) { status.textContent = 'Please answer every question.'; return; }
-    button.disabled = true; button.textContent = 'Calculating score...'; status.textContent = 'Your answers are being checked securely.';
+    button.disabled = true; button.textContent = 'Calculating score...';
+    status.textContent = autoSubmitted ? 'Time is over. Submitting your answers...' : 'Your answers are being checked securely.';
     const result = await supabase.rpc('submit_level_test', { p_test_id: test.id, p_answers: answers });
-    if (result.error) { status.textContent = result.error.message || 'Could not submit this assessment.'; button.disabled = false; button.textContent = 'Try submitting again'; return; }
+    if (result.error) { submitted = false; status.textContent = result.error.message || 'Could not submit this assessment.'; button.disabled = false; button.textContent = 'Try submitting again'; return; }
     const score = result.data || {};
     panel.innerHTML = `<div class="dashboard-assessment-result"><h3>Assessment result</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><p>${score.passed ? 'Passed. The next level is now unlocked.' : `Not passed yet. You need at least ${Number(score.pass_percentage ?? 70)}% to unlock the next level.`}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
     panel.querySelector('.dashboard-result-close')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
     await loadDashboardLevels(session);
-  });
+  };
+  form?.addEventListener('submit', async event => { event.preventDefault(); await submitAssessment(false); });
+  const updateTimer = () => {
+    const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    const timer = panel.querySelector('#dashboardAssessmentTimer');
+    if (timer) timer.textContent = Math.floor(remaining / 60) + ':' + String(remaining % 60).padStart(2, '0');
+    if (remaining <= 0) submitAssessment(true);
+  };
+  updateTimer();
+  timerId = setInterval(updateTimer, 1000);
 }
 
 /* Load published courses, lessons, materials, tests and the student's own activity. */
@@ -1887,7 +1903,7 @@ async function loadDashboardLearningContent(session) {
   const results = await Promise.allSettled([
     supabase.from('course_enrollments').select('course_id,status,enrolled_at').eq('student_id', userId).order('enrolled_at', { ascending: false }),
     supabase.from('study_materials').select('id,title,file_url,created_at,course_id').eq('is_published', true).order('created_at', { ascending: false }).limit(12),
-    supabase.from('practice_tests').select('id,title,description,level,pass_percentage,total_marks,created_at').eq('is_published', true).order('created_at', { ascending: true }),
+    supabase.from('practice_tests').select('id,title,description,level,pass_percentage,total_marks,created_at,starts_at,duration_minutes,scheduled').eq('is_published', true).order('created_at', { ascending: true }),
     supabase.from('test_attempts').select('id,test_id,score,total_marks,score_percentage,passed,attempted_at').eq('student_id', userId).order('attempted_at', { ascending: false }).limit(8),
     supabase.from('lesson_progress').select('id,lesson_id,completed,last_viewed_at').eq('student_id', userId).order('last_viewed_at', { ascending: false }).limit(30),
     supabase.from('class_sessions').select('id,title,starts_at,meeting_url').eq('is_published', true).gte('starts_at', new Date().toISOString()).order('starts_at', { ascending: true }).limit(8),
