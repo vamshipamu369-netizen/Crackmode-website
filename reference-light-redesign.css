@@ -249,3 +249,40 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
  .exam-layout{grid-template-columns:1fr}
  .exam-timer-card{position:static}
 }
+
+
+/* Dedicated learning-stage, syllabus and test-taking page layouts */
+.beginner-page-wrap{width:min(1120px,calc(100% - 40px));margin:0 auto;padding:34px 0 70px!important}
+.beginner-page-heading{position:relative;overflow:hidden;padding:36px 40px!important;border:0!important;border-radius:20px!important;background:linear-gradient(115deg,#123c6a,#1769ae 72%,#398bd0)!important;box-shadow:0 14px 34px rgba(20,65,112,.15)!important}
+.beginner-page-heading:after{content:"";position:absolute;right:-70px;top:-140px;width:340px;height:340px;border:1px solid rgba(255,255,255,.17);border-radius:50%;box-shadow:0 0 0 36px rgba(255,255,255,.05),0 0 0 75px rgba(255,255,255,.035)}
+.beginner-page-heading h1,.beginner-page-heading>p{position:relative;z-index:1;color:#fff!important}
+.beginner-page-heading .dashboard-eyebrow{color:#b9dcff!important}
+.beginner-back-link{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px!important;color:#1769c2!important;font-weight:800;text-decoration:none}
+.beginner-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0!important}
+.beginner-info-grid article{min-width:0;padding:22px!important;border:1px solid #dce7f2!important;border-radius:16px!important;background:#fff!important;box-shadow:0 8px 22px rgba(29,66,108,.05)!important}
+.beginner-info-grid article>span{display:grid;place-items:center;width:42px;height:42px;margin-bottom:5px;border-radius:12px;background:#eaf3ff;font-size:21px}
+.beginner-info-grid strong{color:#1d426b!important;font-size:17px}
+.beginner-info-grid small{color:#71839a!important;line-height:1.6}
+.beginner-tests-card{padding:26px!important;border:1px solid #dce7f2!important;border-radius:18px!important;background:#fff!important;box-shadow:0 10px 28px rgba(29,66,108,.055)!important}
+.beginner-tests-card h2{color:#1d3858!important}
+.beginner-page-links{margin:18px 0}
+.beginner-syllabus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.beginner-syllabus-grid article{padding:20px;border:1px solid #e0eaf4;border-radius:14px;background:#f8fbff}
+.beginner-syllabus-grid h2{margin:0 0 10px;color:#1d426b;font-size:18px}
+.beginner-syllabus-grid ul{margin:0;padding-left:20px;color:#61758d;line-height:1.9;font-size:13px}
+.beginner-syllabus-note{margin:20px 0;padding:14px 16px;border-left:3px solid #1769c2;border-radius:8px;background:#eff6ff;color:#47617f}
+.beginner-test-mount{padding:26px!important}
+#beginnerTestMount .beginner-question,#beginnerTestMount .dashboard-question{margin:0 0 16px;padding:20px;border:1px solid #dce7f2;border-radius:14px;background:#fff}
+#beginnerTestMount fieldset{min-width:0;margin:0 0 16px;padding:18px;border:1px solid #dce7f2;border-radius:13px;background:#fbfdff}
+#beginnerTestMount legend{padding:0 7px;color:#1d3858;font-weight:800}
+#beginnerTestMount label{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;margin:7px 0;border:1px solid #e6edf5;border-radius:9px;color:#405873;cursor:pointer}
+#beginnerTestMount label:has(input:checked){border-color:#8db9e6;background:#eff6ff}
+#beginnerTestMount input[type=radio]{margin-top:3px;accent-color:#1769c2}
+#beginnerTestMount button{border-radius:9px}
+@media(max-width:700px){
+ .beginner-page-wrap{width:calc(100% - 28px);padding-top:20px!important}
+ .beginner-page-heading{padding:26px 22px!important}
+ .beginner-info-grid{grid-template-columns:1fr}
+ .beginner-syllabus-grid{grid-template-columns:1fr}
+ .beginner-tests-card,.beginner-test-mount{padding:18px!important}
+}
