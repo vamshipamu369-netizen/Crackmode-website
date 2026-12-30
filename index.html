@@ -14,7 +14,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=mobile-menu-repair-20261229f">
+  <link rel="stylesheet" href="./styles.css?v=compact-shortcuts-pages-20261230a">
 </head>
 
 <body>
@@ -34,7 +34,7 @@
   <!-- TOP BAR -->
   <div class="topbar">
     <div class="container topbar-inner">
-      <span>Telangana government jobs · Exam prep · Online classes</span>
+      <span>Telangana government jobs · Exam prep · Study resources</span>
       <span class="topbar-right">Built for Telangana aspirants</span>
     </div>
   </div>
@@ -43,7 +43,7 @@
   <header class="site-header">
     <div class="container nav-wrap">
 
-      <a class="brand brand-image" href="#home" aria-label="CrackMode home"><img class="brand-logo-img" src="./assets/crackmode-logo.svg" alt="CrackMode Exam Prep and Reading"></a>
+      <a class="brand brand-image" href="./index.html" aria-label="CrackMode home"><img class="brand-logo-img" src="./assets/crackmode-logo.svg" alt="CrackMode Exam Prep and Reading"></a>
 
       <button
         type="button"
@@ -54,15 +54,16 @@
       >☰</button>
 
       <nav id="mainNav">
-        <a href="#jobs">Government Jobs</a>
-        <a href="#classes">Online Classes</a>
-        <a href="#tests">Practice Tests &amp; Levels</a>
-        <a href="#apply">Exam Application Help</a>
-        <a href="#resources">Study Resources</a>
-        <a href="#exam-hub">Exam Guide</a>
-        <a href="#official-links">Official Links</a>
-        <a href="#faqs">FAQs</a>
-        <a href="#about">About</a>
+        <a href="./index.html">Home</a>
+        <a href="?view=jobs">Government Jobs</a>
+        <a href="?view=classes">Online Classes</a>
+        <a href="?view=tests">Practice Tests &amp; Levels</a>
+        <a href="?view=apply">Exam Application Help</a>
+        <a href="?view=resources">Study Resources</a>
+        <a href="?view=exam-hub">Exam Guide</a>
+        <a href="?view=official-links">Official Links</a>
+        <a href="?view=faqs">FAQs</a>
+        <a href="?view=about">About</a>
 
         <button
           type="button"
@@ -78,143 +79,49 @@
 
   <main>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-      <div class="container hero-grid">
-
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            TELANGANA ASPIRANTS, THIS IS YOUR MOVE
-          </div>
-
-          <h1>
-            Switch on your prep.<br>
-            <em>Crack your next</em> big goal.
-          </h1>
-
-          <p class="hero-lead">
-            Your Telangana government job updates, application guidance
-            and exam preparation classes, all in one place.
-          </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#jobs">
-              Explore Job Alerts <span>↗</span>
-            </a>
-
-            <a class="btn btn-light" href="#classes">
-              Explore Classes
-            </a>
-          </div>
-
-          <div class="hero-note">
-            <span class="check">✓</span>
-            Switch on. Prep hard. Crack it.
+    <!-- COMPACT HOME SHORTCUTS -->
+    <section class="shortcut-home" id="home">
+      <div class="container">
+        <div class="shortcut-home-heading">
+          <div>
+            <div class="eyebrow">CRACKMODE STUDENT HUB</div>
+            <h1>What do you want to do today?</h1>
+            <p>Choose a shortcut to open the section you need.</p>
           </div>
         </div>
-
-        <div class="hero-visual">
-          <div class="visual-orbit orbit-one"></div>
-          <div class="visual-orbit orbit-two"></div>
-
-          <div class="hero-card main-visual-card">
-            <div class="visual-card-top">
-              <span class="mini-label">YOUR NEXT STEP</span>
-              <span class="live-pill"><i></i> LEARN</span>
-            </div>
-
-            <div class="visual-icon">✦</div>
-
-            <h3>
-              Make your preparation<br>
-              count every day.
-            </h3>
-
-            <p>
-              Jobs, classes and resources designed around your goals.
-            </p>
-
-            <div class="progress-label">
-              <span>Learning journey</span>
-              <strong>Start today</strong>
-            </div>
-
-            <div class="progress-track">
-              <span></span>
-            </div>
-          </div>
-
-          <div class="floating-note note-top">
-            <span class="note-icon">▤</span>
-            <span>
-              <b>Job updates</b>
-              <small>Stay informed</small>
-            </span>
-          </div>
-
-          <div class="floating-note note-bottom">
-            <span class="note-icon note-purple">▶</span>
-            <span>
-              <b>Online classes</b>
-              <small>Learn at your pace</small>
-            </span>
-          </div>
-
-          <div class="hero-spark">✳</div>
-        </div>
-
-      </div>
-
-      <div class="hero-bottom container">
-        <span>BUILT FOR ASPIRANTS</span>
-
-        <div>
-          <span>Telangana job alerts</span>
-          <b>·</b>
-          <span>Exam preparation</span>
-          <b>·</b>
-          <span>Student support</span>
+        <div class="shortcut-grid" aria-label="CrackMode shortcuts">
+          <a class="shortcut-card" href="?view=jobs"><span class="shortcut-icon">▣</span><span><b>Government Jobs</b><small>New notifications and vacancies</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=tests"><span class="shortcut-icon">✓</span><span><b>Practice Tests</b><small>Tests and learning levels</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=apply"><span class="shortcut-icon">✎</span><span><b>Application Help</b><small>Guidance for exam applications</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=resources"><span class="shortcut-icon">▤</span><span><b>Study Resources</b><small>Notes, syllabus and revision</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=exam-hub"><span class="shortcut-icon">⌕</span><span><b>Exam Guide</b><small>Explore exams and preparation steps</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=official-links"><span class="shortcut-icon">↗</span><span><b>Official Links</b><small>Recruitment authority websites</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=classes"><span class="shortcut-icon">▶</span><span><b>Recorded Classes</b><small>Learn and revise at your pace</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=planner"><span class="shortcut-icon">◷</span><span><b>Daily Study Plan</b><small>Organise your study time</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=faqs"><span class="shortcut-icon">?</span><span><b>FAQs &amp; Help</b><small>Quick answers and guidance</small></span><span class="shortcut-arrow">↗</span></a>
+          <a class="shortcut-card" href="?view=contact"><span class="shortcut-icon">✉</span><span><b>Contact Support</b><small>Send a question to CrackMode</small></span><span class="shortcut-arrow">↗</span></a>
         </div>
       </div>
     </section>
 
-    <!-- QUICK FEATURES -->
-    <section class="quick-strip">
-      <div class="container quick-grid">
+    <div class="tab-page-toolbar" id="tabPageToolbar" hidden>
+      <a href="./index.html">← Back to all shortcuts</a>
+    </div>
 
-        <a class="quick-feature-link" href="#jobs" aria-label="Find your next exam: browse government notifications">
-          <span class="quick-icon">⌕</span>
-          <span>
-            <b>Find your next exam</b>
-            <small>Browse government notifications</small>
-          </span>
-        </a>
-
-        <a class="quick-feature-link" href="#apply" aria-label="Apply with guidance: understand application steps">
-          <span class="quick-icon">▣</span>
-          <span>
-            <b>Apply with guidance</b>
-            <small>Understand application steps</small>
-          </span>
-        </a>
-
-        <a class="quick-feature-link" href="#classes" aria-label="Learn online: live and recorded classes">
-          <span class="quick-icon">▶</span>
-          <span>
-            <b>Learn online</b>
-            <small>Live and recorded classes</small>
-          </span>
-        </a>
-
-        <a class="quick-feature-link" href="#tests" aria-label="Track your progress: open practice tests and learning levels">
-          <span class="quick-icon">✓</span>
-          <span>
-            <b>Track your progress</b>
-            <small>Build a consistent routine</small>
-          </span>
-        </a>
-
+    <!-- DAILY STUDY PLAN -->
+    <section class="section daily-plan-section" id="planner">
+      <div class="container">
+        <div class="section-heading">
+          <div><div class="eyebrow">BUILD A CONSISTENT ROUTINE</div><h2>Your daily study plan</h2><p>A simple four-hour template. Adjust the subjects and duration according to your exam syllabus and available time.</p></div>
+          <span class="section-pill">PLAN · STUDY · REVIEW</span>
+        </div>
+        <div class="daily-plan-grid">
+          <article><span>01</span><h3>Learn concepts</h3><b>90 minutes</b><p>Study one topic from your target exam syllabus. Make short notes.</p></article>
+          <article><span>02</span><h3>Practise questions</h3><b>60 minutes</b><p>Answer topic-wise questions and mark doubts for revision.</p></article>
+          <article><span>03</span><h3>General awareness</h3><b>45 minutes</b><p>Revise relevant current affairs and static general knowledge.</p></article>
+          <article><span>04</span><h3>Mock test & review</h3><b>45 minutes</b><p>Attempt a short timed test, check mistakes and revise weak areas.</p></article>
+        </div>
+        <p class="daily-plan-note">Tip: Follow the official syllabus for your chosen recruitment. Consistency and reviewing mistakes matter more than copying someone else's timetable.</p>
       </div>
     </section>
 
@@ -377,46 +284,26 @@
             </p>
           </div>
 
-          <span class="section-pill">LIVE + RECORDED</span>
+          <span class="section-pill">RECORDED + NOTES</span>
         </div>
 
         <div class="class-grid">
 
-          <article class="class-card class-live">
-
-            <div class="class-art art-live">
-              <span class="art-kicker">LEARN TOGETHER</span>
-              <div class="art-big">LIVE<br>CLASS<span>●</span></div>
-              <div class="art-lines"></div>
+          <article class="class-card">
+            <div class="class-art art-recorded">
+              <span class="art-kicker">REVISE SMARTER</span>
+              <div class="art-big">READ.<br>REVISE.<span>✓</span></div>
+              <div class="play-disc">▤</div>
             </div>
-
             <div class="class-content">
-              <div class="class-label">
-                <span class="dot-live"></span>
-                LIVE SESSIONS
-              </div>
-
-              <h3>Interactive online classes</h3>
-
-              <p>
-                Join scheduled classes, ask questions and learn with a teacher.
-              </p>
-
-              <div class="class-bottom">
-                <span>Schedule announced by instructor</span>
-
-                <button
-                  type="button"
-                  class="small-link"
-                  data-open-modal="enrollModal"
-                  data-course="Live Online Classes"
-                >Enquire →</button>
-              </div>
+              <div class="class-label"><span class="dot-recorded"></span> STUDY NOTES</div>
+              <h3>Notes and topic revision</h3>
+              <p>Use organised notes and topic guides to strengthen your preparation.</p>
+              <div class="class-bottom"><span>Study resources</span><a class="small-link" href="?view=resources">Explore →</a></div>
             </div>
-
           </article>
 
-          <article class="class-card">
+<article class="class-card">
 
             <div class="class-art art-recorded">
               <span class="art-kicker">LEARN ANYTIME</span>
@@ -508,7 +395,7 @@
             Explore published notes, topic practice and learning materials in your student dashboard.
           </p>
 
-          <a class="btn btn-primary" href="#contact">
+          <a class="btn btn-primary" href="?view=contact">
             Ask about resources <span>→</span>
           </a>
         </div>
@@ -705,7 +592,7 @@
             What do you need help with?
             <select name="topic">
               <option>Government job application guidance</option>
-              <option>Live online classes</option>
+              <option>Recorded classes</option>
               <option>Recorded classes</option>
               <option>Study materials</option>
               <option>Other enquiry</option>
@@ -1050,6 +937,20 @@
   <script type="module" src="./script.js?v=auth-dashboard-event-guard-20261229a"></script>
   <script>
     (() => {
+      const pageNames = { jobs: 'Government Jobs', classes: 'Recorded Classes', tests: 'Practice Tests', apply: 'Application Help', resources: 'Study Resources', 'exam-hub': 'Exam Guide', 'official-links': 'Official Links', faqs: 'FAQs & Help', about: 'About CrackMode', contact: 'Contact Support', planner: 'Daily Study Plan' };
+      const requestedPage = new URLSearchParams(window.location.search).get('view');
+      if (requestedPage && pageNames[requestedPage]) {
+        const activePage = document.getElementById(requestedPage);
+        if (activePage) {
+          document.body.classList.add('crackmode-tab-view');
+          document.body.dataset.activeTab = requestedPage;
+          activePage.setAttribute('data-tab-page', 'true');
+          const pageToolbar = document.getElementById('tabPageToolbar');
+          if (pageToolbar) pageToolbar.hidden = false;
+          document.title = pageNames[requestedPage] + ' | CrackMode';
+        }
+      }
+
       // Recovery UI: do not leave visitors on the logo if the app module or
       // Supabase session check is slow or unavailable.
       const revealWelcomeFallback = () => {
