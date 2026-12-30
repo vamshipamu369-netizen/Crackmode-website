@@ -94,3 +94,43 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 .exam-question-card,.exam-timer-card,.exam-palette,.question-card{background:#fff!important;border:1px solid var(--cm-line)!important;border-radius:16px!important;box-shadow:var(--cm-shadow)!important}
 @media(max-width:900px){.crackmode-hero-grid{grid-template-columns:1fr!important;min-height:auto!important;padding-block:48px!important;gap:30px!important}.crackmode-hero-visual{min-height:0!important}.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mainNav{background:#fff!important;border:1px solid var(--cm-line)!important;box-shadow:var(--cm-shadow)!important;border-radius:14px!important;padding:16px!important}.section{padding:48px 0!important}}
 @media(max-width:560px){.container{width:min(100% - 28px,1180px)!important}.topbar-right{display:none}.nav-wrap{min-height:64px}.brand-logo-img{max-width:124px}.crackmode-hero-grid{padding-block:38px!important}.crackmode-hero h1{font-size:38px!important}.crackmode-hero-copy>p{font-size:15px!important}.crackmode-hero-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.crackmode-hero-actions .btn{padding:12px 10px!important;font-size:12px!important}.crackmode-hero-panel{padding:18px!important}.shortcut-home{padding:42px 0!important}.shortcut-grid{grid-template-columns:1fr!important;gap:11px!important}.shortcut-card{min-height:82px!important;padding:14px!important}.shortcut-home-heading{text-align:left!important}.section-heading{display:block!important}.section-pill{display:inline-block;margin-top:12px}.daily-plan-grid{grid-template-columns:1fr!important}.apply-grid{grid-template-columns:1fr!important}.job-grid,.class-grid{grid-template-columns:1fr!important}.dashboard-page .dashboard-grid{grid-template-columns:1fr!important}}
+
+
+/* Structured homepage layout: distinct information bands and responsive grids */
+.home-value-strip{padding:18px 0;background:#fff;border-bottom:1px solid #e1eaf4}
+.home-value-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-value-grid>a{display:grid;grid-template-columns:40px minmax(0,1fr) 14px;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid #e1eaf4;border-radius:12px;background:#fbfdff;color:#243d5b;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.home-value-grid>a:hover{transform:translateY(-2px);border-color:#a9cbea;box-shadow:0 8px 20px rgba(35,78,125,.08)}
+.home-value-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#eaf3ff;color:#1769c2;font-size:18px}
+.home-value-grid b{display:block;color:#263f5c;font-size:12px;font-weight:800}
+.home-value-grid small{display:block;margin-top:3px;color:#8191a5;font-size:10px;line-height:1.4}
+.home-value-arrow{color:#4b87c2;font-size:14px}
+#jobs .job-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+#jobs .job-card{height:100%;display:flex;flex-direction:column;gap:10px}
+#jobs .job-card a{margin-top:auto;align-self:flex-start}
+.exam-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0}
+.exam-category-grid article{position:relative;min-width:0;padding:22px;border:1px solid #dce7f2;border-radius:16px;background:#fff;box-shadow:0 8px 22px rgba(34,65,105,.045)}
+.exam-category-grid article>span{display:grid;place-items:center;width:42px;height:42px;margin-bottom:14px;border-radius:12px;background:#eaf3ff;font-size:21px}
+.exam-category-grid h3{margin:0 0 8px;color:#233d5b;font-size:16px}
+.exam-category-grid p{margin:0 0 12px;color:#687c94;font-size:13px}
+.exam-category-grid small{display:block;padding-top:10px;border-top:1px solid #edf1f6;color:#8796a8;font-size:11px;line-height:1.5}
+.prep-roadmap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:30px;align-items:start;padding:28px;border:1px solid #dce7f2;border-radius:18px;background:linear-gradient(120deg,#edf5ff,#fbfdff)}
+.prep-roadmap h3{margin:8px 0;color:#1d3858;font-size:23px}
+.prep-roadmap>div>p{color:#687c94;font-size:13px}
+.prep-roadmap ol{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:roadmap}
+.prep-roadmap li{counter-increment:roadmap;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:12px;border:1px solid #dce7f2;border-radius:11px;background:#fff}
+.prep-roadmap li:before{content:counter(roadmap,decimal-leading-zero);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf3ff;color:#1769c2;font-size:10px;font-weight:800}
+.prep-roadmap li b,.prep-roadmap li span{grid-column:2}
+.prep-roadmap li b{color:#29435f;font-size:12px}
+.prep-roadmap li span{margin-top:-7px;color:#8191a5;font-size:11px}
+.official-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.official-link-grid>a{display:flex;flex-direction:column;gap:7px;padding:17px;border:1px solid #dce7f2;border-radius:13px;background:#fff;text-decoration:none}
+.official-link-grid>a b{color:#29435f;font-size:13px}
+.official-link-grid>a span{color:#7b8da3;font-size:11px}
+.official-link-grid>a small{margin-top:auto;color:#1769c2;font-size:10px;font-weight:800}
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.faq-list details{padding:16px 18px;border:1px solid #dce7f2;border-radius:12px;background:#fff}
+.faq-list summary{color:#2c4562;font-size:13px;font-weight:800;cursor:pointer}
+.faq-list details p{margin:12px 0 0;color:#71839a;font-size:12px;line-height:1.6}
+@media(max-width:980px){.home-value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#jobs .job-grid,.exam-category-grid,.official-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.prep-roadmap{grid-template-columns:1fr}}
+@media(max-width:620px){.home-value-grid,#jobs .job-grid,.exam-category-grid,.official-link-grid,.faq-list{grid-template-columns:1fr}.home-value-strip{padding:12px 0}.home-value-grid>a{padding:11px}.prep-roadmap{padding:18px}.exam-category-grid article{padding:18px}}
