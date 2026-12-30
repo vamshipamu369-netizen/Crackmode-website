@@ -334,3 +334,18 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
  #crackmodeAdminContent .cm-admin-actions button,#cmExamStudio .cmx-item>div:last-child button{flex:1}
  #crackmodeAdminContent .cm-admin-head,#cmExamStudio header{align-items:flex-start;flex-direction:column}
 }
+
+/* Beginner assessment navigation and live answer progress */
+.beginner-exam-progress{position:sticky;top:84px;z-index:8;margin:18px 0 24px;padding:16px;background:rgba(255,255,255,.97);border:1px solid #dce6f1;border-radius:14px;box-shadow:0 8px 22px rgba(34,65,105,.08);backdrop-filter:blur(10px)}
+.beginner-exam-progress-top{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;color:#263f5c;font-size:13px}
+.beginner-exam-progress-top span{color:#1769c2;font-weight:800;font-variant-numeric:tabular-nums}
+.beginner-exam-progress-track{height:7px;overflow:hidden;border-radius:999px;background:#eaf0f7}
+.beginner-exam-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1769c2,#36a0d8);transition:width .2s ease}
+.beginner-question-palette{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:14px}
+.beginner-palette-item{min-width:0;aspect-ratio:1;border:1px solid #d8e2ee;border-radius:8px;background:#f7faff;color:#52657d;font-size:11px;font-weight:800;cursor:pointer}
+.beginner-palette-item:hover,.beginner-palette-item:focus-visible{outline:2px solid #8bbbe9;outline-offset:1px}
+.beginner-palette-item.is-answered{border-color:#1769c2;background:#eaf3ff;color:#145da8}
+.beginner-palette-help{margin:9px 0 0;color:#8292a6;font-size:11px}
+.beginner-test-mount .dashboard-question{scroll-margin-top:205px}
+@media(max-width:650px){.beginner-exam-progress{top:70px;padding:12px}.beginner-question-palette{gap:5px}.beginner-palette-item{border-radius:6px;font-size:10px}.beginner-test-mount .dashboard-question{scroll-margin-top:190px}}
+@media(prefers-reduced-motion:reduce){.beginner-exam-progress-track span{transition:none}}
