@@ -1766,7 +1766,7 @@ async function loadDashboardLevels(session) {
   }
   try {
     const { data, error } = await supabase.from('practice_tests')
-      .select('id,title,level,pass_percentage,total_marks')
+      .select('id,title,level,pass_percentage,total_marks,starts_at,duration_minutes,scheduled')
       .eq('is_published', true)
       .order('created_at', { ascending: true });
     if (error) throw error;
@@ -1903,7 +1903,7 @@ async function loadDashboardLearningContent(session) {
   const results = await Promise.allSettled([
     supabase.from('course_enrollments').select('course_id,status,enrolled_at').eq('student_id', userId).order('enrolled_at', { ascending: false }),
     supabase.from('study_materials').select('id,title,file_url,created_at,course_id').eq('is_published', true).order('created_at', { ascending: false }).limit(12),
-    supabase.from('practice_tests').select('id,title,description,level,pass_percentage,total_marks,created_at').eq('is_published', true).order('created_at', { ascending: true }),
+    supabase.from('practice_tests').select('id,title,description,level,pass_percentage,total_marks,created_at,starts_at,duration_minutes,scheduled').eq('is_published', true).order('created_at', { ascending: true }),
     supabase.from('test_attempts').select('id,test_id,score,total_marks,score_percentage,passed,attempted_at').eq('student_id', userId).order('attempted_at', { ascending: false }).limit(8),
     supabase.from('lesson_progress').select('id,lesson_id,completed,last_viewed_at').eq('student_id', userId).order('last_viewed_at', { ascending: false }).limit(30),
     supabase.from('class_sessions').select('id,title,starts_at,meeting_url').eq('is_published', true).gte('starts_at', new Date().toISOString()).order('starts_at', { ascending: true }).limit(8),
