@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./styles.css?v=mint-lemon-theme-20261230a">
-  <link rel="stylesheet" href="./reference-light-redesign.css?v=1">
+  <link rel="stylesheet" href="./reference-light-redesign.css?v=2">
 </head>
 
 <body>
@@ -54,26 +54,15 @@
         aria-expanded="false"
       >☰</button>
 
-      <nav id="mainNav">
-        <a href="./index.html">Home</a>
-        <a href="?view=jobs">Government Jobs</a>
-        <a href="?view=classes">Recorded Classes</a>
-        <a href="?view=tests">Practice Tests &amp; Levels</a>
-        <a href="?view=apply">Exam Application Help</a>
-        <a href="?view=resources">Study Resources</a>
-        <a href="?view=planner">Daily Study Plan</a>
-        <a href="?view=exam-hub">Exam Guide</a>
-        <a href="?view=official-links">Official Links</a>
-        <a href="?view=faqs">FAQs</a>
-        <a href="?view=about">About</a>
-
-        <button
-          type="button"
-          class="btn btn-outline nav-login"
-          data-open-modal="loginModal"
-        >
-          Student Login
-        </button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="#jobs">Latest Jobs</a>
+        <a href="#classes">Classes</a>
+        <a href="#tests">Practice Tests</a>
+        <a href="#resources">Study Resources</a>
+        <a href="#exam-hub">Exam Guide</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-primary nav-login" data-open-modal="loginModal">Student Login</button>
       </nav>
 
     </div>
