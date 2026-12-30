@@ -1252,16 +1252,19 @@ if (loginForm) {
         <p>Track your account, courses and learning activity in one place.</p>
       </div>
 
+      <div class="dashboard-homebar"><a href="./index.html">← Back to CrackMode home</a><span>STUDENT DASHBOARD</span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
-        <a href="./index.html#jobs"><span>📢</span><strong>Government Jobs</strong><small>Latest notifications</small></a>
-        <a href="./index.html#tests"><span>📝</span><strong>Mock Tests</strong><small>Practice and score</small></a>
-        <a href="./index.html#exam-hub"><span>🧭</span><strong>Exam Guide</strong><small>Eligibility and preparation</small></a>
-        <a href="./index.html#official-links"><span>🏛️</span><strong>Official Websites</strong><small>Verify recruitment notices</small></a>
-        <a href="./index.html#classes"><span>🎓</span><strong>Online Classes</strong><small>Explore courses</small></a>
-        <a href="./beginner.html"><span>🌱</span><strong>Beginner Practice</strong><small>10 learning stages</small></a>
+        <a href="#dailyStudyPlanner"><span>◷</span><strong>Daily Planner</strong><small>Plan today's study</small></a>
+        <a href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt and review</small></a>
+        <a href="#dashboardCourses"><span>🎓</span><strong>My Courses</strong><small>Your enrolled courses</small></a>
         <a href="#dashboardStudyMaterials"><span>📚</span><strong>Study Materials</strong><small>Notes and resources</small></a>
+        <a href="#dashboardUpcomingClasses"><span>▶</span><strong>Upcoming Classes</strong><small>Your class schedule</small></a>
         <a href="#dashboardLearningProgress"><span>📈</span><strong>My Progress</strong><small>Track your learning</small></a>
-        <a href="./index.html#faqs"><span>❓</span><strong>Help &amp; FAQs</strong><small>Answers and guidance</small></a>
+        <a href="#dashboardLearningHistory"><span>↶</span><strong>Learning History</strong><small>Your past activity</small></a>
+        <a href="#dashboardNotifications"><span>🔔</span><strong>Notifications</strong><small>Important updates</small></a>
+        <a href="#dashboardRecentActivity"><span>▤</span><strong>Recent Activity</strong><small>Your latest actions</small></a>
+        <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
+        <a href="./beginner.html"><span>🌱</span><strong>Beginner Practice</strong><small>10 learning stages</small></a>
       </nav>
 
       <div class="dashboard-card dashboard-account">
@@ -1970,8 +1973,10 @@ function openStudentDashboard(session) {
 
   const topbar = document.querySelector('.topbar');
   const footer = document.querySelector('.footer');
+  const siteHeader = document.querySelector('.site-header');
   if (topbar) topbar.style.display = 'none';
   if (footer) footer.style.display = 'none';
+  if (siteHeader) siteHeader.style.display = 'none';
 
   const nav = document.getElementById('mainNav');
   const toggle = document.getElementById('menuToggle');
@@ -2060,9 +2065,11 @@ function hideDashboard() {
   // Show homepage header and footer again
   const footer = document.querySelector('.footer');
   const topbar = document.querySelector('.topbar');
+  const siteHeader = document.querySelector('.site-header');
 
   if (footer) footer.style.display = '';
   if (topbar) topbar.style.display = '';
+  if (siteHeader) siteHeader.style.display = '';
 
   const loginButton = $('#mainNav button.nav-login');
 
