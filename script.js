@@ -1796,7 +1796,7 @@ async function loadDashboardLevels(session) {
       !inBeginnerPage && level.key === 'beginner'
         ? '<button type="button" class="dashboard-button dashboard-open-level">Enter Beginner Level →</button>'
         : available.length
-          ? available.map(test => `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}">${escapeHTML(test.title || 'Start assessment')} · Pass ${Number(test.pass_percentage ?? 70)}%</button>`).join('')
+          ? available.map(test => { const startAt = test.scheduled && test.starts_at ? new Date(test.starts_at) : null; const isUpcoming = startAt && startAt.getTime() > Date.now(); const isExpired = startAt && startAt.getTime() + Number(test.duration_minutes || 20) * 60000 < Date.now(); const timing = isUpcoming ? 'Starts ' + formatDate(test.starts_at) : isExpired ? 'Exam window ended' : 'Available now'; return `<button type="button" class="dashboard-button dashboard-start-test" data-test-id="${escapeHTML(test.id)}" ${isUpcoming || isExpired ? 'disabled' : ''}>${escapeHTML(test.title || 'Start assessment')} · ${timing} · ${Number(test.duration_minutes || 20)} min · Pass ${Number(test.pass_percentage ?? 70)}%</button>`; }).join('')
           : `<p class="dashboard-empty">${testsUnavailable ? 'Tests are temporarily unavailable. Please try again later.' : 'No published assessment is available for this level yet.'}</p>`;
     return `<article class="dashboard-level-item level-${level.key} ${unlocked ? '' : 'is-locked'}" data-level="${level.key}">
       <div class="level-node">${unlocked ? level.icon : '🔒'}</div>
