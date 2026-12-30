@@ -198,3 +198,54 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
  .crackmode-hero-panel{padding:20px!important}
  .crackmode-hero-panel-title{font-size:20px!important}
 }
+
+
+/* Student portal and assessment workspace: distinct application layout */
+#crackmodeDashboard{padding:30px 0 64px!important;background:#f2f6fb!important}
+#crackmodeDashboard .dashboard-heading{position:relative;overflow:hidden;margin-bottom:18px!important;padding:34px 38px!important;border:0!important;border-radius:20px!important;background:linear-gradient(115deg,#123c6a 0%,#1769ae 68%,#398bd0 100%)!important;color:#fff!important}
+#crackmodeDashboard .dashboard-heading:after{content:"";position:absolute;right:-55px;top:-115px;width:330px;height:330px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 34px rgba(255,255,255,.045),0 0 0 70px rgba(255,255,255,.035)}
+#crackmodeDashboard .dashboard-heading h1{position:relative;z-index:1;color:#fff!important;font-size:clamp(30px,3.5vw,42px)!important}
+#crackmodeDashboard .dashboard-heading>p:last-child{position:relative;z-index:1;color:#d6eaff!important}
+#crackmodeDashboard .dashboard-heading .dashboard-eyebrow{color:#a9d4ff!important}
+#crackmodeDashboard .dashboard-homebar{margin-bottom:16px!important}
+#crackmodeDashboard .dashboard-sidebar{background:#123c6a!important;border-color:#123c6a!important;box-shadow:0 14px 32px rgba(19,54,91,.16)!important}
+#crackmodeDashboard .dashboard-sidebar-brand{color:#fff!important;border-color:rgba(255,255,255,.15)!important}
+#crackmodeDashboard .dashboard-sidebar-brand small{color:#b8d4f0!important}
+#crackmodeDashboard .dashboard-sidebar-mark{background:#fff!important;color:#1769c2!important}
+#crackmodeDashboard .dashboard-shortcuts a{color:#e2effc!important}
+#crackmodeDashboard .dashboard-shortcuts a>span{background:rgba(255,255,255,.12)!important;color:#c5e1ff!important}
+#crackmodeDashboard .dashboard-shortcuts small{color:#a9c5e2!important}
+#crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible{background:rgba(255,255,255,.13)!important;border-color:rgba(255,255,255,.2)!important;color:#fff!important}
+#crackmodeDashboard .dashboard-content{display:grid;gap:16px}
+#crackmodeDashboard .dashboard-account{margin:0!important;padding:24px!important;border-radius:18px!important;box-shadow:0 8px 28px rgba(28,62,101,.055)!important}
+#crackmodeDashboard .dashboard-profile-hero{padding-bottom:16px;border-bottom:1px solid #edf2f7}
+#crackmodeDashboard .dashboard-section-grid{gap:16px}
+#crackmodeDashboard .dashboard-section-grid>.dashboard-card{min-height:190px;transition:transform .18s,box-shadow .18s}
+#crackmodeDashboard .dashboard-section-grid>.dashboard-card:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(28,62,101,.09)!important}
+#crackmodeDashboard .dashboard-primary-card{border-top:3px solid #1769c2!important}
+#crackmodeDashboard .dashboard-study-planner-card{border-top:3px solid #19866a!important}
+#crackmodeDashboard .dashboard-card-heading>span{background:#e8f2ff!important;color:#1769c2!important}
+#crackmodeDashboard .dashboard-list-item{padding:13px!important}
+#crackmodeDashboard .dashboard-progress-summary{padding:15px!important}
+#crackmodeDashboard .dashboard-progress-summary progress{width:100%;height:9px;border-radius:99px;overflow:hidden}
+#crackmodeDashboard #adminDashboard{border-top:4px solid #1769c2!important}
+#crackmodeDashboard #adminDashboard h2{margin-top:20px;color:#183b63!important}
+#crackmodeDashboard .admin-divider{border:0;border-top:1px solid #e7edf4;margin:28px 0}
+#crackmodeDashboard .table-scroll{margin-top:12px}
+#crackmodeDashboard th{padding:13px 14px}
+#crackmodeDashboard td{padding:12px 14px}
+.exam-shell,.exam-layout{max-width:1240px;margin-inline:auto}
+.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start}
+.exam-main,.exam-sidebar{min-width:0}
+.exam-question-card,.question-card{padding:26px!important;border-radius:16px!important;box-shadow:0 8px 26px rgba(28,62,101,.06)!important}
+.exam-timer-card{position:sticky;top:100px;padding:20px!important;border-radius:15px!important}
+.exam-palette{padding:18px!important;border-radius:15px!important}
+.exam-question-card h2,.question-card h2{color:#1b385a!important}
+@media(max-width:760px){
+ #crackmodeDashboard{padding-top:16px!important}
+ #crackmodeDashboard .dashboard-heading{padding:26px 22px!important}
+ #crackmodeDashboard .dashboard-sidebar{background:#123c6a!important}
+ #crackmodeDashboard .dashboard-shortcuts a{background:rgba(255,255,255,.07)!important;border-color:rgba(255,255,255,.12)!important}
+ .exam-layout{grid-template-columns:1fr}
+ .exam-timer-card{position:static}
+}
