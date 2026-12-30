@@ -1377,8 +1377,16 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-question legend {color:#263f5c!important}
     #crackmodeDashboard .dashboard-answer {color:#405873!important}
     #crackmodeDashboard .dashboard-answer input {accent-color:#1769c2}
-    #crackmodeDashboard #adminDashboard {grid-column:1/-1;margin-top:22px!important}
-    #crackmodeDashboard #adminDashboard h2 {padding-bottom:10px;border-bottom:1px solid #e9eff6;font-size:20px}
+    #crackmodeDashboard #adminDashboard {display:block;margin-top:22px!important;padding:24px!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(34,65,105,.055)!important}
+    #crackmodeDashboard .admin-dashboard-heading {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 18px;margin-bottom:18px;border-bottom:1px solid #e9eff6}
+    #crackmodeDashboard .admin-dashboard-heading h2 {margin:3px 0 5px;padding:0!important;border:0!important;font-size:24px!important;color:#1d3858!important}
+    #crackmodeDashboard .admin-dashboard-heading p:last-child {margin:0;color:#71839a!important;font-size:13px}
+    #crackmodeDashboard .admin-dashboard-badge {flex:0 0 auto;padding:8px 11px;border:1px solid #d8e9fb;border-radius:999px;background:#edf5ff;color:#1769c2;font-size:10px;font-weight:800;letter-spacing:.08em}
+    #crackmodeDashboard #adminDashboard .admin-section-title {margin:22px 0 8px;color:#1d3858;font-size:16px}
+    #crackmodeDashboard #adminDashboard .admin-status {color:#71839a;font-size:12px}
+    #crackmodeDashboard #adminDashboard .dashboard-button {margin:4px 0 12px}
+    #crackmodeDashboard #adminDashboard hr.admin-divider {height:1px;margin:24px 0;border:0;background:#e9eff6}
+    #crackmodeDashboard #adminDashboard h2:not(.admin-dashboard-heading h2) {padding-bottom:10px;border-bottom:1px solid #e9eff6;font-size:19px}
     #crackmodeDashboard .table-scroll {overflow-x:auto;border:1px solid #e4edf6;border-radius:10px}
     #crackmodeDashboard table {min-width:620px;background:#fff}
     #crackmodeDashboard th {background:#f0f6fd;color:#3b5674;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
@@ -1511,9 +1519,9 @@ if (loginForm) {
           <div class="dashboard-card-heading"><span>08</span><h2>Recent Activity</h2></div>
           <div id="dashboardRecentActivity" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading recent activity...</p></div>
         </article>
-        <article class="dashboard-card">
+        <article class="dashboard-card" id="dashboardAchievements">
           <div class="dashboard-card-heading"><span>09</span><h2>Achievements</h2></div>
-          <p class="dashboard-empty">Certificates and milestones will appear here when achievement tracking is added.</p>
+          <p class="dashboard-empty">Your certificates and learning milestones will appear here when achievement tracking is available.</p>
         </article>
       </div>
 
@@ -1522,9 +1530,16 @@ if (loginForm) {
         id="adminDashboard"
         style="display:none">
 
-        <h2>Admin Dashboard</h2>
+        <div class="admin-dashboard-heading">
+          <div>
+            <p class="dashboard-eyebrow">CRACKMODE MANAGEMENT</p>
+            <h2>Admin Dashboard</h2>
+            <p>Manage student accounts and review incoming enquiries from one workspace.</p>
+          </div>
+          <span class="admin-dashboard-badge">ADMIN WORKSPACE</span>
+        </div>
 
-        <p>Registered student accounts</p>
+        <h3 class="admin-section-title">Registered student accounts</h3>
 
         <p id="adminStudentStatus" class="admin-status">
           Loading student accounts...
