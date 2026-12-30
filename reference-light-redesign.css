@@ -286,3 +286,51 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
  .beginner-syllabus-grid{grid-template-columns:1fr}
  .beginner-tests-card,.beginner-test-mount{padding:18px!important}
 }
+
+
+/* Unified light admin workspace for course, content and exam studios */
+#crackmodeAdminContent,#cmExamStudio{box-sizing:border-box;margin:24px 0;padding:clamp(18px,2.5vw,30px)!important;border:1px solid #dce7f2!important;border-radius:20px!important;background:#fff!important;color:#263f5c!important;box-shadow:0 12px 34px rgba(29,66,108,.065)!important}
+#crackmodeAdminContent * ,#cmExamStudio *{box-sizing:border-box}
+#crackmodeAdminContent h2,#crackmodeAdminContent h3,#cmExamStudio h2,#cmExamStudio h3{color:#1d3858!important}
+#crackmodeAdminContent p,#crackmodeAdminContent small,#cmExamStudio p,#cmExamStudio small{color:#71839a}
+#crackmodeAdminContent .cm-admin-head,#crackmodeAdminContent .cm-admin-list-head,#cmExamStudio header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+#crackmodeAdminContent .cm-admin-head h2,#cmExamStudio header h2{margin:3px 0 6px;font-size:clamp(22px,2.4vw,29px)}
+#crackmodeAdminContent .cm-admin-head p:last-child,#cmExamStudio header p{margin:0;color:#71839a!important}
+#crackmodeAdminContent .cm-admin-eyebrow,#cmExamStudio header small{color:#1769c2!important;font-size:10px;font-weight:900;letter-spacing:.14em}
+#crackmodeAdminContent .cm-admin-tag{padding:7px 11px;border:1px solid #c8def4;border-radius:99px;background:#eff6ff;color:#1769c2;font-size:10px;font-weight:900}
+#crackmodeAdminContent .cm-admin-tabs,#cmExamStudio .cmx-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;padding:6px;border-radius:12px;background:#f1f6fc}
+#crackmodeAdminContent button,#cmExamStudio button{border:1px solid #d5e2ef;border-radius:9px;background:#fff;color:#46617e;padding:10px 14px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+#crackmodeAdminContent button:hover,#cmExamStudio button:hover{border-color:#8db9e6;background:#edf5ff;color:#155fae}
+#crackmodeAdminContent .cm-admin-tabs button.is-active,#cmExamStudio .cmx-tabs button[aria-selected=true]{border-color:#1769c2;background:#1769c2;color:#fff}
+#crackmodeAdminContent .cm-admin-columns,#cmExamStudio .cmx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#crackmodeAdminContent .cm-admin-form,#cmExamStudio form{display:grid;gap:12px;align-content:start;min-width:0;padding:20px;border:1px solid #e0eaf4;border-radius:15px;background:#f8fbff}
+#crackmodeAdminContent .cm-admin-form-wide{max-width:760px}
+#crackmodeAdminContent .cm-admin-form h3,#cmExamStudio form h3{margin:0 0 4px;font-size:17px}
+#crackmodeAdminContent label,#cmExamStudio label{display:grid;gap:6px;min-width:0;color:#405873;font-size:12px;font-weight:800}
+#crackmodeAdminContent input,#crackmodeAdminContent select,#crackmodeAdminContent textarea,#cmExamStudio input,#cmExamStudio select,#cmExamStudio textarea{width:100%;min-width:0;max-width:100%;padding:11px 12px;border:1px solid #ccd9e7;border-radius:9px;background:#fff;color:#253c58;font:inherit;font-size:13px;outline:none}
+#crackmodeAdminContent input:focus,#crackmodeAdminContent select:focus,#crackmodeAdminContent textarea:focus,#cmExamStudio input:focus,#cmExamStudio select:focus,#cmExamStudio textarea:focus{border-color:#4b91d3;box-shadow:0 0 0 3px rgba(23,105,194,.1)}
+#crackmodeAdminContent .cm-check,#cmExamStudio label:has(input[type=checkbox]){display:flex;align-items:center;gap:9px}
+#crackmodeAdminContent .cm-check input,#cmExamStudio input[type=checkbox]{width:16px;height:16px;accent-color:#1769c2}
+#crackmodeAdminContent .cm-admin-form>button[type=submit],#cmExamStudio form>button[type=submit]{justify-self:start;border-color:#1769c2;background:#1769c2;color:#fff}
+#crackmodeAdminContent .cm-admin-form>button[type=submit]:hover,#cmExamStudio form>button[type=submit]:hover{background:#10589f}
+#crackmodeAdminContent .cm-admin-status,#cmExamStudio [role=status]{min-height:18px;margin:0;font-size:12px}
+#crackmodeAdminContent .cm-admin-status[data-state=error]{color:#b42318}
+#crackmodeAdminContent .cm-admin-status[data-state=ok]{color:#16805d}
+#crackmodeAdminContent .cm-admin-list-head{margin:26px 0 10px}
+#crackmodeAdminContent .cm-admin-list-head h3{margin:0;font-size:17px}
+#crackmodeAdminContent .cm-admin-list,#cmExamStudio .cmx-list{display:grid;gap:9px;margin:10px 0 20px}
+#crackmodeAdminContent .cm-admin-row,#cmExamStudio .cmx-item{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0;padding:14px 15px;border:1px solid #e1eaf3;border-radius:12px;background:#fff;color:#304966}
+#crackmodeAdminContent .cm-admin-row>div:first-child,#cmExamStudio .cmx-item>div:first-child{min-width:0}
+#crackmodeAdminContent .cm-admin-row strong,#cmExamStudio .cmx-item strong{display:block;color:#233f5e;font-size:13px}
+#crackmodeAdminContent .cm-admin-row small,#cmExamStudio .cmx-item small{display:block;margin-top:5px;color:#7c8da2;font-size:11px;overflow-wrap:anywhere}
+#crackmodeAdminContent .cm-admin-actions,#cmExamStudio .cmx-item>div:last-child{display:flex;flex-wrap:wrap;gap:7px}
+#crackmodeAdminContent .cm-danger,#cmExamStudio .cmx-danger{border-color:#f0c9c6;background:#fff5f4;color:#b42318}
+#crackmodeAdminContent .cm-danger:hover,#cmExamStudio .cmx-danger:hover{border-color:#dc8b84;background:#feeceb;color:#912018}
+#cmExamStudio [hidden],#crackmodeAdminContent [hidden]{display:none!important}
+@media(max-width:760px){
+ #crackmodeAdminContent .cm-admin-columns,#cmExamStudio .cmx-grid{grid-template-columns:1fr}
+ #crackmodeAdminContent .cm-admin-row,#cmExamStudio .cmx-item{align-items:flex-start;flex-direction:column}
+ #crackmodeAdminContent .cm-admin-actions,#cmExamStudio .cmx-item>div:last-child{width:100%}
+ #crackmodeAdminContent .cm-admin-actions button,#cmExamStudio .cmx-item>div:last-child button{flex:1}
+ #crackmodeAdminContent .cm-admin-head,#cmExamStudio header{align-items:flex-start;flex-direction:column}
+}
