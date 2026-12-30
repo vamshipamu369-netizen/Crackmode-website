@@ -136,11 +136,11 @@ begin
   from public.test_questions where test_id = p_test_id;
   v_answer_count := jsonb_array_length(p_answers);
   if v_question_count = 0 or v_answer_count <> v_question_count then
-    raise exception 'Please answer every question before submitting.';
+    raise exception 'Please submit an answer entry for every question.';
   end if;
 
   for q in
-    select id, correct_option, points
+    select id, correct_option, points, options
     from public.test_questions
     where test_id = p_test_id
   loop
@@ -154,86 +154,11 @@ begin
     if a->>'selected_option' is null or a->>'selected_option' = 'null' then
       continue;
     end if;
-    if (a->>'selected_option') !~ '^[0-9]+
-    if (a->>'selected_option')::integer < 0
-       or (a->>'selected_option')::integer >= (
-         select jsonb_array_length(options)
-         from public.test_questions where id = q.id
-       ) then
-      raise exception 'One or more selected options are invalid.';
-    end if;
-    if (a->>'selected_option')::integer = q.correct_option then
-      v_score := v_score + q.points;
-    end if;
-  end loop;
-
-  if v_total <= 0 or v_total <> v_test.total_marks then
-    raise exception 'Assessment question marks must add up to the published total marks.';
-  end if;
-
-  v_percentage := round((v_score / v_total) * 100, 2);
-  v_passed := v_percentage >= v_test.pass_percentage;
-
-  insert into public.test_attempts
-    (student_id, test_id, score, total_marks, score_percentage, passed)
-  values
-    (v_student, p_test_id, v_score, v_total, v_percentage, v_passed);
-
-  insert into public.student_level_progress
-    (student_id, level, best_score, total_marks, score_percentage, passed, unlocked, updated_at)
-  values
-    (v_student, v_test.level, v_score, v_total, v_percentage, v_passed, true, now())
-  on conflict (student_id, level) do update set
-    best_score = case
-      when public.student_level_progress.score_percentage is null
-        or excluded.score_percentage > public.student_level_progress.score_percentage
-      then excluded.best_score else public.student_level_progress.best_score end,
-    total_marks = case
-      when public.student_level_progress.score_percentage is null
-        or excluded.score_percentage > public.student_level_progress.score_percentage
-      then excluded.total_marks else public.student_level_progress.total_marks end,
-    score_percentage = greatest(
-      coalesce(public.student_level_progress.score_percentage, 0),
-      excluded.score_percentage
-    ),
-    passed = public.student_level_progress.passed or excluded.passed,
-    unlocked = true,
-    updated_at = now();
-
-  if v_passed then
-    v_next := case v_test.level
-      when 'beginner' then 'intermediate'
-      when 'intermediate' then 'advanced'
-      when 'advanced' then 'expert'
-      else null
-    end;
-    if v_next is not null then
-      insert into public.student_level_progress
-        (student_id, level, unlocked, updated_at)
-      values (v_student, v_next, true, now())
-      on conflict (student_id, level) do update set
-        unlocked = true,
-        updated_at = now();
-    end if;
-  end if;
-
-  return jsonb_build_object(
-    'score', v_score,
-    'total_marks', v_total,
-    'percentage', v_percentage,
-    'passed', v_passed,
-    'pass_percentage', v_test.pass_percentage,
-    'next_level_unlocked', v_passed and v_test.level <> 'expert'
-  );
-end;
-$$; then
+    if (a->>'selected_option') !~ '^[0-9]+$' then
       raise exception 'One or more answers are invalid.';
     end if;
     if (a->>'selected_option')::integer < 0
-       or (a->>'selected_option')::integer >= (
-         select jsonb_array_length(options)
-         from public.test_questions where id = q.id
-       ) then
+       or (a->>'selected_option')::integer >= jsonb_array_length(q.options) then
       raise exception 'One or more selected options are invalid.';
     end if;
     if (a->>'selected_option')::integer = q.correct_option then
