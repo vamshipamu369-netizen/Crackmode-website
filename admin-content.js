@@ -88,40 +88,7 @@ async function initAdminContent() {
 }
 
 function addStyles() {
-  if (document.getElementById('cmAdminContentStyles')) return;
-  const style = document.createElement('style');
-  style.id = 'cmAdminContentStyles';
-  style.textContent = `
-    #crackmodeAdminContent{margin:24px 0;padding:24px;background:#151D32;border:1px solid #283550;border-radius:18px;color:#F8FAFC}
-    #crackmodeAdminContent *{box-sizing:border-box}
-    #crackmodeAdminContent .cm-admin-head,#crackmodeAdminContent .cm-admin-list-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-    #crackmodeAdminContent h2,#crackmodeAdminContent h3{color:#F8FAFC;margin:0 0 8px}
-    #crackmodeAdminContent p,#crackmodeAdminContent small{color:#AAB6CC}
-    #crackmodeAdminContent .cm-admin-eyebrow{color:#60A5FA;font-size:11px;font-weight:800;letter-spacing:1.5px;margin:0 0 6px}
-    #crackmodeAdminContent .cm-admin-tag{padding:7px 10px;border:1px solid #8B5CF6;border-radius:30px;color:#C4B5FD;font-size:10px;font-weight:800}
-    #crackmodeAdminContent .cm-admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
-    #crackmodeAdminContent button{border:1px solid #344563;background:#1C2740;color:#EAF2FF;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}
-    #crackmodeAdminContent button:hover,#crackmodeAdminContent button.is-active{background:#3B82F6;border-color:#3B82F6;color:white}
-    #crackmodeAdminContent .cm-admin-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-    #crackmodeAdminContent .cm-admin-form{display:grid;gap:11px;padding:18px;border:1px solid #283550;border-radius:14px;background:#10182B;align-content:start}
-    #crackmodeAdminContent .cm-admin-form-wide{max-width:720px}
-    #crackmodeAdminContent label{display:grid;gap:6px;color:#DCE7F8;font-size:12px;font-weight:700}
-    #crackmodeAdminContent input,#crackmodeAdminContent select,#crackmodeAdminContent textarea{width:100%;min-width:0;border:1px solid #344563;border-radius:8px;padding:10px;background:#0B1020;color:#F8FAFC;font:inherit}
-    #crackmodeAdminContent .cm-check{display:flex;align-items:center;gap:9px}
-    #crackmodeAdminContent .cm-check input{width:auto}
-    #crackmodeAdminContent .cm-admin-form button{background:#3B82F6;border:0}
-    #crackmodeAdminContent .cm-admin-status{font-size:12px;min-height:16px;margin:0}
-    #crackmodeAdminContent .cm-admin-list-head{margin:24px 0 10px}
-    #crackmodeAdminContent .cm-admin-list{display:grid;gap:8px}
-    #crackmodeAdminContent .cm-admin-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#10182B;border:1px solid #283550;border-radius:10px;min-width:0}
-    #crackmodeAdminContent .cm-admin-row strong{display:block;color:#F8FAFC;overflow-wrap:anywhere}
-    #crackmodeAdminContent .cm-admin-row small{display:block;margin-top:4px}
-    #crackmodeAdminContent .cm-admin-row .cm-admin-actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
-    #crackmodeAdminContent .cm-admin-row .cm-danger{border-color:#7F1D1D;color:#FCA5A5}
-    #crackmodeAdminContent [hidden]{display:none!important}
-    @media(max-width:760px){#crackmodeAdminContent{padding:16px}.cm-admin-columns{grid-template-columns:1fr!important}#crackmodeAdminContent .cm-admin-row{align-items:flex-start;flex-direction:column}#crackmodeAdminContent .cm-admin-row .cm-admin-actions{width:100%}}
-  `;
-  document.head.appendChild(style);
+  // Styling is provided by reference-light-redesign.css so the admin studio matches the rest of the site.
 }
 
 function bindTabs(root) {
