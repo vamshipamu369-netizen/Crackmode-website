@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 /* ==================================
    CRACKMODE COMPLETE WEBSITE DESIGN
@@ -3673,4 +3674,405 @@ body.crackmode-tab-view .topbar { display: none; }
 }
 @media (max-width: 360px) {
   .shortcut-grid { grid-template-columns: 1fr; }
+}
+
+
+/* =========================================================
+   CRACKMODE PREMIUM DARK DESIGN SYSTEM
+   Shared across homepage, authentication, student/admin,
+   recruitment, learning, assessment and resource pages.
+========================================================= */
+:root {
+  --cm-bg: #0B1020;
+  --cm-card: #151D32;
+  --cm-card-2: #1C2740;
+  --cm-blue: #3B82F6;
+  --cm-blue-light: #60A5FA;
+  --cm-violet: #8B5CF6;
+  --cm-text: #F8FAFC;
+  --cm-muted: #AAB6CC;
+  --cm-border: #283550;
+  --cm-success: #22C55E;
+  --cm-warning: #F59E0B;
+  --cm-error: #EF4444;
+
+  /* Legacy variable aliases used by existing components. */
+  --ink: var(--cm-text);
+  --muted: var(--cm-muted);
+  --navy: var(--cm-bg);
+  --blue: var(--cm-blue);
+  --blue2: var(--cm-blue-light);
+  --pale: var(--cm-card-2);
+  --line: var(--cm-border);
+  --green: var(--cm-success);
+  --purple: var(--cm-violet);
+  --accent: var(--cm-warning);
+  --coral: var(--cm-error);
+  --cyan: var(--cm-blue-light);
+  --white: var(--cm-text);
+  --shadow: 0 12px 30px rgba(0,0,0,.24);
+}
+
+html, body {
+  background: var(--cm-bg) !important;
+  color: var(--cm-text) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+body { line-height: 1.65; }
+body, main, #crackmodeDashboard { background-color: var(--cm-bg) !important; }
+h1, h2, h3, h4, h5, h6,
+.hero h1, .resources-grid h2, .cta-inner h2,
+.dashboard-heading h1, .dashboard-card h2,
+.shortcut-home-heading h1 {
+  color: var(--cm-text) !important;
+  font-family: 'Inter', sans-serif !important;
+}
+p, li, label, small, .hero-lead, .hero-note,
+.shortcut-home-heading p, .daily-plan-grid p,
+.dashboard-empty, .dashboard-heading > p:last-child {
+  color: var(--cm-muted) !important;
+}
+a { color: var(--cm-blue-light); }
+a:hover { color: var(--cm-blue-light); }
+
+.topbar {
+  background: #080D19 !important;
+  color: var(--cm-muted) !important;
+  border-bottom: 1px solid var(--cm-border) !important;
+}
+.site-header {
+  background: rgba(11,16,32,.96) !important;
+  color: var(--cm-text) !important;
+  border-bottom: 1px solid var(--cm-border) !important;
+  backdrop-filter: blur(14px);
+}
+#mainNav > a {
+  color: var(--cm-muted) !important;
+}
+#mainNav > a:hover,
+#mainNav > a:focus-visible,
+#mainNav > a[aria-current="page"] {
+  color: var(--cm-blue-light) !important;
+}
+.brand, .brand small, .brand-accent { color: var(--cm-text) !important; }
+.brand-accent { color: var(--cm-blue-light) !important; }
+.menu-toggle {
+  color: var(--cm-text) !important;
+  background: var(--cm-card-2) !important;
+  border: 1px solid var(--cm-border) !important;
+}
+#mainNav .nav-login {
+  background: var(--cm-blue) !important;
+  color: #fff !important;
+  border-color: var(--cm-blue) !important;
+}
+
+main > section,
+.shortcut-home,
+.hero,
+.section,
+.resources-section,
+.jobs-section,
+.classes-section,
+.contact-section,
+.daily-plan-section,
+body.crackmode-tab-view main > section[data-tab-page="true"] {
+  background: var(--cm-bg) !important;
+  color: var(--cm-text) !important;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(139,92,246,.13), transparent 34%),
+    radial-gradient(ellipse at 12% 85%, rgba(59,130,246,.10), transparent 38%),
+    var(--cm-bg) !important;
+}
+.eyebrow, .shortcut-home-heading .eyebrow,
+.dashboard-eyebrow {
+  color: var(--cm-blue-light) !important;
+}
+.hero h1 em, .resources-grid h2 em { color: var(--cm-blue-light) !important; }
+.hero-lead, .hero-note, .section p, .contact-grid p { color: var(--cm-muted) !important; }
+
+.hero-card, .shortcut-card, .job-card, .course-card,
+.resource-card, .resource-item, .daily-plan-grid article,
+.contact-form, .contact-detail, .faq-item,
+.faq-list details, .exam-card, .test-card,
+.leaderboard-card, .result-card, .profile-card,
+.dashboard-card, .dashboard-level-item,
+.dashboard-assessment, .dashboard-question,
+.job-admin-panel, .job-admin-list-row,
+.beginner-info-grid article, .beginner-tests-card,
+.beginner-stage-card, .beginner-test-mount,
+#crackmodeDashboard .dashboard-card,
+#crackmodeDashboard .dashboard-level-item {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+  border: 1px solid var(--cm-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.20) !important;
+}
+.shortcut-card:hover, .job-card:hover, .course-card:hover,
+.resource-card:hover, .beginner-stage-card:hover {
+  background: var(--cm-card-2) !important;
+  border-color: var(--cm-blue) !important;
+  box-shadow: 0 14px 30px rgba(0,0,0,.26) !important;
+  transform: translateY(-2px);
+}
+.shortcut-icon, .contact-detail > span,
+#crackmodeDashboard .dashboard-shortcuts a > span {
+  background: rgba(59,130,246,.14) !important;
+  color: var(--cm-blue-light) !important;
+}
+.shortcut-card b, .dashboard-shortcuts strong,
+.shortcut-home-heading h1 { color: var(--cm-text) !important; }
+.shortcut-card small, .dashboard-shortcuts small { color: var(--cm-muted) !important; }
+.shortcut-arrow { color: var(--cm-blue-light) !important; }
+.dashboard-homebar { color: var(--cm-muted) !important; }
+.dashboard-homebar a { color: var(--cm-blue-light) !important; }
+
+.btn, .dashboard-button, #crackmodeDashboard .dashboard-button,
+button.primary, .auth-welcome-primary {
+  border-radius: 10px !important;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+.btn-primary, .hero-actions .btn-primary, .apply-form .btn-primary,
+.dashboard-button.primary, button.primary, .auth-welcome-primary,
+#crackmodeDashboard .dashboard-button {
+  background: var(--cm-blue) !important;
+  color: #fff !important;
+  border: 1px solid var(--cm-blue) !important;
+  box-shadow: none !important;
+}
+.btn-primary:hover, .dashboard-button.primary:hover,
+button.primary:hover, #crackmodeDashboard .dashboard-button:hover,
+.auth-welcome-primary:hover {
+  background: var(--cm-blue-light) !important;
+  color: #0B1020 !important;
+  border-color: var(--cm-blue-light) !important;
+}
+.btn-outline, .btn-light, .btn-white,
+.dashboard-button:not(.primary), .auth-welcome-secondary {
+  background: var(--cm-card-2) !important;
+  color: var(--cm-text) !important;
+  border: 1px solid var(--cm-border) !important;
+}
+.btn-outline:hover, .btn-light:hover, .btn-white:hover,
+.auth-welcome-secondary:hover {
+  background: rgba(96,165,250,.14) !important;
+  border-color: var(--cm-blue-light) !important;
+  color: var(--cm-blue-light) !important;
+}
+#dashboardLogout, #crackmodeDashboard #dashboardLogout,
+button.danger, .btn-danger {
+  background: var(--cm-error) !important;
+  color: #fff !important;
+  border-color: var(--cm-error) !important;
+}
+
+input, select, textarea,
+body input, body select, body textarea,
+.modal input, .modal select, .modal textarea,
+.apply-form input, .apply-form select, .apply-form textarea,
+.job-admin-form input, .job-admin-form select, .job-admin-form textarea,
+#crackmodeDashboard input, #crackmodeDashboard select,
+#crackmodeDashboard textarea {
+  background: var(--cm-card-2) !important;
+  color: var(--cm-text) !important;
+  -webkit-text-fill-color: var(--cm-text) !important;
+  border: 1px solid var(--cm-border) !important;
+  color-scheme: dark !important;
+  border-radius: 9px;
+}
+input::placeholder, textarea::placeholder,
+body input::placeholder, body textarea::placeholder {
+  color: var(--cm-muted) !important;
+  -webkit-text-fill-color: var(--cm-muted) !important;
+  opacity: .85;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--cm-blue-light) !important;
+  outline: 3px solid rgba(96,165,250,.16) !important;
+  box-shadow: 0 0 0 1px rgba(96,165,250,.16) !important;
+}
+
+.modal {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+  border: 1px solid var(--cm-border) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.48) !important;
+}
+.modal h2, .modal label, .contact-form label,
+.contact-grid label, .job-admin-panel h2,
+.job-admin-panel label { color: var(--cm-text) !important; }
+.modal-backdrop { background: rgba(3,7,18,.78) !important; }
+#authWelcomeScreen {
+  background:
+    radial-gradient(ellipse at 82% 16%, rgba(139,92,246,.18), transparent 36%),
+    radial-gradient(ellipse at 15% 82%, rgba(59,130,246,.16), transparent 40%),
+    var(--cm-bg) !important;
+}
+#authWelcomeScreen .auth-welcome-card {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+  border: 1px solid var(--cm-border) !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.38) !important;
+}
+#authWelcomeScreen .auth-welcome-quote {
+  color: var(--cm-text) !important;
+  -webkit-text-fill-color: var(--cm-text) !important;
+}
+
+#crackmodeDashboard {
+  min-height: 100vh !important;
+  padding: 32px 0 !important;
+  background: var(--cm-bg) !important;
+  color: var(--cm-text) !important;
+}
+#crackmodeDashboard .dashboard-heading,
+#crackmodeDashboard .dashboard-heading.beginner-page-heading {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+  border: 1px solid var(--cm-border) !important;
+  border-left: 4px solid var(--cm-blue) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.22) !important;
+}
+#crackmodeDashboard .dashboard-heading h1,
+#crackmodeDashboard .dashboard-card-heading h2,
+#crackmodeDashboard .dashboard-card h2,
+#crackmodeDashboard .dashboard-card h3,
+#adminDashboard h2 { color: var(--cm-text) !important; }
+#crackmodeDashboard .dashboard-heading .dashboard-eyebrow,
+#crackmodeDashboard .dashboard-eyebrow { color: var(--cm-blue-light) !important; }
+#crackmodeDashboard .dashboard-heading > p:last-child,
+#crackmodeDashboard .dashboard-section-grid p,
+#crackmodeDashboard .dashboard-profile-grid p,
+#crackmodeDashboard .dashboard-empty,
+#crackmodeDashboard .dashboard-profile-grid span,
+#crackmodeDashboard #dashboardProfileStatus,
+#crackmodeDashboard #dashboardAvatarStatus,
+#crackmodeDashboard .dashboard-level-item p,
+#crackmodeDashboard .dashboard-assessment-heading p,
+#crackmodeDashboard .dashboard-assessment-status {
+  color: var(--cm-muted) !important;
+}
+#crackmodeDashboard .dashboard-profile-grid p,
+#crackmodeDashboard .dashboard-profile-form,
+#crackmodeDashboard .dashboard-avatar-form,
+#crackmodeDashboard .study-planner-summary > div,
+#crackmodeDashboard .study-planner-task,
+#crackmodeDashboard .dashboard-assessment,
+#crackmodeDashboard .dashboard-question {
+  background: var(--cm-card-2) !important;
+  border: 1px solid var(--cm-border) !important;
+}
+#crackmodeDashboard .dashboard-profile-grid strong,
+#crackmodeDashboard .dashboard-level-item h3,
+#crackmodeDashboard .dashboard-level-score { color: var(--cm-text) !important; }
+#crackmodeDashboard .dashboard-resource-link { color: var(--cm-blue-light) !important; }
+#crackmodeDashboard .dashboard-level-item.is-locked { background: #11192B !important; }
+#crackmodeDashboard .level-node {
+  border-color: var(--cm-border) !important;
+  box-shadow: none !important;
+}
+#crackmodeDashboard .dashboard-level-item:after { border-color: var(--cm-border) !important; }
+#crackmodeDashboard .dashboard-avatar {
+  background: linear-gradient(135deg,var(--cm-blue),var(--cm-violet)) !important;
+  border-color: var(--cm-border) !important;
+  box-shadow: none !important;
+}
+#adminDashboard table, #crackmodeDashboard table {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+}
+#adminDashboard th, #crackmodeDashboard th {
+  background: var(--cm-card-2) !important;
+  color: var(--cm-blue-light) !important;
+  border-color: var(--cm-border) !important;
+}
+#adminDashboard td, #crackmodeDashboard td {
+  color: var(--cm-text) !important;
+  border-color: var(--cm-border) !important;
+}
+#adminDashboard .admin-divider, #crackmodeDashboard hr {
+  border-color: var(--cm-border) !important;
+}
+.dashboard-progress, .progress-track, .study-planner-track {
+  background: var(--cm-card-2) !important;
+}
+.dashboard-progress > span, .progress-track > span,
+.study-planner-track span { background: var(--cm-blue) !important; }
+
+.beginner-page-heading, .beginner-info-grid article,
+.beginner-stage-card, .beginner-tests-card,
+.beginner-test-summary > *, .beginner-complete-note {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+  border-color: var(--cm-border) !important;
+}
+.beginner-page-heading h1, .beginner-page-heading p,
+.beginner-info-grid strong, .beginner-tests-card h2 {
+  color: var(--cm-text) !important;
+}
+.beginner-info-grid small, .beginner-stage-card small,
+.beginner-page-links { color: var(--cm-muted) !important; }
+.beginner-back-link { color: var(--cm-blue-light) !important; }
+.beginner-stage-card.is-current,
+.beginner-stage-card.is-passed,
+.beginner-stage-card.is-locked {
+  background: var(--cm-card-2) !important;
+  border-color: var(--cm-border) !important;
+}
+.beginner-result-score { color: var(--cm-success) !important; }
+
+.filter, .job-filter, .tab-page-toolbar {
+  background: var(--cm-card) !important;
+  color: var(--cm-muted) !important;
+  border-color: var(--cm-border) !important;
+}
+.filter.active, .job-filter.active {
+  background: var(--cm-blue) !important;
+  color: #fff !important;
+  border-color: var(--cm-blue) !important;
+}
+.tab-page-toolbar a { color: var(--cm-blue-light) !important; }
+.cta-section {
+  background: var(--cm-card) !important;
+  color: var(--cm-text) !important;
+  border-color: var(--cm-border) !important;
+}
+.cta-section h2, .cta-section p { color: var(--cm-text) !important; }
+.eyebrow-light { color: var(--cm-blue-light) !important; }
+.footer {
+  background: #080D19 !important;
+  color: var(--cm-muted) !important;
+  border-top: 1px solid var(--cm-border) !important;
+}
+.footer h2, .footer h3, .footer p, .footer a,
+.footer-bottom, .footer-links a { color: var(--cm-muted) !important; }
+.footer-links a:hover { color: var(--cm-blue-light) !important; }
+.toast { background: var(--cm-card-2) !important; color: var(--cm-text) !important; border: 1px solid var(--cm-border) !important; }
+.badge-success, .status-success, .text-success { color: var(--cm-success) !important; }
+.badge-warning, .status-warning, .text-warning { color: var(--cm-warning) !important; }
+.badge-error, .status-error, .text-error { color: var(--cm-error) !important; }
+
+@media (max-width: 768px) {
+  #mainNav, #mainNav.active, #mainNav.open {
+    background: var(--cm-card) !important;
+    border-color: var(--cm-border) !important;
+    box-shadow: 0 18px 38px rgba(0,0,0,.42) !important;
+  }
+  #mainNav > a { color: var(--cm-muted) !important; }
+  #mainNav > a:hover, #mainNav > a:focus-visible {
+    color: var(--cm-blue-light) !important;
+    background: var(--cm-card-2) !important;
+  }
+  .site-header { background: rgba(11,16,32,.98) !important; }
+}
+@media (max-width: 650px) {
+  #crackmodeDashboard .dashboard-heading { padding: 20px !important; }
+  #crackmodeDashboard .dashboard-card { padding: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
