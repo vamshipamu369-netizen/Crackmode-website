@@ -1301,6 +1301,113 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-level-item.is-locked { background: #11192B !important; }
     #crackmodeDashboard .dashboard-level-item:after { border-color: #283550 !important; }
     #crackmodeDashboard .level-node { border-color: #283550 !important; box-shadow: none !important; }
+
+    /* CrackMode reference-led student and admin dashboard layout */
+    #crackmodeDashboard {
+      display:block!important;
+      min-height:calc(100vh - 70px);
+      padding:30px 0 64px!important;
+      background:#f3f7fc!important;
+      color:#1b2b43!important;
+      font-family:"DM Sans",Arial,sans-serif;
+    }
+    #crackmodeDashboard > .container {width:min(1440px,calc(100% - 40px));max-width:1440px;margin:0 auto}
+    #crackmodeDashboard .dashboard-heading {
+      padding:28px 32px!important;
+      margin:0 0 16px!important;
+      border:1px solid #d9e7f5!important;
+      border-radius:18px!important;
+      background:linear-gradient(115deg,#e8f3ff 0%,#f8fbff 65%,#e4f1ff 100%)!important;
+      box-shadow:0 10px 28px rgba(35,78,125,.07)!important;
+      color:#183453!important;
+    }
+    #crackmodeDashboard .dashboard-heading h1 {margin:5px 0 8px;color:#17375d!important;font-size:clamp(28px,3vw,38px);letter-spacing:-.04em}
+    #crackmodeDashboard .dashboard-heading .dashboard-eyebrow,
+    #crackmodeDashboard .dashboard-eyebrow {color:#216bb4!important;font-size:11px;font-weight:800;letter-spacing:.12em}
+    #crackmodeDashboard .dashboard-heading>p:last-child {margin:0;color:#637991!important}
+    #crackmodeDashboard .dashboard-homebar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;padding:0 2px}
+    #crackmodeDashboard .dashboard-homebar a {color:#1769c2;font-size:13px;font-weight:700;text-decoration:none}
+    #crackmodeDashboard .dashboard-homebar span {color:#8292a6;font-size:10px;font-weight:800;letter-spacing:.12em}
+    #crackmodeDashboard .dashboard-layout {display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
+    #crackmodeDashboard .dashboard-sidebar {position:sticky;top:96px;min-width:0;padding:18px;background:#fff;border:1px solid #dce6f1;border-radius:18px;box-shadow:0 10px 28px rgba(34,65,105,.07)}
+    #crackmodeDashboard .dashboard-sidebar-brand {display:flex;align-items:center;gap:11px;padding:4px 5px 18px;margin-bottom:12px;border-bottom:1px solid #edf1f6;color:#1d3858;font-family:Manrope,sans-serif;font-weight:800;font-size:17px}
+    #crackmodeDashboard .dashboard-sidebar-brand small {display:block;margin-top:2px;color:#8a9aaf;font:700 9px "DM Sans",sans-serif;letter-spacing:.12em}
+    #crackmodeDashboard .dashboard-sidebar-mark {display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eaf3ff;color:#1769c2;font-size:15px}
+    #crackmodeDashboard .dashboard-shortcuts {display:grid;gap:5px}
+    #crackmodeDashboard .dashboard-shortcuts a {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;column-gap:9px;padding:10px 9px;border:1px solid transparent;border-radius:10px;background:transparent;color:#52657d;text-decoration:none;transition:background .18s,border-color .18s}
+    #crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible {background:#edf5ff;border-color:#d8e9fb;color:#155fae;outline:none}
+    #crackmodeDashboard .dashboard-shortcuts a>span {grid-row:span 2;display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#f0f6fd;color:#2878c5;font-size:15px}
+    #crackmodeDashboard .dashboard-shortcuts strong {font-size:12px;font-weight:800;line-height:1.25}
+    #crackmodeDashboard .dashboard-shortcuts small {margin-top:2px;color:#8a98aa;font-size:10px;line-height:1.3}
+    #crackmodeDashboard .dashboard-content {min-width:0}
+    #crackmodeDashboard .dashboard-card {min-width:0;margin:0 0 18px!important;padding:22px!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(34,65,105,.055)!important;color:#233a56!important}
+    #crackmodeDashboard .dashboard-card h2,#crackmodeDashboard .dashboard-card h3 {color:#1d3858!important}
+    #crackmodeDashboard .dashboard-card p,#crackmodeDashboard .dashboard-empty {color:#71839a!important}
+    #crackmodeDashboard .dashboard-account {display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);gap:16px 22px;align-items:start}
+    #crackmodeDashboard .dashboard-profile-hero {grid-column:1/-1;display:flex;align-items:center;gap:15px;margin:0 0 2px}
+    #crackmodeDashboard .dashboard-profile-hero h2 {margin:2px 0 3px;font-size:22px}
+    #crackmodeDashboard .dashboard-avatar {width:66px;height:66px;flex:0 0 66px;border:3px solid #e5f1fc;background:#eaf3ff;color:#1769c2;box-shadow:none}
+    #crackmodeDashboard .dashboard-profile-grid {grid-column:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+    #crackmodeDashboard .dashboard-profile-grid p {display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:11px 12px;background:#f6f9fd!important;border:1px solid #e5edf6!important;border-radius:10px}
+    #crackmodeDashboard .dashboard-profile-grid span {color:#8292a6!important;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    #crackmodeDashboard .dashboard-profile-grid strong {overflow-wrap:anywhere;color:#263f5c!important;font-size:12px}
+    #crackmodeDashboard .dashboard-avatar-form,#crackmodeDashboard .dashboard-profile-form {margin:0;padding:14px;background:#f7faff!important;border:1px solid #e3edf7!important;border-radius:12px}
+    #crackmodeDashboard .dashboard-avatar-form {grid-column:2;grid-row:2}
+    #crackmodeDashboard .dashboard-profile-form {grid-column:2;grid-row:3}
+    #crackmodeDashboard .dashboard-avatar-form label,#crackmodeDashboard .dashboard-profile-form label {display:block;margin-bottom:7px;color:#405873!important;font-size:12px;font-weight:800}
+    #crackmodeDashboard .dashboard-profile-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #crackmodeDashboard .dashboard-profile-actions input {min-width:0;flex:1}
+    #crackmodeDashboard .dashboard-profile-form p,#crackmodeDashboard #dashboardAvatarStatus {margin:8px 0 0;color:#8493a6!important;font-size:10px}
+    #crackmodeDashboard .dashboard-button {padding:10px 14px!important;border:1px solid #1769c2!important;border-radius:9px!important;background:#1769c2!important;color:#fff!important;font-size:12px;font-weight:800;cursor:pointer}
+    #crackmodeDashboard .dashboard-button:hover {background:#10589f!important}
+    #crackmodeDashboard #dashboardLogout {grid-column:1/-1;justify-self:start;background:#fff!important;border-color:#d4e0ed!important;color:#52657d!important}
+    #crackmodeDashboard .dashboard-section-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    #crackmodeDashboard .dashboard-section-grid .dashboard-card {margin:0!important}
+    #crackmodeDashboard .dashboard-section-grid .dashboard-study-planner-card,
+    #crackmodeDashboard .dashboard-section-grid .dashboard-primary-card {grid-column:span 1}
+    #crackmodeDashboard .dashboard-card-heading {display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    #crackmodeDashboard .dashboard-card-heading>span {display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf3ff;color:#1769c2;font-size:11px;font-weight:800}
+    #crackmodeDashboard .dashboard-card-heading h2 {margin:0;font-size:17px}
+    #crackmodeDashboard .dashboard-list-item,#crackmodeDashboard .dashboard-mini-card,#crackmodeDashboard .dashboard-progress-summary,#crackmodeDashboard .dashboard-assessment {background:#f7faff!important;border:1px solid #e4edf6!important;border-radius:11px;color:#2b425e!important}
+    #crackmodeDashboard .dashboard-list-item strong,#crackmodeDashboard .dashboard-mini-card h3 {color:#263f5c!important}
+    #crackmodeDashboard .dashboard-list-item small,#crackmodeDashboard .dashboard-meta {color:#8292a6!important}
+    #crackmodeDashboard .dashboard-content-link,#crackmodeDashboard .dashboard-resource-link {color:#1769c2!important}
+    #crackmodeDashboard .dashboard-progress-summary strong {color:#1769c2!important}
+    #crackmodeDashboard .dashboard-question {background:#fff!important;border:1px solid #dce6f1!important;border-radius:11px}
+    #crackmodeDashboard .dashboard-question legend {color:#263f5c!important}
+    #crackmodeDashboard .dashboard-answer {color:#405873!important}
+    #crackmodeDashboard .dashboard-answer input {accent-color:#1769c2}
+    #crackmodeDashboard #adminDashboard {grid-column:1/-1;margin-top:22px!important}
+    #crackmodeDashboard #adminDashboard h2 {padding-bottom:10px;border-bottom:1px solid #e9eff6;font-size:20px}
+    #crackmodeDashboard .table-scroll {overflow-x:auto;border:1px solid #e4edf6;border-radius:10px}
+    #crackmodeDashboard table {min-width:620px;background:#fff}
+    #crackmodeDashboard th {background:#f0f6fd;color:#3b5674;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+    #crackmodeDashboard td {color:#526780;font-size:12px}
+    #crackmodeDashboard input,#crackmodeDashboard select,#crackmodeDashboard textarea {max-width:100%;border:1px solid #ccd9e7;border-radius:8px;background:#fff;color:#253c58}
+    @media(max-width:1050px) {
+      #crackmodeDashboard .dashboard-layout {grid-template-columns:210px minmax(0,1fr);gap:15px}
+      #crackmodeDashboard .dashboard-account {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-profile-grid,#crackmodeDashboard .dashboard-avatar-form,#crackmodeDashboard .dashboard-profile-form {grid-column:1;grid-row:auto}
+    }
+    @media(max-width:760px) {
+      #crackmodeDashboard > .container {width:calc(100% - 28px)}
+      #crackmodeDashboard .dashboard-layout {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-sidebar {position:static;padding:12px}
+      #crackmodeDashboard .dashboard-sidebar-brand {padding:2px 4px 10px;margin-bottom:8px}
+      #crackmodeDashboard .dashboard-shortcuts {display:flex;overflow-x:auto;gap:7px;padding-bottom:4px;scroll-snap-type:x proximity}
+      #crackmodeDashboard .dashboard-shortcuts a {flex:0 0 158px;scroll-snap-align:start;background:#f8fbff;border-color:#e7eef6}
+      #crackmodeDashboard .dashboard-section-grid {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-section-grid .dashboard-card {grid-column:1}
+      #crackmodeDashboard .dashboard-profile-grid {grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:480px) {
+      #crackmodeDashboard .dashboard-heading {padding:22px 18px!important}
+      #crackmodeDashboard .dashboard-card {padding:17px!important}
+      #crackmodeDashboard .dashboard-homebar span {display:none}
+      #crackmodeDashboard .dashboard-profile-grid {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-profile-actions {align-items:stretch;flex-direction:column}
+      #crackmodeDashboard .dashboard-profile-actions>* {width:100%}
+    }
   `;
 
   document.head.appendChild(dashboardStyles);
@@ -1327,6 +1434,7 @@ if (loginForm) {
       </div>
 
       <div class="dashboard-homebar"><a href="./index.html">← Back to CrackMode home</a><span>STUDENT DASHBOARD</span></div>
+      <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
         <a href="#dailyStudyPlanner"><span>◷</span><strong>Daily Planner</strong><small>Plan today's study</small></a>
         <a href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt and review</small></a>
@@ -1339,8 +1447,7 @@ if (loginForm) {
         <a href="#dashboardRecentActivity"><span>▤</span><strong>Recent Activity</strong><small>Your latest actions</small></a>
         <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
         <a href="./beginner.html"><span>🌱</span><strong>Beginner Practice</strong><small>10 learning stages</small></a>
-      </nav>
-
+      </nav></aside><div class="dashboard-content">
       <div class="dashboard-card dashboard-account">
         <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
         <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
@@ -1477,6 +1584,8 @@ if (loginForm) {
           </table>
         </div>
 
+      </div>
+      </div>
       </div>
     </div>
   `;
