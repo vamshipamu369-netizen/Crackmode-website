@@ -2677,7 +2677,47 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       target?.scrollIntoView({behavior:'smooth',block:'center'});
     }));
     updateExamProgress();
-    form?.addEventListener('submit',async event=>{event.preventDefault();const button=form.querySelector('.beginner-submit'),status=form.querySelector('.beginner-submit-status');const answers=data.questions.map(q=>{const selected=form.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked');return {question_id:q.id,selected_option:selected?Number(selected.value):null};});if(answers.some(a=>a.selected_option===null)){status.textContent='Please answer all 50 questions before submitting.';return;}button.disabled=true;button.textContent='Checking your answers...';status.textContent='Your score is being checked securely.';const result=await supabase.rpc('submit_beginner_stage',{p_session_id:data.session_id,p_answers:answers});if(result.error){status.textContent=result.error.message||'Submission failed.';button.disabled=false;button.textContent='Try submitting again';return;}const score=result.data;mount.innerHTML='<div class="beginner-result"><p class="dashboard-eyebrow">STAGE '+stage+' RESULT</p><h2>'+(score.passed?'🏆 Perfect score!':'Keep practising')+'</h2><p class="beginner-result-score">'+Number(score.score).toFixed(1)+' / 25 marks</p><p>'+score.correct_count+' correct out of 50 · '+(score.passed?'Passed':'Not passed')+'</p><p>'+(score.passed?(score.completed?'You have completed all 10 Beginner stages!':'Stage '+score.next_stage+' is now unlocked.'):'You did not score 25/25. Your Beginner journey has been reset to Stage 1.')+'</p><a class="btn btn-primary" href="./beginner.html">'+(score.passed?'Continue to stages':'Return to Stage 1')+'</a></div>';});
+    form?.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button=form.querySelector('.beginner-submit');
+      const status=form.querySelector('.beginner-submit-status');
+      const answers=data.questions.map(q=>{
+        const selected=form.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked');
+        return {question_id:q.id,selected_option:selected?Number(selected.value):null};
+      });
+      const unanswered=answers.filter(answer=>answer.selected_option===null);
+      if(unanswered.length){
+        status.textContent=unanswered.length+' question'+(unanswered.length===1?' is':'s are')+' still unanswered. Please complete every question before submitting.';
+        const firstMissing=data.questions.find(q=>answers.find(answer=>answer.question_id===q.id)?.selected_option===null);
+        const firstMissingField=firstMissing&&$('#beginner-question-'+CSS.escape(String(firstMissing.id)),mount);
+        firstMissingField?.scrollIntoView({behavior:'smooth',block:'center'});
+        firstMissingField?.querySelector('input')?.focus({preventScroll:true});
+        return;
+      }
+      if(!window.confirm('Submit Stage '+stage+' now? You have answered all 50 questions. Your answers will be checked securely.'))return;
+      button.disabled=true;
+      button.textContent='Checking your answers...';
+      status.textContent='Your score is being checked securely. Please keep this page open.';
+      try{
+        const result=await supabase.rpc('submit_beginner_stage',{p_session_id:data.session_id,p_answers:answers});
+        if(result.error)throw result.error;
+        const score=result.data;
+        if(!score||typeof score!=='object'||!Number.isFinite(Number(score.score))||!Number.isFinite(Number(score.correct_count))){
+          throw new Error('The server returned an invalid result. Please contact support before retrying.');
+        }
+        const passed=Boolean(score.passed);
+        const resultTitle=passed?'🏆 Perfect score!':'Keep practising';
+        const resultMessage=passed
+          ?(score.completed?'You have completed all 10 Beginner stages!':'Stage '+Number(score.next_stage)+' is now unlocked.')
+          :'You did not score 25/25. Your Beginner journey has been reset to Stage 1.';
+        mount.innerHTML='<div class="beginner-result"><p class="dashboard-eyebrow">STAGE '+stage+' RESULT</p><h2>'+resultTitle+'</h2><p class="beginner-result-score">'+Number(score.score).toFixed(1)+' / 25 marks</p><p>'+Number(score.correct_count)+' correct out of 50 · '+(passed?'Passed':'Not passed')+'</p><p>'+escapeHTML(resultMessage)+'</p><a class="btn btn-primary" href="./beginner.html">'+(passed?'Continue to stages':'Return to Stage 1')+'</a></div>';
+      }catch(error){
+        console.error('Beginner stage submission failed:',error);
+        status.textContent=error?.message||'Submission failed. Check your connection and try again.';
+        button.disabled=false;
+        button.textContent='Try submitting again';
+      }
+    });
   }
 
 
