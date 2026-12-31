@@ -450,3 +450,45 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 #cmExamStudio #cmxQuestionCancel:hover{background:#edf5ff}
 #cmExamStudio .cmx-question-actions .cmx-danger{border-color:#f0c9c6;background:#fff5f4;color:#b42318}
 @media(max-width:620px){#cmExamStudio .cmx-question-actions{width:100%}#cmExamStudio .cmx-question-actions button{flex:1}}
+
+
+/* CrackMode approved dark-neon visual direction */
+:root{--cm-ink:#f4f5ff;--cm-muted:#a9b3d0;--cm-blue:#6d5cff;--cm-blue2:#238bff;--cm-pale:#151b3a;--cm-line:#29345e;--cm-bg:#080d25;--cm-card:#111936;--cm-green:#24d6b0;--cm-shadow:0 18px 48px rgba(0,0,0,.28);--cm-radius:18px}
+html,body{background:#080d25!important;color:#f4f5ff!important}
+body{background:radial-gradient(ellipse at 78% 0%,rgba(74,49,190,.18),transparent 38%),#080d25!important;color:#f4f5ff!important}
+.topbar{background:#080d25!important;color:#aeb8d8!important;border-bottom:1px solid #202b54!important}
+.site-header{background:rgba(8,13,37,.94)!important;border-bottom:1px solid #202b54!important;box-shadow:0 8px 28px rgba(0,0,0,.2)!important}
+#mainNav a{color:#c8d0eb!important}
+#mainNav a:hover{color:#9c8dff!important}
+.menu-toggle{background:#151d40!important;color:#fff!important;border-color:#303d70!important}
+.btn-primary{background:linear-gradient(110deg,#5635e8,#286cff)!important;border-color:#654cff!important;color:#fff!important;box-shadow:0 8px 24px rgba(86,53,232,.28)!important}
+.btn-outline{background:#111936!important;color:#b8adff!important;border-color:#414d82!important}
+.crackmode-hero,.hero{background:radial-gradient(ellipse at 82% 28%,rgba(88,59,230,.3),transparent 34%),linear-gradient(120deg,#090f2d,#111942 58%,#17124a)!important;border-bottom:1px solid #26315d!important}
+.crackmode-hero h1,.hero h1,.shortcut-home-heading h1,.section-heading h2{color:#f5f6ff!important}
+.crackmode-hero h1 span{color:#9b8cff!important}
+.crackmode-hero-copy>p,.section-heading p,.shortcut-home-heading p{color:#aab5d4!important}
+.crackmode-hero-panel,.shortcut-card,.daily-plan-grid article,.job-card,.class-card,.course-card,.resource-card,.notice-box,.apply-form,.dashboard-card,.admin-card,.panel,.content-card{background:linear-gradient(145deg,#151e42,#101832)!important;color:#edf0ff!important;border:1px solid #2a3768!important;box-shadow:0 14px 36px rgba(0,0,0,.24)!important}
+.crackmode-hero-panel-title,.shortcut-card b,.daily-plan-grid h3,.job-card h3,.class-card h3{color:#f2f3ff!important}
+.crackmode-hero-panel-top,.crackmode-hero-panel-foot,.shortcut-card small,.daily-plan-grid p,.job-card p,.class-card p{color:#a6b2d2!important}
+.crackmode-feature-icon,.shortcut-icon{background:#222b59!important;color:#9d8cff!important}
+.shortcut-home{background:#0b112b!important}
+.shortcut-card:hover{border-color:#7565ef!important;box-shadow:0 18px 38px rgba(50,37,140,.25)!important}
+.section{background:transparent!important}
+.section-pill,.filter-tabs{background:#1a2348!important;color:#b9b0ff!important;border-color:#344174!important}
+.filter{color:#aab5d4!important}
+.filter.active{background:#29366b!important;color:#fff!important}
+.notice-box{background:#2a2440!important;border-color:#62502e!important}
+.apply-section{background:#0d1532!important}
+input,select,textarea{background:#0d1530!important;color:#f1f3ff!important;border-color:#34416d!important}
+input::placeholder,textarea::placeholder{color:#8290b4!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(112,91,255,.2)!important;border-color:#7868ff!important}
+.footer{background:#070b1e!important;color:#aeb9d8!important;border-top:1px solid #202b54!important}
+.modal{background:#111936!important;color:#f4f5ff!important;border-color:#303c6b!important}
+.modal h2,.modal label{color:#f0f2ff!important}
+.modal-backdrop{background:rgba(2,5,18,.82)!important}
+.home-value-strip{background:#0e1632!important;border-color:#26315d!important}
+.home-value-grid>a{background:#141e40!important;border-color:#2a3768!important;color:#e8ebff!important}
+.home-value-grid b{color:#f0f2ff!important}.home-value-grid small{color:#9ba8ca!important}
+.home-value-icon{background:#242b5c!important;color:#a99aff!important}
+.exam-category-grid>*{background:#141e40!important;color:#f0f2ff!important;border-color:#2a3768!important}
+@media(max-width:900px){#mainNav{background:#111936!important;border-color:#303c6b!important}}
