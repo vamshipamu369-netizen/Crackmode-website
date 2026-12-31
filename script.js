@@ -2039,6 +2039,18 @@ async function loadDashboardLearningContent(session) {
     return result.value.data || [];
   });
   const enrollments = data[0], materials = data[1], tests = data[2], attempts = data[3], progress = data[4], classes = data[5], notifications = data[6];
+  let historicalTestTitles = new Map((tests || []).map(test => [test.id, test.title]));
+  if (attempts && attempts.length) {
+    const historicalIds = [...new Set(attempts.map(attempt => attempt.test_id).filter(Boolean))];
+    if (historicalIds.length) {
+      const historicalTests = await supabase.from('practice_tests').select('id,title').in('id', historicalIds);
+      if (historicalTests.error) {
+        console.warn('Historical examination titles could not be loaded:', historicalTests.error);
+      } else {
+        historicalTestTitles = new Map((historicalTests.data || []).map(test => [test.id, test.title]));
+      }
+    }
+  }
 
   if (enrollments) {
     const courseIds = [...new Set(enrollments.map(row => row.course_id).filter(Boolean))];
@@ -2086,18 +2098,19 @@ async function loadDashboardLearningContent(session) {
     const bestScore = completedAttempts
       ? Math.max(...attempts.map(attempt => Number(attempt.score_percentage || 0)))
       : 0;
-    const testTitles = new Map((tests || []).map(test => [test.id, test.title]));
+    const passRate = completedAttempts ? passedAttempts / completedAttempts * 100 : 0;
     const summary = completedAttempts
       ? '<div class="dashboard-history-summary">' +
         '<div><strong>' + completedAttempts + '</strong><span>Recent attempts</span></div>' +
         '<div><strong>' + passedAttempts + '</strong><span>Passed</span></div>' +
+        '<div><strong>' + passRate.toFixed(1) + '%</strong><span>Pass rate</span></div>' +
         '<div><strong>' + averageScore.toFixed(1) + '%</strong><span>Average score</span></div>' +
         '<div><strong>' + bestScore.toFixed(1) + '%</strong><span>Best score</span></div>' +
         '</div>'
       : '';
     const rows = completedAttempts ? attempts.map(attempt =>
       '<article class="dashboard-list-item dashboard-history-item"><div><strong>' +
-      escapeHTML(testTitles.get(attempt.test_id) || 'Practice assessment') +
+      escapeHTML(historicalTestTitles.get(attempt.test_id) || 'Practice assessment') +
       '</strong><small>' + (attempt.passed ? 'Passed' : 'Not passed') + ' · ' +
       escapeHTML(attempt.attempted_at ? new Date(attempt.attempted_at).toLocaleString('en-IN') : 'Date unavailable') +
       '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0).toFixed(1) +
