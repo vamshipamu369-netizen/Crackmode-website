@@ -1579,10 +1579,11 @@ if (loginForm) {
           </label>
           <button type="button" class="dashboard-button" id="refreshAdminAssessmentResults">Refresh Results</button>
         </div>
+        <div id="adminAssessmentResultsSummary" class="admin-results-summary" aria-live="polite"></div>
         <div class="table-scroll">
           <table>
-            <thead><tr><th>Date</th><th>Assessment</th><th>Student ID</th><th>Score</th><th>Result</th></tr></thead>
-            <tbody id="adminAssessmentResultsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+            <thead><tr><th>Date</th><th>Assessment</th><th>Student</th><th>Student ID</th><th>Score</th><th>Result</th></tr></thead>
+            <tbody id="adminAssessmentResultsBody"><tr><td colspan="6">Loading...</td></tr></tbody>
           </table>
         </div>
 
@@ -1728,9 +1729,11 @@ if (loginForm) {
   async function loadAdminAssessmentResults() {
     const status = $('#adminAssessmentResultsStatus');
     const body = $('#adminAssessmentResultsBody');
+    const summary = $('#adminAssessmentResultsSummary');
     if (!status || !body || !currentSession?.user?.id) return;
     status.textContent = 'Loading recorded assessment attempts...';
-    body.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    body.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
+    if (summary) summary.innerHTML = '';
     try {
       const { data: attempts, error } = await supabase.from('test_attempts')
         .select('id,student_id,test_id,score,total_marks,score_percentage,passed,attempted_at')
@@ -1745,25 +1748,67 @@ if (loginForm) {
         if (testsError) throw testsError;
         titles = new Map((tests || []).map(test => [test.id, test.title]));
       }
+
+      // Reuse the existing admin-only user-list function to resolve attempt IDs
+      // to names and email addresses. Result rows remain usable if lookup fails.
+      let students = new Map();
+      let studentLookupAvailable = false;
+      try {
+        const { data: studentData, error: studentError } = await supabase.functions.invoke(ADMIN_FUNCTION, { body: {} });
+        if (studentError) throw studentError;
+        if (studentData?.success === true && Array.isArray(studentData.students)) {
+          studentLookupAvailable = true;
+          students = new Map(studentData.students.map(student => {
+            const id = student.id || student.user_id || student.uid || student.student_id;
+            return [String(id || ''), {
+              name: student.name || student.full_name || student.user_metadata?.full_name || '',
+              email: student.email || ''
+            }];
+          }).filter(([id]) => id));
+        }
+      } catch (lookupError) {
+        console.warn('Admin student names could not be resolved for assessment results:', lookupError);
+      }
+
       const search = $('#adminAssessmentResultsSearch');
+      const passedCount = rows.filter(row => row.passed).length;
+      const averageScore = rows.length
+        ? rows.reduce((total, row) => total + Number(row.score_percentage || 0), 0) / rows.length
+        : 0;
+      const passRate = rows.length ? passedCount / rows.length * 100 : 0;
+      if (summary) {
+        summary.innerHTML = rows.length
+          ? '<div><strong>' + rows.length + '</strong><span>Attempts</span></div>' +
+            '<div><strong>' + passedCount + '</strong><span>Passed</span></div>' +
+            '<div><strong>' + passRate.toFixed(1) + '%</strong><span>Pass rate</span></div>' +
+            '<div><strong>' + averageScore.toFixed(1) + '%</strong><span>Average score</span></div>'
+          : '<p>No assessment attempts have been recorded yet.</p>';
+      }
       const render = (query = '') => {
         const q = String(query).trim().toLowerCase();
-        const filtered = rows.filter(row =>
-          String(row.student_id || '').toLowerCase().includes(q) ||
-          String(titles.get(row.test_id) || '').toLowerCase().includes(q)
-        );
-        body.innerHTML = filtered.length ? filtered.map(row => '<tr><td>' +
-          escapeHTML(formatDate(row.attempted_at)) + '</td><td>' +
-          escapeHTML(titles.get(row.test_id) || 'Assessment') + '</td><td><code>' +
-          escapeHTML(row.student_id || 'Unavailable') + '</code></td><td>' +
-          Number(row.score || 0) + ' / ' + Number(row.total_marks || 0) + ' (' +
-          Number(row.score_percentage || 0).toFixed(1) + '%)</td><td><strong class="' +
-          (row.passed ? 'admin-result-passed' : 'admin-result-failed') + '">' +
-          (row.passed ? 'Passed' : 'Not passed') + '</strong></td></tr>').join('') :
-          '<tr><td colspan="5">' + (rows.length ? 'No attempts match this search.' : 'No assessment attempts have been recorded yet.') + '</td></tr>';
+        const filtered = rows.filter(row => {
+          const student = students.get(String(row.student_id || '')) || {};
+          return String(row.student_id || '').toLowerCase().includes(q) ||
+            String(student.name || '').toLowerCase().includes(q) ||
+            String(student.email || '').toLowerCase().includes(q) ||
+            String(titles.get(row.test_id) || '').toLowerCase().includes(q);
+        });
+        body.innerHTML = filtered.length ? filtered.map(row => {
+          const student = students.get(String(row.student_id || '')) || {};
+          return '<tr><td>' + escapeHTML(formatDate(row.attempted_at)) + '</td><td>' +
+            escapeHTML(titles.get(row.test_id) || 'Assessment') + '</td><td>' +
+            escapeHTML(student.name || student.email || (studentLookupAvailable ? 'Student account unavailable' : 'Name lookup unavailable')) +
+            '</td><td><code>' + escapeHTML(row.student_id || 'Unavailable') + '</code></td><td>' +
+            Number(row.score || 0) + ' / ' + Number(row.total_marks || 0) + ' (' +
+            Number(row.score_percentage || 0).toFixed(1) + '%)</td><td><strong class="' +
+            (row.passed ? 'admin-result-passed' : 'admin-result-failed') + '">' +
+            (row.passed ? 'Passed' : 'Not passed') + '</strong></td></tr>';
+        }).join('') : '<tr><td colspan="6">' +
+          (rows.length ? 'No attempts match this search.' : 'No assessment attempts have been recorded yet.') + '</td></tr>';
         status.textContent = q
           ? 'Showing ' + filtered.length + ' of ' + rows.length + ' recorded attempts.'
-          : 'Showing ' + rows.length + ' recent assessment attempts.';
+          : 'Showing ' + rows.length + ' recent assessment attempts.' +
+            (studentLookupAvailable ? ' Student details lookup completed.' : ' Student names could not be resolved; IDs are shown instead.');
       };
       render(search?.value || '');
       if (search && search.dataset.bound !== 'true') {
@@ -1773,7 +1818,7 @@ if (loginForm) {
     } catch (error) {
       console.error('Admin assessment results error:', error);
       status.textContent = 'Assessment results could not be loaded. ' + (error.message || 'Check admin read permissions for test_attempts and practice_tests.');
-      body.innerHTML = '<tr><td colspan="5">Results are unavailable until the database grants this admin account read access.</td></tr>';
+      body.innerHTML = '<tr><td colspan="6">Results are unavailable until the database grants this admin account read access.</td></tr>';
     }
   }
 
