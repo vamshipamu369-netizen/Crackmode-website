@@ -4165,3 +4165,33 @@ body{background:var(--cm-bg)!important;color:var(--cm-text)!important}
 .crackmode-hero-orbit.orbit-b{width:320px;height:320px;border-style:dashed}
 @media(max-width:850px){.crackmode-hero{padding:54px 0!important}.crackmode-hero-grid{grid-template-columns:1fr;gap:28px}.crackmode-hero-visual{min-height:350px}.crackmode-hero-copy{text-align:center}.crackmode-hero-copy>p{margin-inline:auto}.crackmode-hero-actions,.crackmode-hero-points{justify-content:center}}
 @media(max-width:480px){.crackmode-hero-copy h1{font-size:36px;letter-spacing:-1.4px}.crackmode-hero-panel{padding:18px}.crackmode-hero-visual{min-height:330px}.crackmode-hero-orbit.orbit-a{width:310px;height:310px}.crackmode-hero-orbit.orbit-b{width:260px;height:260px}}
+
+
+/* Student profile identity in the public home navigation after sign-in. */
+#mainNav .nav-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+#mainNav .nav-student-avatar,
+#mainNav .nav-student-avatar-fallback {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,.85);
+}
+#mainNav .nav-student-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-size: 13px;
+  font-weight: 800;
+}
+#mainNav .nav-student-avatar-fallback[hidden],
+#mainNav .nav-student-avatar[hidden] { display: none !important; }
+#mainNav .nav-login-label { white-space: nowrap; }
