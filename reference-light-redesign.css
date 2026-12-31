@@ -360,7 +360,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 .beginner-result .btn{display:inline-flex;margin-top:14px}
 
 /* Student assessment history performance summary */
-.dashboard-history-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.dashboard-history-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 14px}
 .dashboard-history-summary>div{display:flex;flex-direction:column;gap:4px;min-width:0;padding:13px;border:1px solid #e2eaf3;border-radius:12px;background:#f7faff}
 .dashboard-history-summary strong{color:#1b5fa7;font-size:21px;font-weight:850;font-variant-numeric:tabular-nums}
 .dashboard-history-summary span{color:#71839a;font-size:11px;line-height:1.35}
