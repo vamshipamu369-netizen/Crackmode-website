@@ -2317,6 +2317,22 @@ async function loadDashboardLearningContent(session) {
         '<div><strong>' + bestScore.toFixed(1) + '%</strong><span>Best score</span></div>' +
         '</div>'
       : '';
+    const trend = completedAttempts
+      ? '<section class="dashboard-score-trend" aria-label="Recent assessment score trend">' +
+        '<div class="dashboard-score-trend-heading"><strong>Recent score trend</strong><span>Last ' + completedAttempts + ' attempts</span></div>' +
+        '<div class="dashboard-score-bars" role="list">' +
+        attempts.slice().reverse().map((attempt, index) => {
+          const score = Math.max(0, Math.min(100, Number(attempt.score_percentage || 0)));
+          const dateLabel = attempt.attempted_at
+            ? new Date(attempt.attempted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+            : 'Date unavailable';
+          const title = historicalTestTitles.get(attempt.test_id) || 'Practice assessment';
+          return '<div class="dashboard-score-bar-item" role="listitem" aria-label="' +
+            escapeHTML(title + ': ' + score.toFixed(1) + ' percent on ' + dateLabel) + '">' +
+            '<strong>' + score.toFixed(0) + '%</strong><span class="dashboard-score-bar-track"><i style="height:' +
+            score + '%"></i></span><small>' + escapeHTML(dateLabel) + '</small></div>';
+        }).join('') + '</div></section>'
+      : '';
     const rows = completedAttempts ? attempts.map(attempt =>
       '<article class="dashboard-list-item dashboard-history-item"><div><strong>' +
       escapeHTML(historicalTestTitles.get(attempt.test_id) || 'Practice assessment') +
@@ -2325,12 +2341,22 @@ async function loadDashboardLearningContent(session) {
       '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0).toFixed(1) +
       '% <small>(' + Number(attempt.score || 0) + '/' + Number(attempt.total_marks || 0) + ')</small></span></article>'
     ).join('') : empty('Your assessment history will appear here after your first test.');
-    setHTML('dashboardLearningHistory', summary + rows);
+    setHTML('dashboardLearningHistory', summary + trend + rows);
   }
 
   if (progress) {
     const completed = progress.filter(item => item.completed).length;
-    setHTML('dashboardLearningProgress', '<div class="dashboard-progress-summary"><strong>' + completed + '</strong><span>completed lesson' + (completed === 1 ? '' : 's') + ' recorded</span></div>' + empty(progress.length ? (progress.length - completed) + ' lesson(s) in progress or not completed.' : 'Your lesson progress will appear after you start an enrolled course.'));
+    const remaining = progress.length - completed;
+    const completionRate = progress.length ? Math.round(completed / progress.length * 100) : 0;
+    const progressVisual = progress.length
+      ? '<div class="dashboard-lesson-progress"><div class="dashboard-lesson-progress-top"><strong>' +
+        completionRate + '%</strong><span>Completion across latest ' + progress.length + ' lesson records</span></div>' +
+        '<div class="dashboard-lesson-progress-track" role="progressbar" aria-label="Recent lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+        completionRate + '"><span style="width:' + completionRate + '%"></span></div>' +
+        '<div class="dashboard-lesson-progress-legend"><span>' + completed + ' completed</span><span>' +
+        remaining + ' in progress / not completed</span></div></div>'
+      : empty('Your lesson progress will appear after you start an enrolled course.');
+    setHTML('dashboardLearningProgress', '<div class="dashboard-progress-summary"><strong>' + completed + '</strong><span>completed lesson' + (completed === 1 ? '' : 's') + ' in latest records</span></div>' + progressVisual);
     setHTML('dashboardRecentActivity', progress.length ? progress.slice(0, 6).map(item =>
       '<article class="dashboard-list-item"><div><strong>' + (item.completed ? 'Lesson completed' : 'Lesson opened') + '</strong><small>' + escapeHTML(item.last_viewed_at ? new Date(item.last_viewed_at).toLocaleString('en-IN') : '') + '</small></div></article>'
     ).join('') : empty('No lesson activity yet.'));
