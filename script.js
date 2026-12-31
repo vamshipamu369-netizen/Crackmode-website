@@ -1586,6 +1586,14 @@ if (loginForm) {
             <tbody id="adminAssessmentResultsBody"><tr><td colspan="6">Loading...</td></tr></tbody>
           </table>
         </div>
+        <h3 class="admin-section-title">Individual Student Performance</h3>
+        <p class="admin-status">Aggregated from the latest 200 recorded attempts.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Student</th><th>Student ID</th><th>Attempts</th><th>Passed</th><th>Average</th><th>Best</th><th>Latest attempt</th></tr></thead>
+            <tbody id="adminStudentPerformanceBody"><tr><td colspan="7">Loading...</td></tr></tbody>
+          </table>
+        </div>
 
         <hr class="admin-divider">
         <h2>Course Enquiries</h2>
@@ -1811,6 +1819,34 @@ if (loginForm) {
             (studentLookupAvailable ? ' Student details lookup completed.' : ' Student names could not be resolved; IDs are shown instead.');
       };
       render(search?.value || '');
+
+      // Build per-student aggregates from the same authorized attempt rows.
+      // No additional database columns or sample data are introduced.
+      const performanceBody = $('#adminStudentPerformanceBody');
+      if (performanceBody) {
+        const byStudent = new Map();
+        rows.forEach(row => {
+          const studentId = String(row.student_id || '');
+          if (!studentId) return;
+          const item = byStudent.get(studentId) || { attempts: 0, passed: 0, scoreTotal: 0, best: 0, latest: null };
+          const percentage = Number(row.score_percentage || 0);
+          item.attempts += 1;
+          item.passed += row.passed ? 1 : 0;
+          item.scoreTotal += percentage;
+          item.best = Math.max(item.best, percentage);
+          if (!item.latest || new Date(row.attempted_at) > new Date(item.latest)) item.latest = row.attempted_at;
+          byStudent.set(studentId, item);
+        });
+        const ranked = [...byStudent.entries()].sort((a, b) => b[1].attempts - a[1].attempts || b[1].scoreTotal / b[1].attempts - a[1].scoreTotal / a[1].attempts);
+        performanceBody.innerHTML = ranked.length ? ranked.map(([studentId, item]) => {
+          const student = students.get(studentId) || {};
+          return '<tr><td>' + escapeHTML(student.name || student.email || 'Student') +
+            '</td><td><code>' + escapeHTML(studentId) + '</code></td><td>' + item.attempts +
+            '</td><td>' + item.passed + '</td><td>' + (item.scoreTotal / item.attempts).toFixed(1) +
+            '%</td><td>' + item.best.toFixed(1) + '%</td><td>' + escapeHTML(formatDate(item.latest)) + '</td></tr>';
+        }).join('') : '<tr><td colspan="7">No student performance data is available yet.</td></tr>';
+      }
+
       if (search && search.dataset.bound !== 'true') {
         search.addEventListener('input', () => render(search.value));
         search.dataset.bound = 'true';
