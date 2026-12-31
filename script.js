@@ -1545,12 +1545,16 @@ if (loginForm) {
           Loading student accounts...
         </p>
 
-        <button
-          type="button"
-          class="dashboard-button"
-          id="refreshAdminStudents">
-          Refresh Students
-        </button>
+        <div class="admin-student-tools">
+          <label for="adminStudentSearch">Search students by name or email</label>
+          <input type="search" id="adminStudentSearch" placeholder="Type a name or email address" autocomplete="off">
+          <button
+            type="button"
+            class="dashboard-button"
+            id="refreshAdminStudents">
+            Refresh Students
+          </button>
+        </div>
 
         <div class="table-scroll">
           <table>
@@ -1747,22 +1751,36 @@ if (loginForm) {
       }
 
       const students = Array.isArray(data.students) ? data.students : [];
-
-      if (students.length === 0) {
-        body.innerHTML =
-          '<tr><td colspan="4">No student accounts found.</td></tr>';
-      } else {
-        body.innerHTML = students.map((student, index) => `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${escapeHTML(student.name || 'Not provided')}</td>
-            <td>${escapeHTML(student.email || '')}</td>
-            <td>${escapeHTML(formatDate(student.registeredAt))}</td>
-          </tr>
-        `).join('');
+      const searchInput = $('#adminStudentSearch');
+      const renderStudents = (query = '') => {
+        const normalizedQuery = String(query).trim().toLowerCase();
+        const filtered = students.filter(student =>
+          String(student.name || '').toLowerCase().includes(normalizedQuery) ||
+          String(student.email || '').toLowerCase().includes(normalizedQuery)
+        );
+        if (!students.length) {
+          body.innerHTML = '<tr><td colspan="4">No student accounts found.</td></tr>';
+        } else if (!filtered.length) {
+          body.innerHTML = '<tr><td colspan="4">No students match this search.</td></tr>';
+        } else {
+          body.innerHTML = filtered.map((student, index) => `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${escapeHTML(student.name || 'Not provided')}</td>
+              <td>${escapeHTML(student.email || '')}</td>
+              <td>${escapeHTML(formatDate(student.registeredAt))}</td>
+            </tr>
+          `).join('');
+        }
+        status.textContent = normalizedQuery
+          ? `Showing ${filtered.length} of ${students.length} registered students.`
+          : `Total registered students: ${students.length}`;
+      };
+      renderStudents(searchInput?.value || '');
+      if (searchInput && searchInput.dataset.bound !== 'true') {
+        searchInput.addEventListener('input', () => renderStudents(searchInput.value));
+        searchInput.dataset.bound = 'true';
       }
-
-      status.textContent = `Total registered students: ${students.length}`;
       adminLoadedUserId = user.id;
       await Promise.all([loadAdminCourseEnquiries(), loadAdminExamRequests(), loadAdminContactEnquiries()]);
 
