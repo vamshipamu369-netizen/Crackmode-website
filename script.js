@@ -1455,6 +1455,37 @@ if (loginForm) {
 
   document.head.appendChild(dashboardStyles);
 
+  /* Final approved dark dashboard skin, applied after legacy dashboard rules. */
+  const dashboardDarkStyles = document.createElement('style');
+  dashboardDarkStyles.id = 'crackmode-dashboard-dark-theme';
+  dashboardDarkStyles.textContent = `
+    #crackmodeDashboard{background:radial-gradient(ellipse at 80% 0%,rgba(80,55,220,.2),transparent 38%),#080d25!important;color:#f4f5ff!important}
+    #crackmodeDashboard .dashboard-heading{background:linear-gradient(115deg,#17194b,#111a3d 62%,#20145c)!important;border-color:#30366f!important;color:#f4f5ff!important;box-shadow:0 16px 42px rgba(0,0,0,.28)!important}
+    #crackmodeDashboard .dashboard-heading h1,#crackmodeDashboard .dashboard-card h2,#crackmodeDashboard .dashboard-card h3,#crackmodeDashboard .dashboard-profile-grid strong,#crackmodeDashboard .dashboard-list-item strong,#crackmodeDashboard .dashboard-mini-card h3{color:#f4f5ff!important}
+    #crackmodeDashboard .dashboard-heading>p:last-child,#crackmodeDashboard .dashboard-card p,#crackmodeDashboard .dashboard-empty,#crackmodeDashboard .dashboard-profile-grid span,#crackmodeDashboard .dashboard-list-item small,#crackmodeDashboard .dashboard-meta{color:#aab5d4!important}
+    #crackmodeDashboard .dashboard-eyebrow,#crackmodeDashboard .dashboard-homebar a,#crackmodeDashboard .dashboard-content-link,#crackmodeDashboard .dashboard-resource-link{color:#a99aff!important}
+    #crackmodeDashboard .dashboard-sidebar,#crackmodeDashboard .dashboard-card,#crackmodeDashboard #adminDashboard{background:linear-gradient(145deg,#151e42,#101832)!important;border-color:#2a3768!important;color:#edf0ff!important;box-shadow:0 14px 36px rgba(0,0,0,.24)!important}
+    #crackmodeDashboard .dashboard-sidebar-brand{color:#f4f5ff!important;border-color:#2a3768!important}
+    #crackmodeDashboard .dashboard-sidebar-brand small{color:#9ba8ca!important}
+    #crackmodeDashboard .dashboard-sidebar-mark,#crackmodeDashboard .dashboard-card-heading>span{background:#252b60!important;color:#aa9cff!important}
+    #crackmodeDashboard .dashboard-shortcuts a{color:#c6cdec!important}
+    #crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible{background:#222b59!important;border-color:#414d82!important;color:#fff!important}
+    #crackmodeDashboard .dashboard-shortcuts a>span{background:#252b60!important;color:#a99aff!important}
+    #crackmodeDashboard .dashboard-profile-grid p,#crackmodeDashboard .dashboard-avatar-form,#crackmodeDashboard .dashboard-profile-form,#crackmodeDashboard .dashboard-list-item,#crackmodeDashboard .dashboard-mini-card,#crackmodeDashboard .dashboard-progress-summary,#crackmodeDashboard .dashboard-assessment,#crackmodeDashboard .dashboard-question{background:#0d1530!important;border-color:#2b3767!important;color:#e8ebff!important}
+    #crackmodeDashboard .dashboard-avatar{background:#242b5c!important;border-color:#414d82!important;color:#fff!important}
+    #crackmodeDashboard .dashboard-avatar-form label,#crackmodeDashboard .dashboard-profile-form label,#crackmodeDashboard .dashboard-question legend{color:#e7eaff!important}
+    #crackmodeDashboard .dashboard-button{background:linear-gradient(110deg,#5635e8,#286cff)!important;border-color:#654cff!important;color:#fff!important}
+    #crackmodeDashboard #dashboardLogout{background:#271b36!important;border-color:#69405a!important;color:#ffc3d1!important}
+    #crackmodeDashboard .table-scroll{border-color:#2b3767!important}
+    #crackmodeDashboard table{background:#0d1530!important}
+    #crackmodeDashboard th{background:#202a54!important;color:#e6eaff!important}
+    #crackmodeDashboard td{color:#c2cbe5!important;border-color:#2b3767!important}
+    #crackmodeDashboard input,#crackmodeDashboard select,#crackmodeDashboard textarea{background:#0b122b!important;color:#f4f5ff!important;border-color:#354272!important}
+    @media(max-width:760px){#crackmodeDashboard .dashboard-shortcuts a{background:#101a38!important;border-color:#2a3768!important}}
+  `;
+  document.head.appendChild(dashboardDarkStyles);
+
+
   /* =======================================
      CREATE DASHBOARD
   ======================================= */
