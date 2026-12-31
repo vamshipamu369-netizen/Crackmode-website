@@ -2077,9 +2077,34 @@ async function loadDashboardLearningContent(session) {
     );
   }
 
-  if (attempts) setHTML('dashboardLearningHistory', attempts.length ? attempts.map(attempt =>
-    '<article class="dashboard-list-item"><div><strong>' + (attempt.passed ? 'Passed assessment' : 'Assessment attempt') + '</strong><small>' + escapeHTML(attempt.attempted_at ? new Date(attempt.attempted_at).toLocaleString('en-IN') : '') + '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0) + '% (' + Number(attempt.score || 0) + '/' + Number(attempt.total_marks || 0) + ')</span></article>'
-  ).join('') : empty('Your assessment history will appear here after your first test.'));
+  if (attempts) {
+    const completedAttempts = attempts.length;
+    const passedAttempts = attempts.filter(attempt => attempt.passed).length;
+    const averageScore = completedAttempts
+      ? attempts.reduce((total, attempt) => total + Number(attempt.score_percentage || 0), 0) / completedAttempts
+      : 0;
+    const bestScore = completedAttempts
+      ? Math.max(...attempts.map(attempt => Number(attempt.score_percentage || 0)))
+      : 0;
+    const testTitles = new Map((tests || []).map(test => [test.id, test.title]));
+    const summary = completedAttempts
+      ? '<div class="dashboard-history-summary">' +
+        '<div><strong>' + completedAttempts + '</strong><span>Recent attempts</span></div>' +
+        '<div><strong>' + passedAttempts + '</strong><span>Passed</span></div>' +
+        '<div><strong>' + averageScore.toFixed(1) + '%</strong><span>Average score</span></div>' +
+        '<div><strong>' + bestScore.toFixed(1) + '%</strong><span>Best score</span></div>' +
+        '</div>'
+      : '';
+    const rows = completedAttempts ? attempts.map(attempt =>
+      '<article class="dashboard-list-item dashboard-history-item"><div><strong>' +
+      escapeHTML(testTitles.get(attempt.test_id) || 'Practice assessment') +
+      '</strong><small>' + (attempt.passed ? 'Passed' : 'Not passed') + ' · ' +
+      escapeHTML(attempt.attempted_at ? new Date(attempt.attempted_at).toLocaleString('en-IN') : 'Date unavailable') +
+      '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0).toFixed(1) +
+      '% <small>(' + Number(attempt.score || 0) + '/' + Number(attempt.total_marks || 0) + ')</small></span></article>'
+    ).join('') : empty('Your assessment history will appear here after your first test.');
+    setHTML('dashboardLearningHistory', summary + rows);
+  }
 
   if (progress) {
     const completed = progress.filter(item => item.completed).length;
