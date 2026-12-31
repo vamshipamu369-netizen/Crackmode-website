@@ -2024,7 +2024,20 @@ function showDashboard(session) {
   if (profileAge) profileAge.textContent = calculateStudentAge(dateOfBirth);
   const dobInput = $('#dashboardDobInput');
   if (dobInput) { dobInput.value = dateOfBirth; dobInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
-  const avatarUrl = user.user_metadata?.avatar_url || '';
+  const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
+  const navAvatar = $('#navStudentAvatar');
+  const navAvatarFallback = $('#navStudentAvatarFallback');
+  const navLoginLabel = $('#mainNav .nav-login-label');
+  if (navAvatar) {
+    navAvatar.hidden = !avatarUrl;
+    if (avatarUrl) navAvatar.src = avatarUrl;
+    navAvatar.alt = name + ' profile photo';
+  }
+  if (navAvatarFallback) {
+    navAvatarFallback.hidden = Boolean(avatarUrl);
+    navAvatarFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+  }
+  if (navLoginLabel) navLoginLabel.textContent = 'My Dashboard';
   const avatarImage = $('#dashboardAvatarImage');
   const avatarFallback = $('#dashboardAvatarFallback');
   if (avatarImage) { avatarImage.src = avatarUrl; avatarImage.hidden = !avatarUrl; }
@@ -2524,6 +2537,8 @@ $('#dashboardAvatarForm')?.addEventListener('submit', async event => {
     currentSession={...currentSession,user:data.user};
     const img=$('#dashboardAvatarImage');if(img){img.src=urlData.publicUrl;img.hidden=false;}
     const fallback=$('#dashboardAvatarFallback');if(fallback)fallback.hidden=true;
+    const navAvatar=$('#navStudentAvatar');if(navAvatar){navAvatar.src=urlData.publicUrl;navAvatar.hidden=false;navAvatar.alt=(currentSession.user.user_metadata?.full_name||currentSession.user.user_metadata?.name||'Student')+' profile photo';}
+    const navFallback=$('#navStudentAvatarFallback');if(navFallback)navFallback.hidden=true;
     if(status)status.textContent='Profile photo updated successfully.';if(input)input.value='';
   }catch(error){console.error('Avatar upload error:',error);if(status)status.textContent=error.message||'Photo upload failed. Check storage setup.';}
   finally{if(button){button.disabled=false;button.textContent='Save photo';}}
@@ -2594,10 +2609,16 @@ function hideDashboard() {
   const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
-    loginButton.textContent = 'Student Login';
+    const label = loginButton.querySelector('.nav-login-label');
+    if (label) label.textContent = 'Student Login';
+    else loginButton.textContent = 'Student Login';
     loginButton.setAttribute('data-open-modal', 'loginModal');
     loginButton.onclick = null;
   }
+  const navAvatar = $('#navStudentAvatar');
+  if (navAvatar) { navAvatar.hidden = true; navAvatar.removeAttribute('src'); }
+  const navFallback = $('#navStudentAvatarFallback');
+  if (navFallback) navFallback.hidden = true;
 
   hideElement($('#navLogout'));
 }
