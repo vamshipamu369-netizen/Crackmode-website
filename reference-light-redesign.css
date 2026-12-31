@@ -492,3 +492,24 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(112,91,255,.2)!im
 .home-value-icon{background:#242b5c!important;color:#a99aff!important}
 .exam-category-grid>*{background:#141e40!important;color:#f0f2ff!important;border-color:#2a3768!important}
 @media(max-width:900px){#mainNav{background:#111936!important;border-color:#303c6b!important}}
+
+
+/* CrackMode dark-neon consistency pass: learning pages, forms, tables and accessibility */
+:root{color-scheme:dark}
+body.beginner-page,body.beginner-test-page,body.beginner-syllabus-page{background:radial-gradient(ellipse at 82% 0%,rgba(89,65,226,.17),transparent 38%),#080d25!important;color:#edf0ff!important}
+.beginner-page .beginner-page-wrap,.beginner-test-page .beginner-page-wrap,.beginner-syllabus-page .beginner-page-wrap{color:#edf0ff!important}
+.beginner-page .beginner-page-heading,.beginner-test-page .beginner-page-heading,.beginner-syllabus-page .beginner-page-heading{background:linear-gradient(115deg,#17194b,#111a3d 62%,#20145c)!important;border:1px solid #30366f!important;border-radius:20px!important;box-shadow:0 16px 42px rgba(0,0,0,.25)!important}
+.beginner-page .beginner-page-heading h1,.beginner-test-page .beginner-page-heading h1,.beginner-syllabus-page .beginner-page-heading h1{color:#f5f6ff!important}
+.beginner-page .beginner-page-heading p,.beginner-test-page .beginner-page-heading p,.beginner-syllabus-page .beginner-page-heading p{color:#b5bee0!important}
+.beginner-page .beginner-back-link,.beginner-test-page .beginner-back-link,.beginner-syllabus-page .beginner-back-link{color:#a99aff!important}
+.beginner-page .beginner-info-grid article,.beginner-test-page .beginner-info-grid article,.beginner-syllabus-page .beginner-info-grid article,.beginner-page .beginner-tests-card,.beginner-test-page .beginner-tests-card,.beginner-syllabus-page .beginner-tests-card{background:linear-gradient(145deg,#151e42,#101832)!important;border:1px solid #2a3768!important;border-radius:16px!important;color:#edf0ff!important;box-shadow:0 14px 36px rgba(0,0,0,.2)!important}
+.beginner-page .beginner-info-grid strong,.beginner-test-page .beginner-info-grid strong,.beginner-syllabus-page .beginner-info-grid strong,.beginner-page .beginner-tests-card h2,.beginner-test-page .beginner-tests-card h2,.beginner-syllabus-page .beginner-tests-card h2{color:#f4f5ff!important}
+.beginner-page .beginner-info-grid small,.beginner-test-page .beginner-info-grid small,.beginner-syllabus-page .beginner-info-grid small{color:#aab5d4!important}
+.beginner-page .dashboard-level-item,.beginner-test-page .dashboard-level-item,.beginner-syllabus-page .dashboard-level-item{background:#101a38!important;border:1px solid #303d70!important;color:#edf0ff!important;border-radius:13px!important}
+.beginner-page .dashboard-level-item h3,.beginner-test-page .dashboard-level-item h3,.beginner-syllabus-page .dashboard-level-item h3{color:#f4f5ff!important}
+.beginner-page .dashboard-level-item p,.beginner-test-page .dashboard-level-item p,.beginner-syllabus-page .dashboard-level-item p{color:#aab5d4!important}
+.beginner-page .dashboard-button,.beginner-test-page .dashboard-button,.beginner-syllabus-page .dashboard-button{background:linear-gradient(110deg,#5635e8,#286cff)!important;border-color:#654cff!important;color:#fff!important}
+body :focus-visible{outline:3px solid rgba(155,141,255,.85)!important;outline-offset:3px}
+button,a,input,select,textarea{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:disabled{opacity:.58;cursor:not-allowed}
+@media(max-width:650px){.beginner-page .beginner-page-wrap,.beginner-test-page .beginner-page-wrap,.beginner-syllabus-page .beginner-page-wrap{padding-top:18px;padding-bottom:36px}.beginner-page .beginner-page-heading,.beginner-test-page .beginner-page-heading,.beginner-syllabus-page .beginner-page-heading{padding:22px 18px!important}}
