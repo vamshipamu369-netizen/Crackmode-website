@@ -670,3 +670,21 @@ body:has(.crackmode-hero) .job-admin-panel input,body:has(.crackmode-hero) .job-
  body:has(.crackmode-hero) .cta-inner{gap:22px}
  body:has(.crackmode-hero) .footer-links{gap:12px 18px}
 }
+
+
+/* Homepage interaction polish, keyboard visibility and reduced-motion support */
+body:has(.crackmode-hero) .btn-primary,body:has(.crackmode-hero) .nav-login{background:linear-gradient(110deg,#6848ee,#2878f4)!important;border:1px solid #7965ff!important;color:#fff!important;box-shadow:0 9px 22px rgba(82,75,210,.22)!important}
+body:has(.crackmode-hero) .btn-primary:hover,body:has(.crackmode-hero) .nav-login:hover{filter:brightness(1.12);transform:translateY(-1px)}
+body:has(.crackmode-hero) .btn-outline{background:rgba(22,32,65,.68)!important;border:1px solid #56618e!important;color:#e6eaff!important}
+body:has(.crackmode-hero) .btn-outline:hover{background:#222d59!important;border-color:#8b7cff!important;color:#fff!important}
+body:has(.crackmode-hero) .btn-white{background:#f3f2ff!important;color:#30256e!important;border:1px solid #fff!important}
+body:has(.crackmode-hero) a:focus-visible,body:has(.crackmode-hero) button:focus-visible,body:has(.crackmode-hero) input:focus-visible,body:has(.crackmode-hero) textarea:focus-visible,body:has(.crackmode-hero) select:focus-visible,body:has(.crackmode-hero) summary:focus-visible{outline:3px solid #a99aff!important;outline-offset:3px!important}
+body:has(.crackmode-hero) .dashboard-assessment,body:has(.crackmode-hero) .dashboard-assessment-result{background:#111d3a!important;border:1px solid #303f6c!important;border-radius:16px!important;color:#e7edff!important}
+body:has(.crackmode-hero) .dashboard-assessment h2,body:has(.crackmode-hero) .dashboard-assessment h3{color:#f2f4ff!important}
+body:has(.crackmode-hero) .dashboard-assessment label{color:#d5def8!important}
+body:has(.crackmode-hero) .dashboard-assessment fieldset{background:#0d1731!important;border:1px solid #354674!important;border-radius:12px!important}
+body:has(.crackmode-hero) .dashboard-assessment legend{color:#f0f2ff!important}
+body:has(.crackmode-hero) .dashboard-assessment input[type=radio],body:has(.crackmode-hero) .dashboard-assessment input[type=checkbox]{accent-color:#8b7bff!important}
+@media(prefers-reduced-motion:reduce){
+ body:has(.crackmode-hero) *,body:has(.crackmode-hero) *:before,body:has(.crackmode-hero) *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
