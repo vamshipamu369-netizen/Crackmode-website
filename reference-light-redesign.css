@@ -394,3 +394,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 #crackmodeDashboard #adminStudentPerformanceBody code{font-size:11px;overflow-wrap:anywhere;color:#526780}
 #crackmodeDashboard #adminStudentPerformanceBody tr:hover{background:#f7faff}
 #crackmodeDashboard #adminStudentPerformanceBody td{font-variant-numeric:tabular-nums}
+
+
+/* Admin exam-wise performance analytics */
+#crackmodeDashboard #adminExamPerformanceBody tr:hover{background:#f7faff}
+#crackmodeDashboard #adminExamPerformanceBody td{font-variant-numeric:tabular-nums}
+#crackmodeDashboard #adminExamPerformanceBody td:first-child{min-width:170px;font-weight:750;color:#294968}
+@media(max-width:620px){#crackmodeDashboard #adminExamPerformanceBody td:first-child{min-width:140px}}
