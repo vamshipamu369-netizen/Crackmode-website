@@ -117,7 +117,9 @@ function bindForms(root) {
   });
   root.querySelector('#cmLiveForm').addEventListener('submit', async e => {
     e.preventDefault(); const f=e.currentTarget,v=Object.fromEntries(new FormData(f));
-    const {error}=await supabase.from('class_sessions').insert({title:v.title.trim(),course_id:v.course_id||null,starts_at:new Date(v.starts_at).toISOString(),meeting_url:v.meeting_url,is_published:f.published.checked});
+    const startsAt=new Date(v.starts_at);
+    if(!v.starts_at||!Number.isFinite(startsAt.getTime())){status('cmLiveStatus','Enter a valid date and time for this live class.',true);return;}
+    const {error}=await supabase.from('class_sessions').insert({title:v.title.trim(),course_id:v.course_id||null,starts_at:startsAt.toISOString(),meeting_url:v.meeting_url,is_published:f.published.checked});
     if(error) status('cmLiveStatus',error.message,true); else {status('cmLiveStatus','Live class scheduled.');f.reset();await loadLiveClasses();}
   });
   root.addEventListener('click', async e => {
