@@ -440,3 +440,13 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 .dashboard-result-details span{padding:10px 12px;border:1px solid #e1eaf3;border-radius:9px;background:#f7faff;color:#687d94;font-size:11px}
 .dashboard-result-details strong{display:block;color:#294968;font-size:17px}
 @media(max-width:600px){.dashboard-exam-progress{top:5px;padding:11px}.dashboard-exam-palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}.dashboard-exam-palette-item{min-height:31px}.dashboard-result-details{gap:6px}.dashboard-result-details span{flex:1 1 28%;padding:8px}}
+
+
+/* Admin question editor controls */
+#cmExamStudio .cmx-question-form-actions,#cmExamStudio .cmx-question-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#cmExamStudio .cmx-question-form-actions button[hidden]{display:none!important}
+#cmExamStudio .cmx-question-actions button{white-space:nowrap}
+#cmExamStudio #cmxQuestionCancel{background:#fff;color:#526982}
+#cmExamStudio #cmxQuestionCancel:hover{background:#edf5ff}
+#cmExamStudio .cmx-question-actions .cmx-danger{border-color:#f0c9c6;background:#fff5f4;color:#b42318}
+@media(max-width:620px){#cmExamStudio .cmx-question-actions{width:100%}#cmExamStudio .cmx-question-actions button{flex:1}}
