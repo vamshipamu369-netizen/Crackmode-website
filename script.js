@@ -2469,6 +2469,10 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     loadAdminStudents(true);
   });
 
+  $('#refreshAdminAssessmentResults')?.addEventListener('click', () => {
+    loadAdminAssessmentResults();
+  });
+
   $('#refreshCourseEnquiries')?.addEventListener('click', () => {
     loadAdminCourseEnquiries();
   });
