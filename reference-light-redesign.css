@@ -375,3 +375,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 #crackmodeDashboard #adminStudentSearch:focus{outline:3px solid #d8eaff;border-color:#6aa5df}
 #crackmodeDashboard #refreshAdminStudents{margin:0!important;white-space:nowrap}
 @media(max-width:520px){#crackmodeDashboard .admin-student-tools{align-items:stretch;flex-direction:column}#crackmodeDashboard #refreshAdminStudents{width:100%}}
+
+/* Admin assessment result status */
+#crackmodeDashboard .admin-result-passed{color:#167447;font-weight:800}
+#crackmodeDashboard .admin-result-failed{color:#a33d43;font-weight:800}
+#crackmodeDashboard #adminAssessmentResultsSearch{width:100%;min-height:42px;padding:9px 12px;border:1px solid #ccd9e7;border-radius:9px;background:#fff;color:#253c58;font:inherit}
+#crackmodeDashboard #adminAssessmentResultsSearch:focus{outline:3px solid #d8eaff;border-color:#6aa5df}
+#crackmodeDashboard #adminAssessmentResultsBody code{font-size:11px;overflow-wrap:anywhere;color:#526780}
