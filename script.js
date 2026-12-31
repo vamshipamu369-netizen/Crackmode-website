@@ -2188,12 +2188,44 @@ async function startDashboardAssessment(testId, session) {
   if (!test || !Array.isArray(test.questions) || !test.questions.length) { panel.innerHTML = '<p class="dashboard-empty">This assessment has no questions yet.</p>'; return; }
   const durationSeconds = Math.max(60, Number(test.duration_minutes || 20) * 60);
   const deadline = Date.now() + durationSeconds * 1000;
-  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}% · <strong id="dashboardAssessmentTimer" aria-live="off">${Math.floor(durationSeconds / 60)}:00</strong> remaining</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div><form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}"><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
+  const questionCount = test.questions.length;
+  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}% · <strong id="dashboardAssessmentTimer" aria-live="off">${Math.floor(durationSeconds / 60)}:00</strong> remaining</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div>
+    <section class="dashboard-exam-progress" aria-label="Assessment answer progress">
+      <div class="dashboard-exam-progress-top"><strong>Question navigator</strong><span id="dashboardAnsweredCount" aria-live="polite">0 of ${questionCount} answered</span></div>
+      <div class="dashboard-exam-progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${questionCount}" aria-valuenow="0"><span id="dashboardAnsweredBar"></span></div>
+      <div class="dashboard-exam-palette" aria-label="Jump to a question">${test.questions.map((q,index)=>`<button type="button" class="dashboard-exam-palette-item" data-question-index="${index}" aria-label="Go to question ${index+1}" aria-current="false">${index+1}</button>`).join('')}</div>
+      <p class="dashboard-exam-palette-help">Select a number to jump to that question. Answered questions are highlighted.</p>
+    </section>
+    <form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question" id="dashboard-question-${index}"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}"><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
   let timerId = null;
   let submitted = false;
   const stopTimer = () => { if (timerId !== null) { clearInterval(timerId); timerId = null; } };
   panel.querySelector('.dashboard-close-test')?.addEventListener('click', () => { stopTimer(); panel.hidden = true; panel.innerHTML = ''; });
   const form = panel.querySelector('#dashboardAssessmentForm');
+  const paletteButtons = [...panel.querySelectorAll('.dashboard-exam-palette-item')];
+  const updateAnswerProgress = () => {
+    const answered = test.questions.reduce((count, q) =>
+      count + (form.querySelector(`input[name="question_${CSS.escape(q.id)}"]:checked`) ? 1 : 0), 0);
+    const countNode = panel.querySelector('#dashboardAnsweredCount');
+    const bar = panel.querySelector('#dashboardAnsweredBar');
+    const track = panel.querySelector('.dashboard-exam-progress-track');
+    if (countNode) countNode.textContent = answered + ' of ' + questionCount + ' answered';
+    if (bar) bar.style.width = (answered / questionCount * 100) + '%';
+    if (track) track.setAttribute('aria-valuenow', String(answered));
+    paletteButtons.forEach((button, index) => {
+      const q = test.questions[index];
+      const selected = form.querySelector(`input[name="question_${CSS.escape(q.id)}"]:checked`);
+      button.classList.toggle('is-answered', Boolean(selected));
+      button.setAttribute('aria-current', 'false');
+    });
+  };
+  form.addEventListener('change', updateAnswerProgress);
+  paletteButtons.forEach(button => button.addEventListener('click', () => {
+    const target = panel.querySelector('#dashboard-question-' + Number(button.dataset.questionIndex));
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    paletteButtons.forEach(item => item.setAttribute('aria-current', String(item === button)));
+  }));
+  updateAnswerProgress();
   const submitAssessment = async (autoSubmitted = false) => {
     if (submitted) return;
     submitted = true;
@@ -2206,7 +2238,8 @@ async function startDashboardAssessment(testId, session) {
     const result = await supabase.rpc('submit_level_test', { p_test_id: test.id, p_answers: answers });
     if (result.error) { submitted = false; status.textContent = result.error.message || 'Could not submit this assessment.'; button.disabled = false; button.textContent = 'Try submitting again'; return; }
     const score = result.data || {};
-    panel.innerHTML = `<div class="dashboard-assessment-result"><h3>Assessment result</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><p>${score.passed ? 'Passed. The next level is now unlocked.' : `Not passed yet. You need at least ${Number(score.pass_percentage ?? 70)}% to unlock the next level.`}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
+    const answeredCount = answers.filter(answer => answer.selected_option !== null).length;
+    panel.innerHTML = `<div class="dashboard-assessment-result"><span class="dashboard-result-kicker">${escapeHTML(test.title || 'Assessment')}</span><h3>${score.passed ? 'Assessment passed' : 'Assessment completed'}</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><div class="dashboard-result-details"><span><strong>${answeredCount}/${questionCount}</strong> answered</span><span><strong>${questionCount - answeredCount}</strong> unanswered</span><span><strong>${Number(score.pass_percentage ?? 70)}%</strong> pass mark</span></div><p>${score.passed ? 'Well done. The next level is now unlocked.' : `Keep practising. You need at least ${Number(score.pass_percentage ?? 70)}% to unlock the next level.`}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
     panel.querySelector('.dashboard-result-close')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
     await loadDashboardLevels(session);
   };
