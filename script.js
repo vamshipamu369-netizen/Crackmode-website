@@ -1595,6 +1595,15 @@ if (loginForm) {
           </table>
         </div>
 
+        <h3 class="admin-section-title">Exam-wise Performance</h3>
+        <p class="admin-status">Aggregated from the same latest 200 recorded attempts. Use the search above to filter exams.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Assessment</th><th>Attempts</th><th>Passed</th><th>Pass rate</th><th>Average score</th><th>Best score</th><th>Latest attempt</th></tr></thead>
+            <tbody id="adminExamPerformanceBody"><tr><td colspan="7">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
         <hr class="admin-divider">
         <h2>Course Enquiries</h2>
         <p id="adminCourseEnquiryStatus" class="admin-status">Loading class enquiries...</p>
@@ -1817,6 +1826,39 @@ if (loginForm) {
           ? 'Showing ' + filtered.length + ' of ' + rows.length + ' recorded attempts.'
           : 'Showing ' + rows.length + ' recent assessment attempts.' +
             (studentLookupAvailable ? ' Student details lookup completed.' : ' Student names could not be resolved; IDs are shown instead.');
+
+        // Exam-wise aggregates use the same filtered, authorized attempt set.
+        const examPerformanceBody = $('#adminExamPerformanceBody');
+        if (examPerformanceBody) {
+          const byExam = new Map();
+          filtered.forEach(row => {
+            const examId = String(row.test_id || 'unknown');
+            const item = byExam.get(examId) || {
+              title: titles.get(row.test_id) || 'Assessment',
+              attempts: 0, passed: 0, scoreTotal: 0, best: 0, latest: null
+            };
+            const percentage = Number(row.score_percentage || 0);
+            item.attempts += 1;
+            item.passed += row.passed ? 1 : 0;
+            item.scoreTotal += percentage;
+            item.best = Math.max(item.best, percentage);
+            if (!item.latest || new Date(row.attempted_at) > new Date(item.latest)) item.latest = row.attempted_at;
+            byExam.set(examId, item);
+          });
+          const rankedExams = [...byExam.values()].sort((a, b) =>
+            b.attempts - a.attempts || a.title.localeCompare(b.title)
+          );
+          examPerformanceBody.innerHTML = rankedExams.length ? rankedExams.map(item => {
+            const passRate = item.passed / item.attempts * 100;
+            return '<tr><td>' + escapeHTML(item.title) + '</td><td>' + item.attempts +
+              '</td><td>' + item.passed + '</td><td>' + passRate.toFixed(1) +
+              '%</td><td>' + (item.scoreTotal / item.attempts).toFixed(1) +
+              '%</td><td>' + item.best.toFixed(1) + '%</td><td>' +
+              escapeHTML(formatDate(item.latest)) + '</td></tr>';
+          }).join('') : '<tr><td colspan="7">' +
+            (filtered.length ? 'No exam performance data is available.' : 'No exams match this search.') +
+            '</td></tr>';
+        }
       };
       render(search?.value || '');
 
