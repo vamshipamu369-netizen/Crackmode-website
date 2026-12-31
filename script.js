@@ -2061,7 +2061,9 @@ function showDashboard(session) {
   const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
-    loginButton.textContent = 'My Dashboard';
+    const label = loginButton.querySelector('.nav-login-label');
+    if (label) label.textContent = 'My Dashboard';
+    else loginButton.textContent = 'My Dashboard';
   }
 
   showElement($('#navLogout'));
@@ -2704,7 +2706,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
       const authNavButton = document.querySelector('#mainNav button.nav-login');
       if (authNavButton) {
-        authNavButton.textContent = session?.user ? 'My Dashboard' : 'Student Login';
+        const label = authNavButton.querySelector('.nav-login-label');
+        if (label) label.textContent = session?.user ? 'My Dashboard' : 'Student Login';
+        else authNavButton.textContent = session?.user ? 'My Dashboard' : 'Student Login';
       }
 
       if (session) {
@@ -3306,7 +3310,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
   const authNavButton = document.querySelector('#mainNav button.nav-login');
   if (authNavButton) {
-    authNavButton.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
+    const label = authNavButton.querySelector('.nav-login-label');
+    if (label) label.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
+    else authNavButton.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
   }
 
   if (currentSession?.user) {
