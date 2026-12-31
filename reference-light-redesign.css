@@ -541,3 +541,60 @@ button:disabled{opacity:.58;cursor:not-allowed}
 #crackmodeAdminContent .cm-check input,#cmExamStudio input[type=checkbox]{accent-color:#8b7bff!important}
 #crackmodeAdminContent :focus-visible,#cmExamStudio :focus-visible{outline:2px solid #a99aff!important;outline-offset:3px}
 @media(max-width:650px){#crackmodeAdminContent,#cmExamStudio{margin:16px 0!important;padding:16px!important;border-radius:15px!important}#crackmodeAdminContent .cm-admin-row,#cmExamStudio .cmx-item{padding:12px!important}}
+
+
+/* Student learning hub: finish the approved dark-neon visual system */
+#crackmodeDashboard{background:radial-gradient(ellipse at 12% 0%,rgba(78,61,185,.18),transparent 36%),#080f23!important;color:#e8edff!important}
+#crackmodeDashboard .dashboard-heading{background:linear-gradient(115deg,#171d48 0%,#29236b 58%,#174b91 100%)!important;border:1px solid #41418a!important;box-shadow:0 18px 44px rgba(0,0,0,.25)!important}
+#crackmodeDashboard .dashboard-heading:after{border-color:rgba(180,174,255,.2)!important;box-shadow:0 0 0 34px rgba(180,174,255,.045),0 0 0 70px rgba(180,174,255,.03)!important}
+#crackmodeDashboard .dashboard-heading .dashboard-eyebrow{color:#c3baff!important}
+#crackmodeDashboard .dashboard-heading>p:last-child{color:#c4cbed!important}
+#crackmodeDashboard .dashboard-homebar{color:#dce4ff!important}
+#crackmodeDashboard .dashboard-sidebar{background:linear-gradient(180deg,#151d40,#101832)!important;border:1px solid #303d70!important;box-shadow:0 18px 42px rgba(0,0,0,.25)!important}
+#crackmodeDashboard .dashboard-sidebar-brand{border-color:#303d70!important;color:#f3f4ff!important}
+#crackmodeDashboard .dashboard-sidebar-brand small{color:#9eadd4!important}
+#crackmodeDashboard .dashboard-sidebar-mark{background:linear-gradient(135deg,#795cff,#3186ff)!important;color:#fff!important}
+#crackmodeDashboard .dashboard-shortcuts a{color:#dce4ff!important;border-color:transparent!important}
+#crackmodeDashboard .dashboard-shortcuts a>span{background:#252c59!important;color:#c7c0ff!important}
+#crackmodeDashboard .dashboard-shortcuts small{color:#9eacd0!important}
+#crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible{background:#20294e!important;border-color:#414d83!important;color:#fff!important}
+#crackmodeDashboard .dashboard-content{color:#e8edff!important}
+#crackmodeDashboard .dashboard-account,#crackmodeDashboard .dashboard-card,#crackmodeDashboard .dashboard-panel,#crackmodeDashboard .dashboard-section-grid>.dashboard-card{background:linear-gradient(145deg,#141e3d,#101831)!important;border:1px solid #2c3b68!important;color:#e8edff!important;box-shadow:0 14px 34px rgba(0,0,0,.2)!important}
+#crackmodeDashboard .dashboard-profile-hero{border-color:#303d69!important}
+#crackmodeDashboard h1,#crackmodeDashboard h2,#crackmodeDashboard h3,#crackmodeDashboard h4,#crackmodeDashboard strong{color:#f1f3ff!important}
+#crackmodeDashboard p,#crackmodeDashboard small,#crackmodeDashboard .dashboard-meta,#crackmodeDashboard .dashboard-empty{color:#aab7d8!important}
+#crackmodeDashboard .dashboard-card-heading>span{background:#252657!important;color:#bdb4ff!important}
+#crackmodeDashboard .dashboard-primary-card{border-top:3px solid #7a65ff!important}
+#crackmodeDashboard .dashboard-study-planner-card{border-top:3px solid #31b9c9!important}
+#crackmodeDashboard .dashboard-section-grid>.dashboard-card:hover{border-color:#5961a0!important;box-shadow:0 18px 40px rgba(0,0,0,.3)!important}
+#crackmodeDashboard .dashboard-list-item,#crackmodeDashboard .dashboard-history-item,#crackmodeDashboard .dashboard-mini-card{background:#101a35!important;border:1px solid #2a3965!important;border-radius:12px!important;color:#e0e7ff!important}
+#crackmodeDashboard .dashboard-list-item a,#crackmodeDashboard .dashboard-content-link{color:#9dbdff!important}
+#crackmodeDashboard .dashboard-button,#crackmodeDashboard button.dashboard-button,#crackmodeDashboard .dashboard-submit-test{background:linear-gradient(110deg,#6748ef,#2877f4)!important;border:1px solid #7964ff!important;color:#fff!important;box-shadow:0 8px 18px rgba(77,75,210,.2)!important}
+#crackmodeDashboard .dashboard-button:hover,#crackmodeDashboard .dashboard-submit-test:hover{filter:brightness(1.12)}
+#crackmodeDashboard input,#crackmodeDashboard select,#crackmodeDashboard textarea{background:#0d1731!important;border:1px solid #344574!important;color:#f1f3ff!important}
+#crackmodeDashboard input::placeholder,#crackmodeDashboard textarea::placeholder{color:#8190b7!important}
+#crackmodeDashboard input:focus,#crackmodeDashboard select:focus,#crackmodeDashboard textarea:focus{border-color:#8a79ff!important;box-shadow:0 0 0 3px rgba(138,121,255,.16)!important}
+#crackmodeDashboard .dashboard-progress-summary{background:#101a35!important;border:1px solid #2a3965!important;border-radius:13px!important}
+#crackmodeDashboard progress,#crackmodeDashboard .dashboard-score-bar-track,#crackmodeDashboard .dashboard-lesson-progress-track{background:#263457!important}
+#crackmodeDashboard progress::-webkit-progress-bar{background:#263457!important}
+#crackmodeDashboard progress::-webkit-progress-value{background:linear-gradient(90deg,#765cff,#31a4ff)!important}
+#crackmodeDashboard .dashboard-exam-progress-track{background:#27365e!important}
+#crackmodeDashboard .dashboard-exam-palette-item{background:#172345!important;border-color:#354674!important;color:#e3eaff!important}
+#crackmodeDashboard .dashboard-question,#crackmodeDashboard .dashboard-answer,#crackmodeDashboard .dashboard-assessment-result{background:#111d3a!important;border-color:#33436f!important;color:#e7edff!important}
+#crackmodeDashboard .dashboard-question label,#crackmodeDashboard .dashboard-answer label{color:#d5def8!important}
+#crackmodeDashboard .admin-divider{border-color:#303d69!important}
+#crackmodeDashboard #adminDashboard{background:#111a36!important;border:1px solid #303d69!important;border-top:4px solid #7864ff!important;border-radius:18px!important;color:#e8edff!important}
+#crackmodeDashboard #adminDashboard h2{color:#f1f3ff!important}
+#crackmodeDashboard #adminDashboard label{color:#c1cbed!important}
+#crackmodeDashboard #adminDashboard input,#crackmodeDashboard #adminDashboard select,#crackmodeDashboard #adminDashboard textarea{background:#0d1731!important;border-color:#354674!important;color:#f1f3ff!important}
+#crackmodeDashboard #adminDashboard table{background:#111d3a!important;color:#e5ebff!important;border-color:#303f6c!important}
+#crackmodeDashboard #adminDashboard th{background:#1b2850!important;color:#c9d4f3!important}
+#crackmodeDashboard #adminDashboard td{border-color:#2b3a65!important;color:#dce4ff!important}
+#crackmodeDashboard #adminDashboard tr:nth-child(even){background:#14203d!important}
+#crackmodeDashboard .admin-status{color:#aab7d8!important}
+#crackmodeDashboard .admin-student-tools button,#crackmodeDashboard #adminDashboard button{background:#202b52!important;border-color:#3b4b7c!important;color:#e5ebff!important}
+#crackmodeDashboard .admin-student-tools button:hover,#crackmodeDashboard #adminDashboard button:hover{background:#303b70!important;border-color:#7162d8!important}
+#crackmodeDashboard .job-card,#crackmodeDashboard .job-admin-list-row{background:#111d3a!important;border-color:#303f6c!important;color:#e5ebff!important}
+#crackmodeDashboard .job-card h3,#crackmodeDashboard .job-admin-list-row strong{color:#f1f3ff!important}
+#crackmodeDashboard .job-card p,#crackmodeDashboard .job-admin-list-row small{color:#aab7d8!important}
+@media(max-width:760px){#crackmodeDashboard{padding-bottom:38px!important}#crackmodeDashboard .dashboard-heading{padding:24px 20px!important}#crackmodeDashboard .dashboard-account,#crackmodeDashboard .dashboard-card{padding:18px!important}}
