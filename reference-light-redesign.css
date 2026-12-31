@@ -401,3 +401,22 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 #crackmodeDashboard #adminExamPerformanceBody td{font-variant-numeric:tabular-nums}
 #crackmodeDashboard #adminExamPerformanceBody td:first-child{min-width:170px;font-weight:750;color:#294968}
 @media(max-width:620px){#crackmodeDashboard #adminExamPerformanceBody td:first-child{min-width:140px}}
+
+
+/* Student dashboard score trend and lesson completion visuals */
+.dashboard-score-trend{margin:12px 0 16px;padding:15px;border:1px solid #e1eaf3;border-radius:13px;background:#fbfdff}
+.dashboard-score-trend-heading,.dashboard-lesson-progress-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dashboard-score-trend-heading strong{color:#294968;font-size:13px}
+.dashboard-score-trend-heading span,.dashboard-lesson-progress-top span{color:#7a8ba0;font-size:11px}
+.dashboard-score-bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;align-items:end;height:142px;margin-top:13px}
+.dashboard-score-bar-item{display:flex;align-items:center;justify-content:flex-end;flex-direction:column;gap:5px;min-width:0;height:100%}
+.dashboard-score-bar-item>strong{color:#345b80;font-size:10px;font-variant-numeric:tabular-nums}
+.dashboard-score-bar-track{display:flex;align-items:flex-end;justify-content:center;width:min(100%,25px);height:92px;overflow:hidden;border-radius:6px 6px 3px 3px;background:#eaf0f7}
+.dashboard-score-bar-track i{display:block;width:100%;min-height:2px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#43a0dc,#1769c2)}
+.dashboard-score-bar-item small{color:#8191a5;font-size:9px;white-space:nowrap}
+.dashboard-lesson-progress{margin:12px 0 5px;padding:14px;border:1px solid #e1eaf3;border-radius:12px;background:#fbfdff}
+.dashboard-lesson-progress-top>strong{color:#1769c2;font-size:24px;font-weight:850;font-variant-numeric:tabular-nums}
+.dashboard-lesson-progress-track{height:9px;margin:12px 0 9px;overflow:hidden;border-radius:999px;background:#e9eff6}
+.dashboard-lesson-progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1769c2,#42a0d8)}
+.dashboard-lesson-progress-legend{display:flex;justify-content:space-between;gap:10px;color:#72849a;font-size:10px}
+@media(max-width:520px){.dashboard-score-trend{padding:11px}.dashboard-score-bars{gap:5px;height:126px}.dashboard-score-bar-track{height:78px;width:min(100%,21px)}.dashboard-score-bar-item>strong{font-size:9px}.dashboard-score-bar-item small{font-size:8px}.dashboard-lesson-progress-legend{flex-direction:column;gap:4px}}
