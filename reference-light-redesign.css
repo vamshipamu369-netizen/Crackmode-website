@@ -598,3 +598,75 @@ button:disabled{opacity:.58;cursor:not-allowed}
 #crackmodeDashboard .job-card h3,#crackmodeDashboard .job-admin-list-row strong{color:#f1f3ff!important}
 #crackmodeDashboard .job-card p,#crackmodeDashboard .job-admin-list-row small{color:#aab7d8!important}
 @media(max-width:760px){#crackmodeDashboard{padding-bottom:38px!important}#crackmodeDashboard .dashboard-heading{padding:24px 20px!important}#crackmodeDashboard .dashboard-account,#crackmodeDashboard .dashboard-card{padding:18px!important}}
+
+
+/* Public homepage: bring every section into the approved dark-neon brand */
+body:has(.crackmode-hero){background:#080f23!important;color:#e7ecff!important}
+body:has(.crackmode-hero) .topbar{background:#080d1c!important;border-bottom:1px solid #202c4d!important;color:#9eacd0!important}
+body:has(.crackmode-hero) .site-header{background:rgba(10,16,35,.94)!important;border-bottom:1px solid #27345c!important;backdrop-filter:blur(16px)}
+body:has(.crackmode-hero) .site-header .brand{color:#f5f6ff!important}
+body:has(.crackmode-hero) #mainNav a{color:#c6d0ed!important}
+body:has(.crackmode-hero) #mainNav a:hover,body:has(.crackmode-hero) #mainNav a[aria-current=page]{color:#fff!important}
+body:has(.crackmode-hero) #mainNav a[aria-current=page]:after{background:linear-gradient(90deg,#805dff,#3695ff)!important}
+body:has(.crackmode-hero) .menu-toggle{background:#182345!important;border:1px solid #344575!important;color:#edf1ff!important}
+body:has(.crackmode-hero) .crackmode-hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 12%,rgba(70,75,191,.32),transparent 34%),radial-gradient(ellipse at 8% 90%,rgba(28,100,194,.16),transparent 38%),#0a1128!important;color:#f0f2ff!important}
+body:has(.crackmode-hero) .crackmode-hero:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(132,150,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(132,150,220,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+body:has(.crackmode-hero) .crackmode-hero-copy,body:has(.crackmode-hero) .crackmode-hero-visual{position:relative;z-index:1}
+body:has(.crackmode-hero) .crackmode-hero-kicker{color:#bdb4ff!important}
+body:has(.crackmode-hero) .crackmode-hero h1{color:#f7f7ff!important}
+body:has(.crackmode-hero) .crackmode-hero h1 span{background:linear-gradient(100deg,#b6a5ff,#6caaff)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+body:has(.crackmode-hero) .crackmode-hero-copy>p{color:#b5c1e2!important}
+body:has(.crackmode-hero) .crackmode-hero-points{color:#b8c8ec!important}
+body:has(.crackmode-hero) .crackmode-hero-points span{background:#141f40!important;border:1px solid #2d3b68!important;border-radius:99px!important;padding:8px 12px!important}
+body:has(.crackmode-hero) .crackmode-hero-panel{background:linear-gradient(145deg,rgba(26,36,77,.96),rgba(13,23,49,.97))!important;border:1px solid #46518a!important;box-shadow:0 28px 75px rgba(0,0,0,.38)!important;color:#edf0ff!important}
+body:has(.crackmode-hero) .crackmode-hero-panel-top,body:has(.crackmode-hero) .crackmode-hero-panel-foot{border-color:#344270!important;color:#aebce0!important}
+body:has(.crackmode-hero) .crackmode-hero-panel-title,body:has(.crackmode-hero) .crackmode-hero-feature b{color:#f1f3ff!important}
+body:has(.crackmode-hero) .crackmode-hero-feature{background:#111d3c!important;border:1px solid #2b3c6b!important}
+body:has(.crackmode-hero) .crackmode-feature-icon{background:#28275c!important;color:#c7bcff!important}
+body:has(.crackmode-hero) .crackmode-hero-orbit{border-color:rgba(143,131,255,.28)!important}
+body:has(.crackmode-hero) .shortcut-card,body:has(.crackmode-hero) .feature-tile{background:linear-gradient(145deg,#141f3d,#101831)!important;border:1px solid #2c3b67!important;color:#e8edff!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important}
+body:has(.crackmode-hero) .shortcut-card:hover,body:has(.crackmode-hero) .feature-tile:hover{transform:translateY(-3px);border-color:#6b61bd!important;box-shadow:0 18px 38px rgba(0,0,0,.28)!important}
+body:has(.crackmode-hero) .shortcut-card b,body:has(.crackmode-hero) .feature-tile b{color:#f0f2ff!important}
+body:has(.crackmode-hero) .shortcut-card small,body:has(.crackmode-hero) .feature-tile small{color:#aab8da!important}
+body:has(.crackmode-hero) .shortcut-icon,body:has(.crackmode-hero) .feature-icon{background:#262657!important;color:#c6bcff!important}
+body:has(.crackmode-hero) .shortcut-arrow,body:has(.crackmode-hero) .feature-tile-action{color:#a8baff!important}
+body:has(.crackmode-hero) main>.section,body:has(.crackmode-hero) main>.classes-section,body:has(.crackmode-hero) main>.resources-section,body:has(.crackmode-hero) main>.crackmode-exam-hub,body:has(.crackmode-hero) main>.crackmode-faq,body:has(.crackmode-hero) main>.contact-section{background:#0a1127!important;color:#e7ecff!important}
+body:has(.crackmode-hero) main>.section:nth-of-type(even),body:has(.crackmode-hero) main>.resources-section{background:#0d1630!important}
+body:has(.crackmode-hero) .section-heading h2,body:has(.crackmode-hero) main section h2{color:#f1f3ff!important}
+body:has(.crackmode-hero) .section-heading p,body:has(.crackmode-hero) main section p{color:#aab8d9!important}
+body:has(.crackmode-hero) .eyebrow{color:#a99aff!important}
+body:has(.crackmode-hero) .section-pill{background:#211f4d!important;border:1px solid #48438b!important;color:#c7c0ff!important}
+body:has(.crackmode-hero) .dashboard-level-item,body:has(.crackmode-hero) .dashboard-level-list article,body:has(.crackmode-hero) .exam-category-grid article,body:has(.crackmode-hero) .faq-list details,body:has(.crackmode-hero) .resource-item,body:has(.crackmode-hero) .class-card,body:has(.crackmode-hero) .job-card,body:has(.crackmode-hero) .course-card{background:linear-gradient(145deg,#141f3d,#101831)!important;border:1px solid #2d3d69!important;border-radius:15px!important;color:#e8edff!important;box-shadow:0 12px 30px rgba(0,0,0,.16)!important}
+body:has(.crackmode-hero) .dashboard-level-item h3,body:has(.crackmode-hero) .exam-category-grid h3,body:has(.crackmode-hero) .faq-list summary,body:has(.crackmode-hero) .resource-item b,body:has(.crackmode-hero) .class-card h3,body:has(.crackmode-hero) .job-card h3{color:#f0f2ff!important}
+body:has(.crackmode-hero) .dashboard-level-item p,body:has(.crackmode-hero) .exam-category-grid p,body:has(.crackmode-hero) .exam-category-grid small,body:has(.crackmode-hero) .faq-list details p,body:has(.crackmode-hero) .resource-item small,body:has(.crackmode-hero) .class-card p,body:has(.crackmode-hero) .job-card p{color:#aab8da!important}
+body:has(.crackmode-hero) .resource-no{color:#a99aff!important}
+body:has(.crackmode-hero) .faq-list details{border-color:#2e3d69!important}
+body:has(.crackmode-hero) .faq-list summary:after{color:#a99aff!important}
+body:has(.crackmode-hero) .cta-section{background:radial-gradient(ellipse at 80% 20%,rgba(92,69,214,.34),transparent 42%),linear-gradient(110deg,#171b48,#142b5a)!important;color:#fff!important}
+body:has(.crackmode-hero) .cta-section h2,body:has(.crackmode-hero) .cta-section p{color:#fff!important}
+body:has(.crackmode-hero) .cta-section .eyebrow{color:#c3baff!important}
+body:has(.crackmode-hero) .contact-detail{border-color:#2d3c68!important}
+body:has(.crackmode-hero) .contact-detail b{color:#f1f3ff!important}
+body:has(.crackmode-hero) .contact-detail small{color:#aab8da!important}
+body:has(.crackmode-hero) .contact-form,body:has(.crackmode-hero) .apply-form{background:#121d3a!important;border:1px solid #303f6c!important;border-radius:17px!important;color:#e8edff!important;box-shadow:0 16px 38px rgba(0,0,0,.22)!important}
+body:has(.crackmode-hero) .contact-form label,body:has(.crackmode-hero) .apply-form label{color:#c7d1ed!important}
+body:has(.crackmode-hero) .contact-form input,body:has(.crackmode-hero) .contact-form textarea,body:has(.crackmode-hero) .contact-form select,body:has(.crackmode-hero) .apply-form input,body:has(.crackmode-hero) .apply-form textarea,body:has(.crackmode-hero) .apply-form select{background:#0c1630!important;border:1px solid #354674!important;color:#f2f4ff!important}
+body:has(.crackmode-hero) .contact-form input::placeholder,body:has(.crackmode-hero) .contact-form textarea::placeholder{color:#8292b8!important}
+body:has(.crackmode-hero) .footer{background:#070d1d!important;border-top:1px solid #26345b!important;color:#b4c1e0!important}
+body:has(.crackmode-hero) .footer p,body:has(.crackmode-hero) .footer-bottom{color:#94a4cb!important}
+body:has(.crackmode-hero) .footer-links a{color:#c5d0ed!important}
+body:has(.crackmode-hero) .footer-links a:hover{color:#fff!important}
+body:has(.crackmode-hero) .footer-bottom{border-color:#26345b!important}
+body:has(.crackmode-hero) .job-admin-panel,body:has(.crackmode-hero) .job-approval-queue{background:#111b37!important;border-color:#303f6c!important;color:#e7edff!important}
+body:has(.crackmode-hero) .job-admin-panel h2,body:has(.crackmode-hero) .job-admin-panel h3,body:has(.crackmode-hero) .job-approval-heading{color:#f1f3ff!important}
+body:has(.crackmode-hero) .job-admin-panel label{color:#c4ceeb!important}
+body:has(.crackmode-hero) .job-admin-panel input,body:has(.crackmode-hero) .job-admin-panel select,body:has(.crackmode-hero) .job-admin-panel textarea{background:#0c1630!important;border-color:#354674!important;color:#f2f4ff!important}
+@media(max-width:760px){
+ body:has(.crackmode-hero) .site-header #mainNav{background:#0e1731!important;border:1px solid #303f6c!important;box-shadow:0 18px 38px rgba(0,0,0,.35)!important}
+ body:has(.crackmode-hero) .site-header #mainNav a{color:#dce4ff!important}
+ body:has(.crackmode-hero) .site-header #mainNav a:hover{background:#1c2850!important}
+ body:has(.crackmode-hero) .crackmode-hero{padding-top:48px!important}
+ body:has(.crackmode-hero) .crackmode-hero-panel{margin-top:16px}
+ body:has(.crackmode-hero) .cta-inner{gap:22px}
+ body:has(.crackmode-hero) .footer-links{gap:12px 18px}
+}
