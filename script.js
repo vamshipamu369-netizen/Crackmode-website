@@ -100,8 +100,43 @@ document.addEventListener('DOMContentLoaded', async () => {
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
 
-  // The standalone fallback in index.html owns mobile menu clicks.
-  // Do not attach a second toggle here: two handlers cancel each other out.
+  // index.html has a standalone fallback for its public homepage menu.
+  // The student learning pages do not, so provide their mobile navigation here.
+  const isStudentLearningPage = document.body.classList.contains('dashboard-page') ||
+    document.body.classList.contains('beginner-page') ||
+    document.body.classList.contains('beginner-test-page') ||
+    document.body.classList.contains('beginner-syllabus-page');
+
+  if (isStudentLearningPage && menuToggle && mainNav) {
+    const closeStudentMenu = () => {
+      mainNav.classList.remove('active', 'open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+    };
+
+    menuToggle.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const open = !mainNav.classList.contains('active');
+      mainNav.classList.toggle('active', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeStudentMenu);
+    });
+
+    document.addEventListener('click', event => {
+      if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) closeStudentMenu();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeStudentMenu();
+    });
+  }
 
   const authWelcomeScreen = $('#authWelcomeScreen');
   const welcomeCreateAccount = $('#welcomeCreateAccount');
