@@ -1571,6 +1571,22 @@ if (loginForm) {
         </div>
 
         <hr class="admin-divider">
+        <h2>Assessment Results &amp; Attempt Review</h2>
+        <p id="adminAssessmentResultsStatus" class="admin-status" role="status" aria-live="polite">Loading assessment attempts...</p>
+        <div class="admin-student-tools">
+          <label for="adminAssessmentResultsSearch">Search by exam name or student ID
+            <input type="search" id="adminAssessmentResultsSearch" placeholder="Search assessment or student ID" autocomplete="off">
+          </label>
+          <button type="button" class="dashboard-button" id="refreshAdminAssessmentResults">Refresh Results</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Assessment</th><th>Student ID</th><th>Score</th><th>Result</th></tr></thead>
+            <tbody id="adminAssessmentResultsBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider">
         <h2>Course Enquiries</h2>
         <p id="adminCourseEnquiryStatus" class="admin-status">Loading class enquiries...</p>
         <button type="button" class="dashboard-button" id="refreshCourseEnquiries">Refresh Enquiries</button>
@@ -1709,6 +1725,58 @@ if (loginForm) {
     }
   }
 
+  async function loadAdminAssessmentResults() {
+    const status = $('#adminAssessmentResultsStatus');
+    const body = $('#adminAssessmentResultsBody');
+    if (!status || !body || !currentSession?.user?.id) return;
+    status.textContent = 'Loading recorded assessment attempts...';
+    body.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    try {
+      const { data: attempts, error } = await supabase.from('test_attempts')
+        .select('id,student_id,test_id,score,total_marks,score_percentage,passed,attempted_at')
+        .order('attempted_at', { ascending: false }).limit(200);
+      if (error) throw error;
+      const rows = attempts || [];
+      const testIds = [...new Set(rows.map(row => row.test_id).filter(Boolean))];
+      let titles = new Map();
+      if (testIds.length) {
+        const { data: tests, error: testsError } = await supabase.from('practice_tests')
+          .select('id,title').in('id', testIds);
+        if (testsError) throw testsError;
+        titles = new Map((tests || []).map(test => [test.id, test.title]));
+      }
+      const search = $('#adminAssessmentResultsSearch');
+      const render = (query = '') => {
+        const q = String(query).trim().toLowerCase();
+        const filtered = rows.filter(row =>
+          String(row.student_id || '').toLowerCase().includes(q) ||
+          String(titles.get(row.test_id) || '').toLowerCase().includes(q)
+        );
+        body.innerHTML = filtered.length ? filtered.map(row => '<tr><td>' +
+          escapeHTML(formatDate(row.attempted_at)) + '</td><td>' +
+          escapeHTML(titles.get(row.test_id) || 'Assessment') + '</td><td><code>' +
+          escapeHTML(row.student_id || 'Unavailable') + '</code></td><td>' +
+          Number(row.score || 0) + ' / ' + Number(row.total_marks || 0) + ' (' +
+          Number(row.score_percentage || 0).toFixed(1) + '%)</td><td><strong class="' +
+          (row.passed ? 'admin-result-passed' : 'admin-result-failed') + '">' +
+          (row.passed ? 'Passed' : 'Not passed') + '</strong></td></tr>').join('') :
+          '<tr><td colspan="5">' + (rows.length ? 'No attempts match this search.' : 'No assessment attempts have been recorded yet.') + '</td></tr>';
+        status.textContent = q
+          ? 'Showing ' + filtered.length + ' of ' + rows.length + ' recorded attempts.'
+          : 'Showing ' + rows.length + ' recent assessment attempts.';
+      };
+      render(search?.value || '');
+      if (search && search.dataset.bound !== 'true') {
+        search.addEventListener('input', () => render(search.value));
+        search.dataset.bound = 'true';
+      }
+    } catch (error) {
+      console.error('Admin assessment results error:', error);
+      status.textContent = 'Assessment results could not be loaded. ' + (error.message || 'Check admin read permissions for test_attempts and practice_tests.');
+      body.innerHTML = '<tr><td colspan="5">Results are unavailable until the database grants this admin account read access.</td></tr>';
+    }
+  }
+
   async function loadAdminStudents(forceRefresh = false) {
     const adminDashboard = $('#adminDashboard');
     const status = $('#adminStudentStatus');
@@ -1782,7 +1850,7 @@ if (loginForm) {
         searchInput.dataset.bound = 'true';
       }
       adminLoadedUserId = user.id;
-      await Promise.all([loadAdminCourseEnquiries(), loadAdminExamRequests(), loadAdminContactEnquiries()]);
+      await Promise.all([loadAdminCourseEnquiries(), loadAdminExamRequests(), loadAdminContactEnquiries(), loadAdminAssessmentResults()]);
 
     } catch (error) {
       console.error('Admin student loading error:', error);
