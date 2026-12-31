@@ -420,3 +420,23 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d9ebff!important;bord
 .dashboard-lesson-progress-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1769c2,#42a0d8)}
 .dashboard-lesson-progress-legend{display:flex;justify-content:space-between;gap:10px;color:#72849a;font-size:10px}
 @media(max-width:520px){.dashboard-score-trend{padding:11px}.dashboard-score-bars{gap:5px;height:126px}.dashboard-score-bar-track{height:78px;width:min(100%,21px)}.dashboard-score-bar-item>strong{font-size:9px}.dashboard-score-bar-item small{font-size:8px}.dashboard-lesson-progress-legend{flex-direction:column;gap:4px}}
+
+
+/* Dashboard assessment navigator and result review */
+.dashboard-exam-progress{position:sticky;top:10px;z-index:4;margin:14px 0 18px;padding:15px;border:1px solid #dce7f2;border-radius:13px;background:rgba(255,255,255,.97);box-shadow:0 8px 24px rgba(27,55,87,.08);backdrop-filter:blur(10px)}
+.dashboard-exam-progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#294968;font-size:12px}
+.dashboard-exam-progress-top span{color:#71839a;font-size:11px;font-weight:650}
+.dashboard-exam-progress-track{height:7px;margin:10px 0 12px;overflow:hidden;border-radius:99px;background:#eaf0f6}
+.dashboard-exam-progress-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1769c2,#4aa5dc);transition:width .2s ease}
+.dashboard-exam-palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:7px}
+.dashboard-exam-palette-item{min-height:34px;border:1px solid #d7e2ee;border-radius:8px;background:#f7faff;color:#526982;font-size:11px;font-weight:750;cursor:pointer}
+.dashboard-exam-palette-item.is-answered{border-color:#1769c2;background:#e9f3ff;color:#145da9}
+.dashboard-exam-palette-item[aria-current="true"]{outline:2px solid #f0a33a;outline-offset:2px}
+.dashboard-exam-palette-item:focus-visible{outline:2px solid #1769c2;outline-offset:2px}
+.dashboard-exam-palette-help{margin:9px 0 0;color:#8291a4;font-size:10px}
+#dashboardAssessmentForm .dashboard-question{scroll-margin-top:230px}
+.dashboard-result-kicker{display:inline-block;margin-bottom:6px;color:#1769c2;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.dashboard-result-details{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
+.dashboard-result-details span{padding:10px 12px;border:1px solid #e1eaf3;border-radius:9px;background:#f7faff;color:#687d94;font-size:11px}
+.dashboard-result-details strong{display:block;color:#294968;font-size:17px}
+@media(max-width:600px){.dashboard-exam-progress{top:5px;padding:11px}.dashboard-exam-palette{grid-template-columns:repeat(auto-fill,minmax(30px,1fr));gap:5px}.dashboard-exam-palette-item{min-height:31px}.dashboard-result-details{gap:6px}.dashboard-result-details span{flex:1 1 28%;padding:8px}}
