@@ -513,3 +513,31 @@ body :focus-visible{outline:3px solid rgba(155,141,255,.85)!important;outline-of
 button,a,input,select,textarea{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 button:disabled{opacity:.58;cursor:not-allowed}
 @media(max-width:650px){.beginner-page .beginner-page-wrap,.beginner-test-page .beginner-page-wrap,.beginner-syllabus-page .beginner-page-wrap{padding-top:18px;padding-bottom:36px}.beginner-page .beginner-page-heading,.beginner-test-page .beginner-page-heading,.beginner-syllabus-page .beginner-page-heading{padding:22px 18px!important}}
+
+
+/* Dark-neon admin workspace: preserve all existing admin actions and data flows */
+#crackmodeAdminContent,#cmExamStudio{background:linear-gradient(145deg,#111a38,#0c142d)!important;border:1px solid #303d70!important;color:#e9edff!important;box-shadow:0 18px 48px rgba(0,0,0,.28)!important}
+#crackmodeAdminContent h2,#crackmodeAdminContent h3,#cmExamStudio h2,#cmExamStudio h3{color:#f2f4ff!important}
+#crackmodeAdminContent p,#crackmodeAdminContent small,#cmExamStudio p,#cmExamStudio small{color:#aab7d8!important}
+#crackmodeAdminContent .cm-admin-eyebrow,#cmExamStudio header small{color:#a99aff!important}
+#crackmodeAdminContent .cm-admin-tag{background:#211e50!important;border-color:#49418c!important;color:#c7bdff!important}
+#crackmodeAdminContent .cm-admin-tabs,#cmExamStudio .cmx-tabs{background:#0b1229!important;border:1px solid #29365f!important}
+#crackmodeAdminContent button,#cmExamStudio button{background:#172345!important;border-color:#354572!important;color:#dce4ff!important}
+#crackmodeAdminContent button:hover,#cmExamStudio button:hover{background:#242e5a!important;border-color:#7466d7!important;color:#fff!important}
+#crackmodeAdminContent .cm-admin-tabs button.is-active,#cmExamStudio .cmx-tabs button[aria-selected=true]{background:linear-gradient(110deg,#6344ec,#286cff)!important;border-color:#725bff!important;color:#fff!important}
+#crackmodeAdminContent .cm-admin-form,#cmExamStudio form{background:#0d1732!important;border-color:#2b3b69!important}
+#crackmodeAdminContent label,#cmExamStudio label{color:#c1cbed!important}
+#crackmodeAdminContent input,#crackmodeAdminContent select,#crackmodeAdminContent textarea,#cmExamStudio input,#cmExamStudio select,#cmExamStudio textarea{background:#111e3d!important;border-color:#354674!important;color:#f1f3ff!important}
+#crackmodeAdminContent input::placeholder,#crackmodeAdminContent textarea::placeholder,#cmExamStudio input::placeholder,#cmExamStudio textarea::placeholder{color:#8392b8!important}
+#crackmodeAdminContent input:focus,#crackmodeAdminContent select:focus,#crackmodeAdminContent textarea:focus,#cmExamStudio input:focus,#cmExamStudio select:focus,#cmExamStudio textarea:focus{border-color:#8b7bff!important;box-shadow:0 0 0 3px rgba(139,123,255,.16)!important}
+#crackmodeAdminContent .cm-admin-form>button[type=submit],#cmExamStudio form>button[type=submit]{background:linear-gradient(110deg,#6344ec,#286cff)!important;border-color:#7059ff!important;color:#fff!important}
+#crackmodeAdminContent .cm-admin-row,#cmExamStudio .cmx-item{background:#121e3c!important;border-color:#2e3d69!important;color:#dce4ff!important}
+#crackmodeAdminContent .cm-admin-row strong,#cmExamStudio .cmx-item strong{color:#f0f2ff!important}
+#crackmodeAdminContent .cm-admin-row small,#cmExamStudio .cmx-item small{color:#9eacd0!important}
+#crackmodeAdminContent .cm-danger,#cmExamStudio .cmx-danger{background:#3a1d36!important;border-color:#713b61!important;color:#ffbdcf!important}
+#crackmodeAdminContent .cm-danger:hover,#cmExamStudio .cmx-danger:hover{background:#54223e!important;border-color:#a64c75!important;color:#fff!important}
+#crackmodeAdminContent .cm-admin-status[data-state=error]{color:#ff9caa!important}
+#crackmodeAdminContent .cm-admin-status[data-state=ok]{color:#7ee3c1!important}
+#crackmodeAdminContent .cm-check input,#cmExamStudio input[type=checkbox]{accent-color:#8b7bff!important}
+#crackmodeAdminContent :focus-visible,#cmExamStudio :focus-visible{outline:2px solid #a99aff!important;outline-offset:3px}
+@media(max-width:650px){#crackmodeAdminContent,#cmExamStudio{margin:16px 0!important;padding:16px!important;border-radius:15px!important}#crackmodeAdminContent .cm-admin-row,#cmExamStudio .cmx-item{padding:12px!important}}
