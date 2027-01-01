@@ -2967,7 +2967,13 @@ async function loadOfficialStudentJobs() {
       .select('title,organization,notification_url,application_url,last_date,status')
       .eq('status','published').order('last_date',{ascending:true}).limit(30);
     if (error) throw error;
-    const rows = (data || []).filter(row => row.notification_url || row.application_url);
+    const now = new Date();
+    const rows = (data || []).filter(row => {
+      if (!row.notification_url && !row.application_url) return false;
+      if (!row.last_date) return true;
+      const deadline = new Date(row.last_date + 'T23:59:59');
+      return !Number.isNaN(deadline.getTime()) && deadline >= now;
+    });
     root.innerHTML = rows.length ? rows.map(row => {
       const notice = row.notification_url ? '<a class="dashboard-content-link" href="'+safeURL(row.notification_url)+'" target="_blank" rel="noopener noreferrer">Official notification / PDF ↗</a>' : '<span class="dashboard-meta">Notification link not added</span>';
       const apply = row.application_url ? '<a class="dashboard-content-link" href="'+safeURL(row.application_url)+'" target="_blank" rel="noopener noreferrer">Apply on official website ↗</a>' : '';
