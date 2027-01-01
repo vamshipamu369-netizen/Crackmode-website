@@ -1749,6 +1749,7 @@ if (loginForm) {
             <tbody id="adminContactEnquiriesBody"><tr><td colspan="5">Loading...</td></tr></tbody>
           </table>
         </div>
+      </div>
     </div>`;
 
   if (document.body.classList.contains('beginner-page')) {
