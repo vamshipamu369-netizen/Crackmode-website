@@ -4276,3 +4276,11 @@ body{background:var(--cm-bg)!important;color:var(--cm-text)!important}
 .public-home-feature-card .cm-watch-panel{height:100%!important}
 @media(max-width:900px){.public-home-feature-grid{grid-template-columns:1fr}.public-home-feature-section{padding:38px 0 48px}}
 @media(max-width:520px){.public-home-feature-card{padding:16px!important}.public-home-feature-heading{align-items:flex-start}}
+
+/* STUDENT DASHBOARD VIEW: keep public homepage content out of the private dashboard */
+body.student-dashboard-open main,
+body.student-dashboard-open #homeStudentProfile,
+body.student-dashboard-open .topbar,
+body.student-dashboard-open .site-header,
+body.student-dashboard-open .footer{display:none!important}
+body.student-dashboard-open #crackmodeDashboard{display:block!important}
