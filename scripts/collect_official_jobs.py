@@ -63,12 +63,12 @@ class DocumentTextParser(HTMLParser):
         if tag.lower() in ("script", "style", "noscript"):
             self.hidden_depth += 1
         elif tag.lower() in ("p", "div", "br", "tr", "li", "h1", "h2", "h3", "h4"):
-            self.parts.append("\\n")
+            self.parts.append("\n")
     def handle_endtag(self, tag):
         if tag.lower() in ("script", "style", "noscript") and self.hidden_depth:
             self.hidden_depth -= 1
         elif tag.lower() in ("p", "div", "tr", "li", "h1", "h2", "h3", "h4"):
-            self.parts.append("\\n")
+            self.parts.append("\n")
     def handle_data(self, data):
         if not self.hidden_depth:
             self.parts.append(data)
@@ -97,7 +97,7 @@ def fetch_document(url):
             try:
                 from pypdf import PdfReader
                 reader = PdfReader(BytesIO(raw))
-                return "\\n".join(page.extract_text() or "" for page in reader.pages[:80])
+                return "\n".join(page.extract_text() or "" for page in reader.pages[:80])
             except Exception as error:
                 print(f"[WARN] PDF text extraction failed for {url}: {error}", file=sys.stderr)
                 return ""
@@ -105,7 +105,7 @@ def fetch_document(url):
         html = raw.decode(charset, errors="replace")
         parser = DocumentTextParser()
         parser.feed(html)
-        return re.sub(r"[ \\t]+", " ", "".join(parser.parts)).replace("\\r", "")
+        return re.sub(r"[ \t]+", " ", "".join(parser.parts)).replace("\r", "")
 
 def normalized_link(base, href):
     absolute = urljoin(base, href.strip())
@@ -166,9 +166,9 @@ def expire_closed_jobs():
 
 
 def _label_value(text, labels, max_length=240):
-    lines = [re.sub(r"\\s+", " ", line).strip(" :.-\\t") for line in text.splitlines()]
+    lines = [re.sub(r"\s+", " ", line).strip(" :.-\t") for line in text.splitlines()]
     labels_re = "|".join(labels)
-    pattern = re.compile(r"^(?:" + labels_re + r")\\s*[:：-]?\\s*(.*)$", re.I)
+    pattern = re.compile(r"^(?:" + labels_re + r")\s*[:：-]?\s*(.*)$", re.I)
     for index, line in enumerate(lines):
         match = pattern.match(line)
         if not match:
@@ -228,7 +228,7 @@ def extract_job_details(url, document_text=None):
     text = document_text if document_text is not None else fetch_document(url)
     if not text:
         return {}
-    text = re.sub(r"\\r", "", text)
+    text = re.sub(r"\r", "", text)
     details = {}
     application_url = extract_application_url(text)
     if application_url:
@@ -241,6 +241,8 @@ def extract_job_details(url, document_text=None):
     vacancies = _label_value(text, [r"total vacancies", r"number of vacancies", r"vacancies", r"posts available"], 120)
     salary = _label_value(text, [r"pay scale", r"pay level", r"salary", r"remuneration", r"monthly emoluments"], 180)
     fee_general = _label_value(text, [r"application fee.*general", r"general category fee", r"general.*fee"], 100)
+    if not fee_general:
+        fee_general = _label_value(text, [r"application fee", r"examination fee", r"registration fee"], 100)
     fee_obc = _label_value(text, [r"application fee.*obc", r"obc.*fee"], 100)
     fee_sc_st = _label_value(text, [r"application fee.*sc.?/?st", r"sc.?/?st.*fee"], 100)
     fee_ews = _label_value(text, [r"ews.*fee", r"fee.*ews"], 100)
@@ -254,11 +256,11 @@ def extract_job_details(url, document_text=None):
             details[key] = value
     # Only accept explicit dates adjacent to application date labels.
     date_patterns = [
-        r"(?:online application|application process|registration)\\s*(?:starts?|will start|from)\\s*[:：-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})",
-        r"(?:last date|closing date|last date for submission)\\s*[:：-]?\\s*(\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4}|\\d{1,2}\\s+[A-Za-z]+\\s+\\d{4})"
+        r"(?:online application|application process|registration)\s*(?:starts?|will start|from)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})",
+        r"(?:last date|closing date|last date for submission)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})"
     ]
     def iso_date(raw):
-        for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%d/%m/%y", "%d-%m-%y", "%d %B %Y", "%d %b %Y"):
+        for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d/%m/%y", "%d-%m-%y", "%d.%m.%y", "%d %B %Y", "%d %b %Y"):
             try:
                 return datetime.strptime(raw, fmt).date().isoformat()
             except ValueError:
