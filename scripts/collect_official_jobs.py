@@ -183,7 +183,7 @@ def _label_value(text, labels, max_length=240):
 def extract_application_url(text):
     """Return a URL only when the notification explicitly labels it as an application portal."""
     match = re.search(
-        r"(?:apply\\s+online|online\\s+application|application\\s+portal|apply\\s+at)\\s*(?:at|through|on|:|-)?\\s*(https?://[^\\s<>\\]\\[(){}]+)",
+        r"(?:apply\s+online|online\s+application|application\s+portal|apply\s+at)\s*(?:at|through|on|:|-)?\s*(https?://[^\s<>\]\[(){}]+)",
         text,
         re.I,
     )
@@ -201,7 +201,7 @@ def extract_application_url(text):
 def has_explicit_application_fee(text):
     """Require a fee amount or an explicit statement that no fee is payable."""
     return bool(re.search(
-        r"(?:application|examination|processing)\\s+fee.{0,100}(?:₹|rs\\.?|inr|nil|no fee|free|zero|0\\s*(?:/-|rupees?)?)",
+        r"(?:application|examination|processing)\s+fee.{0,100}(?:₹|rs\.?|inr|nil|no fee|free|zero|0\s*(?:/-|rupees?)?)",
         text,
         re.I | re.S,
     ))
@@ -224,8 +224,8 @@ def can_auto_publish(record, source_text):
     return deadline >= datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
 
-def extract_job_details(url):
-    text = fetch_document(url)
+def extract_job_details(url, document_text=None):
+    text = document_text if document_text is not None else fetch_document(url)
     if not text:
         return {}
     text = re.sub(r"\\r", "", text)
@@ -289,9 +289,11 @@ def enrich_existing(source_url, details):
 
 def save_candidate(source, title, source_url):
     try:
-        extracted = extract_job_details(source_url)
+        document_text = fetch_document(source_url)
+        extracted = extract_job_details(source_url, document_text)
     except Exception as error:
         print(f"[WARN] Could not read notification {source_url}: {error}", file=sys.stderr)
+        document_text = ""
         extracted = {}
     record = {
         "title": title,
@@ -307,7 +309,7 @@ def save_candidate(source, title, source_url):
         "discovered_at": datetime.now(timezone.utc).isoformat(),
     }
     record.update(extracted)
-    if can_auto_publish(record, fetch_document(source_url)):
+    if can_auto_publish(record, document_text):
         record["status"] = "published"
         record["description"] = "Automatically published from an official recruitment notification. Check the linked notification for complete eligibility, fee and application instructions."
         print(f"[PUBLISH] {title}: essential fields and explicit HTTPS application link extracted.")
