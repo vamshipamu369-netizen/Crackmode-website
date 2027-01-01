@@ -1564,6 +1564,38 @@ if (loginForm) {
     @media(max-width:620px){#crackmodeDashboard>.container{width:calc(100% - 24px)!important}#crackmodeDashboard .student-home-heading{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}#crackmodeDashboard .student-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#crackmodeDashboard .student-home-shortcut{min-height:105px!important;padding:12px!important}#crackmodeDashboard .student-home-feature-grid{grid-template-columns:1fr!important}#crackmodeDashboard .student-home-feature-heading{align-items:flex-start!important;flex-direction:column!important}}
     @media(max-width:390px){#crackmodeDashboard .student-home-shortcuts{grid-template-columns:1fr!important}}
 
+    #crackmodeDashboard .cm-leaderboard-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin:18px 0 20px}
+    #crackmodeDashboard .cm-podium-card{display:flex;min-width:0;min-height:174px;align-items:center;flex-direction:column;justify-content:flex-end;gap:6px;padding:14px 8px 12px;border:1px solid #354578;border-radius:15px;background:linear-gradient(160deg,#202b58,#121a3b);text-align:center}
+    #crackmodeDashboard .cm-podium-1{min-height:202px;border-color:#b18a39;background:linear-gradient(160deg,#54431e,#242044)}
+    #crackmodeDashboard .cm-podium-2{border-color:#7788aa;background:linear-gradient(160deg,#303c5b,#151d3a)}
+    #crackmodeDashboard .cm-podium-3{border-color:#94664c;background:linear-gradient(160deg,#4a302b,#171b38)}
+    #crackmodeDashboard .cm-podium-medal{font-size:24px;line-height:1}
+    #crackmodeDashboard .cm-podium-avatar{display:grid;width:54px;height:54px;overflow:hidden;place-items:center;border:2px solid rgba(255,255,255,.35);border-radius:50%;background:#283565;color:#fff;font-size:20px;font-weight:800}
+    #crackmodeDashboard .cm-podium-1 .cm-podium-avatar{width:64px;height:64px;border-color:#e9c66d}
+    #crackmodeDashboard .cm-podium-avatar img{width:100%;height:100%;object-fit:cover}
+    #crackmodeDashboard .cm-podium-name{max-width:100%;overflow:hidden;color:#fff;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+    #crackmodeDashboard .cm-podium-state{max-width:100%;overflow:hidden;color:#aebbe0;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+    #crackmodeDashboard .cm-podium-score{color:#f6d477;font-size:17px}
+    #crackmodeDashboard .cm-podium-rank{color:#aab7d8;font-size:9px;font-weight:800;letter-spacing:.08em}
+    #crackmodeDashboard .cm-leaderboard-table{overflow:hidden;border:1px solid #354578;border-radius:13px;background:#101832}
+    #crackmodeDashboard .cm-leaderboard-head,#crackmodeDashboard .cm-leaderboard li{display:grid;grid-template-columns:54px minmax(0,1fr) 54px 66px;align-items:center;gap:8px}
+    #crackmodeDashboard .cm-leaderboard-head{padding:10px 12px;background:#202d58;color:#bfcaf0;font-size:9px;font-weight:800;letter-spacing:.08em}
+    #crackmodeDashboard .cm-leaderboard{margin:0;padding:0;list-style:none}
+    #crackmodeDashboard .cm-leaderboard li{min-width:0;padding:10px 12px;border-top:1px solid #29365f;color:#fff}
+    #crackmodeDashboard .cm-leaderboard li:nth-child(1){background:rgba(207,166,66,.09)}
+    #crackmodeDashboard .cm-leaderboard li:nth-child(2){background:rgba(174,190,218,.07)}
+    #crackmodeDashboard .cm-leaderboard li:nth-child(3){background:rgba(178,111,75,.08)}
+    #crackmodeDashboard .cm-rank-medal{font-size:16px;font-weight:800}
+    #crackmodeDashboard .cm-topper{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:0 9px;min-width:0}
+    #crackmodeDashboard .cm-topper-avatar{grid-row:span 2;display:grid;width:34px;height:34px;overflow:hidden;place-items:center;border-radius:50%;background:#283565;color:#fff;font-size:12px;font-weight:800}
+    #crackmodeDashboard .cm-topper-avatar img{width:100%;height:100%;object-fit:cover}
+    #crackmodeDashboard .cm-topper strong{overflow:hidden;color:#f5f7ff;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+    #crackmodeDashboard .cm-topper small{color:#9eacd4;font-size:9px}
+    #crackmodeDashboard .cm-topper-attempts{color:#b9c5e8;font-size:11px;text-align:center}
+    #crackmodeDashboard .cm-topper-score{color:#9fe4c8;font-size:12px;text-align:right}
+    @media(max-width:540px){#crackmodeDashboard .cm-leaderboard-podium{gap:6px}#crackmodeDashboard .cm-podium-card{min-height:158px;padding:10px 4px}#crackmodeDashboard .cm-podium-1{min-height:180px}#crackmodeDashboard .cm-podium-avatar{width:44px;height:44px}#crackmodeDashboard .cm-podium-1 .cm-podium-avatar{width:52px;height:52px}#crackmodeDashboard .cm-leaderboard-head,#crackmodeDashboard .cm-leaderboard li{grid-template-columns:38px minmax(0,1fr) 38px 52px;gap:5px;padding-left:8px;padding-right:8px}}
+
+
   `;
   document.head.appendChild(dashboardDarkStyles);
 
@@ -2990,7 +3022,11 @@ async function loadCompetitionZone(session,period='daily') {
   const {data,error}=await supabase.rpc('get_crackmode_leaderboard',{p_period:period});
   if(error)throw error;
   const rows=data||[];
-  root.innerHTML=rows.length?'<div class="cm-leaderboard-table"><div class="cm-leaderboard-head"><span>RANK</span><span>TOPPER</span><span>TESTS</span><span>SCORE</span></div><ol class="cm-leaderboard">'+rows.map(row=>{const rank=Number(row.rank),medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank,avatar=row.avatar_url?'<img src="'+safeURL(row.avatar_url)+'" alt="" loading="lazy">':'<span class="cm-topper-initial">'+escapeHTML((row.display_name||'S').trim().charAt(0).toUpperCase())+'</span>';return '<li class="cm-rank-'+rank+'"><span class="cm-rank-medal">'+medal+'</span><span class="cm-topper"><span class="cm-topper-avatar">'+avatar+'</span><strong>'+escapeHTML(row.display_name||'Student')+'</strong><small>'+escapeHTML(row.state||'')+'</small></span><span class="cm-topper-attempts">'+Number(row.attempts||0)+'</span><b class="cm-topper-score">'+Number(row.average_score||0).toFixed(1)+'%</b></li>';}).join('')+'</ol></div>':'<p class="dashboard-empty">No opted-in quiz scores have been recorded for this period yet.</p>';
+  if(!rows.length){root.innerHTML='<p class="dashboard-empty">No opted-in quiz scores have been recorded for this period yet.</p>';return;}
+  const avatarMarkup=row=>row.avatar_url?'<img src="'+safeURL(row.avatar_url)+'" alt="'+escapeHTML(row.display_name||'Student')+' profile photo" loading="lazy">':'<span class="cm-topper-initial">'+escapeHTML((row.display_name||'S').trim().charAt(0).toUpperCase())+'</span>';
+  const podiumOrder=[rows.find(row=>Number(row.rank)===2),rows.find(row=>Number(row.rank)===1),rows.find(row=>Number(row.rank)===3)].filter(Boolean);
+  const podium=podiumOrder.length?'<section class="cm-leaderboard-podium" aria-label="Top three students">'+podiumOrder.map(row=>{const rank=Number(row.rank),medal=rank===1?'🥇':rank===2?'🥈':'🥉';return '<article class="cm-podium-card cm-podium-'+rank+'"><span class="cm-podium-medal">'+medal+'</span><span class="cm-podium-avatar">'+avatarMarkup(row)+'</span><strong class="cm-podium-name">'+escapeHTML(row.display_name||'Student')+'</strong><small class="cm-podium-state">'+escapeHTML(row.state||'')+'</small><b class="cm-podium-score">'+Number(row.average_score||0).toFixed(1)+'%</b><span class="cm-podium-rank">RANK #'+rank+'</span></article>';}).join('')+'</section>':'';
+  root.innerHTML=podium+'<div class="cm-leaderboard-table"><div class="cm-leaderboard-head"><span>RANK</span><span>STUDENT</span><span>TESTS</span><span>SCORE</span></div><ol class="cm-leaderboard">'+rows.map(row=>{const rank=Number(row.rank),medal=rank===1?'🥇':rank===2?'🥈':rank===3?'🥉':'#'+rank;return '<li class="cm-rank-'+rank+'"><span class="cm-rank-medal">'+medal+'</span><span class="cm-topper"><span class="cm-topper-avatar">'+avatarMarkup(row)+'</span><strong>'+escapeHTML(row.display_name||'Student')+'</strong><small>'+escapeHTML(row.state||'')+'</small></span><span class="cm-topper-attempts">'+Number(row.attempts||0)+'</span><b class="cm-topper-score">'+Number(row.average_score||0).toFixed(1)+'%</b></li>';}).join('')+'</ol></div>';
  }catch(error){console.warn('Competition leaderboard unavailable:',error);root.innerHTML='<p class="dashboard-empty">Leaderboard setup is incomplete. Apply supabase/add_student_features.sql and refresh.</p>';}
 }
 document.addEventListener('submit',async event=>{
