@@ -1624,7 +1624,7 @@ if (loginForm) {
       </div>
             <div class="dashboard-card dashboard-account" id="dashboardHome">
         <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
-        <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
+        
         <div class="dashboard-profile-grid">
           <p><span>Email address</span><strong id="dashboardStudentEmail"></strong></p>
           <p><span>Age</span><strong id="dashboardStudentAge">Not provided</strong></p>
@@ -1632,14 +1632,7 @@ if (loginForm) {
           <p><span>Registration date</span><strong id="dashboardStudentRegistered"></strong></p>
           <p><span>Email verification</span><strong id="dashboardStudentVerification"></strong></p>
         </div>
-        <form id="dashboardProfileForm" class="dashboard-profile-form">
-          <label for="dashboardDobInput">Add or update date of birth</label>
-          <div class="dashboard-profile-actions">
-            <input type="date" id="dashboardDobInput" name="date_of_birth" min="1900-01-01" autocomplete="bday" required aria-label="Date of birth">
-            <button type="submit" class="dashboard-button">Save date of birth</button>
-          </div>
-          <p id="dashboardProfileStatus" role="status" aria-live="polite">Your date of birth is private and used to calculate your age.</p>
-        </form>
+        
         <button type="button" class="dashboard-button" id="dashboardLogout">Logout</button>
       </div>
             <div
