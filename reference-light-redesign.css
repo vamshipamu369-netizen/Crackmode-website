@@ -824,3 +824,56 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(160,105,255,.3)!i
  .shortcut-icon{flex-basis:42px!important;width:42px!important;height:42px!important;font-size:19px!important}
  .shortcut-home{padding-top:34px!important;padding-bottom:48px!important}
 }
+
+
+/* Distinct signed-in home profile and editorial launchpad */
+.home-student-profile{display:block!important;position:relative;z-index:2;background:linear-gradient(105deg,#10091d 0%,#17102a 48%,#10182d 100%)!important;border-bottom:1px solid rgba(184,139,255,.2)!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important}
+.home-student-profile[hidden]{display:none!important}
+.home-student-profile-inner{min-height:112px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:16px}
+.home-profile-identity{display:flex;align-items:center;gap:15px;min-width:0;padding:0;border:0;background:transparent!important;color:#f5efff!important;text-align:left;cursor:pointer}
+.home-profile-avatar{position:relative;display:grid;place-items:center;flex:0 0 72px;width:72px;height:72px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#f0a3ff,#8b5cf6 48%,#43a5ff);box-shadow:0 0 0 4px rgba(148,91,232,.12),0 8px 25px rgba(95,56,175,.28);overflow:visible}
+.home-profile-avatar:before{content:"";position:absolute;inset:3px;border-radius:50%;background:#1b1230}
+.home-profile-avatar img,.home-profile-avatar>span{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.home-profile-avatar>span{display:grid;place-items:center;background:linear-gradient(145deg,#50318c,#24528b);color:#fff;font-size:27px;font-weight:800}
+.home-profile-avatar i{position:absolute;z-index:2;right:-2px;bottom:0;display:grid;place-items:center;width:23px;height:23px;border:2px solid #17102a;border-radius:50%;background:#9c59e8;color:#fff;font-size:12px;font-style:normal}
+.home-profile-copy{display:grid;gap:2px;min-width:0}
+.home-profile-copy small{font-size:9px;font-weight:800;letter-spacing:.17em;color:#b99ae9!important}
+.home-profile-copy strong{font-family:Manrope,sans-serif;font-size:clamp(19px,2.5vw,25px);line-height:1.2;color:#fff!important;overflow-wrap:anywhere}
+.home-profile-copy em{font-size:11px;font-style:normal;color:#aaa0c1!important;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-profile-right{display:flex;align-items:center;gap:14px}
+.home-profile-status{display:inline-flex;align-items:center;gap:7px;color:#b5a5d0;font-size:9px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.home-profile-status i{width:7px;height:7px;border-radius:50%;background:#59ddb0;box-shadow:0 0 12px #59ddb0}
+.home-profile-dashboard-btn{display:inline-flex;align-items:center;gap:9px;padding:12px 16px;border:1px solid rgba(185,139,255,.35);border-radius:12px;background:linear-gradient(110deg,#7433b9,#3948a8)!important;color:#fff!important;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;box-shadow:0 8px 22px rgba(102,58,174,.22)}
+.home-profile-dashboard-btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+/* The homepage is a discovery/launch screen; personal routines live in My Learning Hub. */
+.shortcut-home{position:relative;overflow:hidden;background:radial-gradient(ellipse at 8% 8%,rgba(91,55,160,.13),transparent 38%),radial-gradient(ellipse at 92% 88%,rgba(40,87,169,.12),transparent 34%),#0a0a17!important}
+.shortcut-home:before{content:"";position:absolute;top:0;left:50%;width:min(1180px,calc(100% - 40px));height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(177,130,255,.55),transparent)}
+.shortcut-home>.container{position:relative;z-index:1}
+.shortcut-home-heading{text-align:left!important;justify-content:flex-start!important;margin-bottom:34px!important}
+.shortcut-home-heading .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(181,131,255,.25);border-radius:999px;background:rgba(139,92,246,.12);color:#d4b7ff!important}
+.shortcut-home-heading .eyebrow:before{content:"✦";color:#e5bdff}
+.shortcut-home-heading h1{margin-top:13px!important;color:#fff!important}
+.shortcut-home-heading p{color:#aaa0c1!important}
+.shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+.shortcut-card{min-height:106px!important;position:relative;overflow:hidden;gap:17px!important;padding:18px 20px!important;border-radius:17px!important;background:linear-gradient(120deg,rgba(27,20,45,.98),rgba(15,20,42,.98))!important;border:1px solid rgba(148,133,199,.19)!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important}
+.shortcut-card:after{content:"";position:absolute;right:-38px;top:-46px;width:116px;height:116px;border:1px solid rgba(157,117,231,.12);border-radius:50%;pointer-events:none}
+.shortcut-card:hover{border-color:rgba(178,132,255,.55)!important;transform:translateY(-3px);box-shadow:0 17px 38px rgba(68,40,124,.25)!important}
+.shortcut-icon{display:grid!important;place-items:center!important;flex:0 0 50px!important;width:50px!important;height:50px!important;border-radius:15px!important;background:linear-gradient(145deg,rgba(128,77,219,.28),rgba(43,100,192,.24))!important;border:1px solid rgba(174,137,255,.22)!important;color:#e6d5ff!important;font-size:22px!important;line-height:1!important}
+.shortcut-card b{display:block!important;color:#f5efff!important;font-size:14px!important}
+.shortcut-card small{color:#aaa5c0!important;font-size:11px!important;line-height:1.45!important}
+.shortcut-arrow{color:#a995ff!important;font-size:17px!important}
+.shortcut-home .shortcut-card:focus-visible,.home-profile-identity:focus-visible,.home-profile-dashboard-btn:focus-visible{outline:2px solid #c5a1ff!important;outline-offset:4px}
+@media(max-width:760px){
+ .home-student-profile-inner{min-height:96px;padding-block:12px}
+ .home-profile-avatar{flex-basis:60px;width:60px;height:60px}
+ .home-profile-right{gap:8px}
+ .home-profile-status{display:none}
+ .home-profile-dashboard-btn{padding:10px 12px;font-size:11px}
+ .shortcut-grid{grid-template-columns:1fr!important;gap:11px!important}
+ .shortcut-card{min-height:90px!important;padding:14px 15px!important}
+ .shortcut-icon{flex-basis:44px!important;width:44px!important;height:44px!important;font-size:20px!important}
+}
+@media(max-width:420px){
+ .home-profile-copy em{max-width:165px}
+ .home-profile-dashboard-btn{max-width:116px;white-space:normal;text-align:center;justify-content:center}
+}
