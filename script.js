@@ -321,7 +321,7 @@ homeNavToggle?.addEventListener('click', event => {
       currentSession?.user) {
     event.preventDefault();
     event.stopImmediatePropagation();
-    openStudentDashboard(currentSession);
+    openStudentDashboard(currentSession, 'account');
   }
 });
 
@@ -329,7 +329,7 @@ const homeProfileOpen = document.getElementById('homeProfileOpenDashboard');
 const homeProfileDashboardBtn = document.getElementById('homeProfileDashboardBtn');
 [homeProfileOpen, homeProfileDashboardBtn].forEach(button => {
   button?.addEventListener('click', () => {
-    if (currentSession?.user) openStudentDashboard(currentSession);
+    if (currentSession?.user) openStudentDashboard(currentSession, 'account');
     else document.querySelector('#mainNav button.nav-login')?.click();
   });
 });
@@ -355,7 +355,7 @@ if (navLoginButton) {
 
       if (session && session.user) {
         currentSession = session;
-        openStudentDashboard(session);
+        openStudentDashboard(session, 'account');
         navLoginButton.textContent = 'My Dashboard';
         navLoginButton.removeAttribute('data-open-modal');
 
@@ -1529,7 +1529,7 @@ if (loginForm) {
         <p>Track your account, courses and learning activity in one place.</p>
       </div>
 
-      <div class="dashboard-homebar"><a href="./index.html" id="dashboardBackToHome">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
+      <div class="dashboard-homebar"><a href="./index.html" id="dashboardBackToHome">← Back to CrackMode home</a><button type="button" data-student-home>Student Home</button><span>MY LEARNING HUB</span></div>
       <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
         <a href="#dashboardHome" data-dashboard-account><span>⌂</span><strong>Student Dashboard</strong><small>Your account details</small></a>
@@ -2955,7 +2955,7 @@ document.addEventListener('click',event=>{
 });
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
-function openStudentDashboard(session) {
+function openStudentDashboard(session, view = 'home') {
   if (!session || !session.user || !dashboard) {
     showToast('Student session is not available. Please log in again.');
     return;
@@ -2967,6 +2967,7 @@ function openStudentDashboard(session) {
   dashboard.hidden = false;
   dashboard.style.removeProperty('display');
   showDashboard(session);
+  showDashboardView(null, null, view);
   dashboard.style.display = 'block';
   if (mainElement) mainElement.style.display = 'none';
 
