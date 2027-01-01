@@ -1529,7 +1529,7 @@ if (loginForm) {
         <p>Track your account, courses and learning activity in one place.</p>
       </div>
 
-      <div class="dashboard-homebar"><a href="./index.html">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
+      <div class="dashboard-homebar"><a href="#" id="dashboardBackToHome">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
       <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
         <a href="#dashboardHome" data-dashboard-home><span>⌂</span><strong>Dashboard Home</strong><small>Your student details</small></a>
@@ -1797,6 +1797,32 @@ if (loginForm) {
   } else {
     document.body.prepend(dashboard);
   }
+
+  // Return to the public homepage in-place. Navigating to index.html here
+  // reloads the page and mobile browsers may restore the old scroll position
+  // (often landing on the profile photo upload form).
+  dashboard.querySelector('#dashboardBackToHome')?.addEventListener('click', event => {
+    event.preventDefault();
+    dashboardManuallyOpened = false;
+    dashboard.style.display = 'none';
+    if (mainElement) mainElement.style.display = '';
+
+    const topbar = document.querySelector('.topbar');
+    const footer = document.querySelector('.footer');
+    if (topbar) topbar.style.display = '';
+    if (footer) footer.style.display = '';
+    if (siteHeader) siteHeader.style.display = '';
+
+    const nav = document.getElementById('mainNav');
+    const toggle = document.getElementById('menuToggle');
+    nav?.classList.remove('active');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open navigation');
+    if (toggle) toggle.textContent = '☰';
+
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  });
 
   // Show one dashboard view at a time. The landing view contains only the
   // student's profile; each learning feature opens as its own focused view.
