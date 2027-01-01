@@ -1477,6 +1477,7 @@ if (loginForm) {
     }
   `;
 
+  dashboardStyles.textContent = dashboardStyles.textContent.replaceAll('#crackmodeDashboard', ':is(#crackmodeDashboard, #crackmodeAdminDashboard)');
   document.head.appendChild(dashboardStyles);
 
   /* Final approved dark dashboard skin, applied after legacy dashboard rules. */
@@ -1599,6 +1600,7 @@ if (loginForm) {
 
 
   `;
+  dashboardDarkStyles.textContent = dashboardDarkStyles.textContent.replaceAll('#crackmodeDashboard', ':is(#crackmodeDashboard, #crackmodeAdminDashboard)');
   document.head.appendChild(dashboardDarkStyles);
 
 
@@ -1762,6 +1764,25 @@ if (loginForm) {
     const stage = Math.max(1, Math.min(10, Number(new URLSearchParams(window.location.search).get('stage')) || 1));
     dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Level Up</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · 50 QUESTIONS</p><h1 id="beginnerTestTitle">Level Up Challenge · Stage ${stage}</h1><p>50 questions · 25 marks · 0.5 mark each · 25/25 required to pass.</p></div><div id="beginnerTestMount" class="dashboard-card beginner-test-mount"><p>Loading your assessment...</p></div></div>`;
   }
+
+  // Keep the admin workspace outside the student account dashboard.
+  // The student dashboard contains profile/account information only.
+  let adminDashboardRoot = null;
+  if (!document.body.classList.contains('beginner-page') &&
+      !document.body.classList.contains('beginner-syllabus-page') &&
+      !document.body.classList.contains('beginner-test-page')) {
+    const adminDashboardElement = dashboard.querySelector('#adminDashboard');
+    if (adminDashboardElement) {
+      adminDashboardRoot = document.createElement('section');
+      adminDashboardRoot.id = 'crackmodeAdminDashboard';
+      adminDashboardRoot.style.display = 'none';
+      const adminContainer = document.createElement('div');
+      adminContainer.className = 'container admin-dashboard-container';
+      adminContainer.appendChild(adminDashboardElement);
+      adminDashboardRoot.appendChild(adminContainer);
+    }
+  }
+
   const siteHeader = document.querySelector('.site-header');
   const mainElement = document.querySelector('main');
 
@@ -1770,6 +1791,7 @@ if (loginForm) {
   } else {
     document.body.prepend(dashboard);
   }
+  if (adminDashboardRoot) dashboard.insertAdjacentElement('afterend', adminDashboardRoot);
 
   // Return to the public homepage in-place. Navigating to index.html here
   // reloads the page and mobile browsers may restore the old scroll position
@@ -1787,6 +1809,8 @@ if (loginForm) {
     // The !important rule below protects this from dashboard layout CSS.
     dashboard.hidden = true;
     dashboard.style.setProperty('display', 'none', 'important');
+    const adminRoot = document.getElementById('crackmodeAdminDashboard');
+    if (adminRoot) adminRoot.style.display = 'none';
     if (mainElement) {
       mainElement.hidden = false;
       mainElement.style.display = '';
@@ -2237,14 +2261,18 @@ function showDashboard(session) {
 
   const adminDashboard = $('#adminDashboard');
 
+  const adminDashboardRoot = document.getElementById('crackmodeAdminDashboard');
+  const dashboardIsVisible = dashboardManuallyOpened || document.body.classList.contains('dashboard-page') || document.body.classList.contains('beginner-page') || document.body.classList.contains('beginner-test-page') || document.body.classList.contains('beginner-syllabus-page');
   if (isAdmin) {
     showElement(adminDashboard);
+    if (adminDashboardRoot) adminDashboardRoot.style.display = dashboardIsVisible ? 'block' : 'none';
     loadAdminStudents();
     loadAdminCourseEnquiries();
     loadAdminExamRequests();
     loadAdminContactEnquiries();
   } else {
     hideElement(adminDashboard);
+    if (adminDashboardRoot) adminDashboardRoot.style.display = 'none';
   }
 
   const loginButton = $('#mainNav button.nav-login');
@@ -2909,6 +2937,8 @@ function hideDashboard() {
 
   dashboard.hidden = true;
   dashboard.style.setProperty('display', 'none', 'important');
+  const adminRoot = document.getElementById('crackmodeAdminDashboard');
+  if (adminRoot) adminRoot.style.display = 'none';
   if (mainElement) { mainElement.hidden = false; mainElement.style.display = ''; }
 
   // Show homepage header and footer again
