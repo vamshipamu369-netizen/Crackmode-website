@@ -1011,11 +1011,12 @@
       const button = document.getElementById('menuToggle');
       const nav = document.getElementById('mainNav');
       if (!button || !nav) return;
+      const menuSymbol = button.querySelector('.menu-toggle-symbol');
       const closeMenu = () => {
         nav.classList.remove('active');
         button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-label', 'Open navigation');
-        button.textContent = '☰';
+        if (menuSymbol) menuSymbol.textContent = '☰';
       };
       button.addEventListener('click', (event) => {
         event.preventDefault();
@@ -1024,7 +1025,7 @@
         nav.classList.toggle('active', open);
         button.setAttribute('aria-expanded', String(open));
         button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        button.textContent = open ? '✕' : '☰';
+        if (menuSymbol) menuSymbol.textContent = open ? '✕' : '☰';
       });
       nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
       document.addEventListener('click', event => {
