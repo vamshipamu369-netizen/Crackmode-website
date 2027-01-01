@@ -312,6 +312,15 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
    NAVIGATION LOGIN / MY DASHBOARD BUTTON
 ======================================= */
 
+const homeProfileOpen = document.getElementById('homeProfileOpenDashboard');
+const homeProfileDashboardBtn = document.getElementById('homeProfileDashboardBtn');
+[homeProfileOpen, homeProfileDashboardBtn].forEach(button => {
+  button?.addEventListener('click', () => {
+    if (currentSession?.user) openStudentDashboard(currentSession);
+    else document.querySelector('#mainNav button.nav-login')?.click();
+  });
+});
+
 const navLoginButton = document.querySelector(
   '#mainNav button.nav-login'
 );
@@ -2091,6 +2100,13 @@ function showDashboard(session) {
   const dobInput = $('#dashboardDobInput');
   if (dobInput) { dobInput.value = dateOfBirth; dobInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
+  const homeProfile = $('#homeStudentProfile');
+  if (homeProfile) homeProfile.hidden = true;
+  const homeProfileAvatar = $('#homeProfileAvatar');
+  if (homeProfileAvatar) { homeProfileAvatar.hidden = true; homeProfileAvatar.removeAttribute('src'); }
+  const homeProfileInitial = $('#homeProfileInitial');
+  if (homeProfileInitial) { homeProfileInitial.hidden = false; homeProfileInitial.textContent = 'S'; }
+
   const navAvatar = $('#navStudentAvatar');
   const navAvatarFallback = $('#navStudentAvatarFallback');
   const navLoginLabel = $('#mainNav .nav-login-label');
@@ -2104,6 +2120,25 @@ function showDashboard(session) {
     navAvatarFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S';
   }
   if (navLoginLabel) navLoginLabel.textContent = 'My Dashboard';
+
+  const homeProfile = $('#homeStudentProfile');
+  const homeProfileName = $('#homeProfileName');
+  const homeProfileAvatar = $('#homeProfileAvatar');
+  const homeProfileInitial = $('#homeProfileInitial');
+  const homeProfileSubline = $('#homeProfileSubline');
+  if (homeProfile) homeProfile.hidden = false;
+  if (homeProfileName) homeProfileName.textContent = name;
+  if (homeProfileSubline) homeProfileSubline.textContent = email || 'Your preparation journey continues';
+  if (homeProfileAvatar) {
+    homeProfileAvatar.hidden = !avatarUrl;
+    if (avatarUrl) homeProfileAvatar.src = avatarUrl;
+    else homeProfileAvatar.removeAttribute('src');
+    homeProfileAvatar.alt = name + ' profile photo';
+  }
+  if (homeProfileInitial) {
+    homeProfileInitial.hidden = Boolean(avatarUrl);
+    homeProfileInitial.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+  }
   const avatarImage = $('#dashboardAvatarImage');
   const avatarFallback = $('#dashboardAvatarFallback');
   if (avatarImage) { avatarImage.src = avatarUrl; avatarImage.hidden = !avatarUrl; }
