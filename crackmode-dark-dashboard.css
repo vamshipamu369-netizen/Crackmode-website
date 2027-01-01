@@ -220,3 +220,21 @@
  #crackmodeDashboard .cm-watch-metrics{grid-template-columns:1fr 1fr}
  #crackmodeDashboard .cm-watch-metrics>div{padding:11px}
 }
+
+
+/* Mobile refinements for the Competition Zone and floating assistant. */
+@media(max-width:640px){
+ #crackmodeDashboard #competitionZone{padding:18px 14px!important;border-radius:20px!important}
+ #crackmodeDashboard #competitionZone .cm-inline-form{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;padding:14px!important}
+ #crackmodeDashboard #competitionZone .cm-inline-form label{min-width:0!important}
+ #crackmodeDashboard #competitionZone .cm-inline-form button{width:100%!important}
+ #crackmodeDashboard #competitionZone .cm-competition-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ #crackmodeDashboard #competitionZone .cm-competition-tabs button{min-width:0!important;padding:9px 5px!important;font-size:12px!important}
+ #crackmodeDashboard .cm-leaderboard-empty{display:grid;justify-items:center;gap:8px;margin-top:12px;padding:24px 16px;border:1px dashed rgba(145,164,226,.3);border-radius:16px;background:rgba(8,15,34,.42);text-align:center}
+ #crackmodeDashboard .cm-empty-trophy{font-size:32px}
+ #crackmodeDashboard .cm-leaderboard-empty strong{color:#f4f6ff!important;font-size:17px}
+ #crackmodeDashboard .cm-leaderboard-empty p{max-width:420px;margin:0;color:#aebce0!important;font-size:13px;line-height:1.6}
+ #crackmodeDashboard .cm-assistant-launcher{right:12px!important;bottom:14px!important;max-width:calc(100vw - 24px)!important;gap:8px!important;padding:8px 12px 8px 8px!important}
+ #crackmodeDashboard .cm-assistant-launcher>span:last-child{min-width:0!important}
+ #crackmodeDashboard .cm-assistant-launcher strong,#crackmodeDashboard .cm-assistant-launcher small{white-space:nowrap!important}
+}
