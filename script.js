@@ -1619,7 +1619,7 @@ if (loginForm) {
   dashboard.innerHTML = `
     <div class="container dashboard-account-only">
       <div class="dashboard-account-header">
-        <a href="./index.html" id="dashboardBackToHome">← Back to CrackMode Home</a>
+        
         <span>STUDENT ACCOUNT</span>
       </div>
             <div class="dashboard-card dashboard-account" id="dashboardHome">
