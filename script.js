@@ -1541,6 +1541,10 @@ if (loginForm) {
         <a href="#dashboardLearningHistory"><span>↶</span><strong>Learning History</strong><small>Your past activity</small></a>
         <a href="#dashboardNotifications"><span>🔔</span><strong>Notifications</strong><small>Important updates</small></a>
         <a href="#dashboardRecentActivity"><span>▤</span><strong>Recent Activity</strong><small>Your latest actions</small></a>
+        <a href="#officialNotificationLinks"><span>🔗</span><strong>Official Links</strong><small>Notices and applications</small></a>
+        <a href="#personalPerformanceTracker"><span>📊</span><strong>Performance</strong><small>Study time and scores</small></a>
+        <a href="#competitionZone"><span>🏆</span><strong>Competition</strong><small>Leaderboards and badges</small></a>
+        <a href="#aiStudyAssistant"><span>🤖</span><strong>AI Assistant</strong><small>Ask and practise</small></a>
         <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
         <a href="./beginner.html"><span>🌱</span><strong>Level Up</strong><small>10 skill stages</small></a>
       </nav></aside><div class="dashboard-content">
@@ -1606,6 +1610,50 @@ if (loginForm) {
         <article class="dashboard-card">
           <div class="dashboard-card-heading"><span>08</span><h2>Recent Activity</h2></div>
           <div id="dashboardRecentActivity" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading recent activity...</p></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="officialNotificationLinks">
+          <div class="dashboard-card-heading"><span>10</span><h2>Official Notifications &amp; Applications</h2></div>
+          <p>Open official recruitment notices and application portals from verified job listings.</p>
+          <div id="studentOfficialJobs" class="dashboard-collection"><p class="dashboard-empty">Loading official job links...</p></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="personalPerformanceTracker">
+          <div class="dashboard-card-heading"><span>11</span><h2>Personal Performance Tracker</h2></div>
+          <p>Record focused study time and review subject-wise test performance.</p>
+          <form id="studySessionForm" class="cm-inline-form">
+            <label>Subject<input name="subject" required maxlength="80" placeholder="e.g. Indian Polity"></label>
+            <label>Study date<input name="study_date" type="date" required></label>
+            <label>Hours<input name="hours" type="number" min="0" max="16" value="1" required></label>
+            <label>Minutes<input name="minutes" type="number" min="0" max="59" value="0" required></label>
+            <button class="dashboard-button" type="submit">Save study time</button>
+          </form>
+          <p id="studySessionStatus" class="dashboard-empty" role="status"></p>
+          <div id="personalPerformanceSummary" class="cm-performance-grid"><p class="dashboard-empty">Loading performance...</p></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="competitionZone">
+          <div class="dashboard-card-heading"><span>12</span><h2>Competition Zone</h2></div>
+          <p>Compare quiz performance, take part in weekly challenges and earn milestones.</p>
+          <div class="cm-competition-tabs" role="group" aria-label="Leaderboard period">
+            <button type="button" class="dashboard-button is-active" data-leaderboard-period="daily">Daily</button>
+            <button type="button" class="dashboard-button" data-leaderboard-period="weekly">Weekly</button>
+            <button type="button" class="dashboard-button" data-leaderboard-period="state">State-wise</button>
+          </div>
+          <div id="competitionLeaderboard" class="dashboard-collection"><p class="dashboard-empty">Loading leaderboard...</p></div>
+          <div id="studentAchievementBadges" class="cm-achievement-badges" aria-live="polite"></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="aiStudyAssistant">
+          <div class="dashboard-card-heading"><span>13</span><h2>AI Study Assistant</h2></div>
+          <p>Ask study doubts, request explanations, generate practice questions or plan your preparation.</p>
+          <div class="cm-ai-prompts">
+            <button type="button" class="dashboard-button" data-ai-prompt="Explain a difficult exam question step by step.">Explain a question</button>
+            <button type="button" class="dashboard-button" data-ai-prompt="Generate 5 multiple-choice practice questions with answers and explanations for my exam preparation.">Practice questions</button>
+            <button type="button" class="dashboard-button" data-ai-prompt="Create a realistic 7-day personalized study plan for my government exam preparation.">Study plan</button>
+          </div>
+          <form id="aiStudyAssistantForm" class="cm-ai-form">
+            <label for="aiStudyQuestion">Your question</label>
+            <textarea id="aiStudyQuestion" name="question" rows="4" maxlength="3000" required placeholder="Ask a doubt or tell the assistant what you want to practise..."></textarea>
+            <button class="dashboard-button" type="submit">Ask AI assistant</button>
+          </form>
+          <div id="aiStudyAssistantReply" class="cm-ai-reply" aria-live="polite">AI answers will appear here.</div>
         </article>
         <article class="dashboard-card" id="dashboardAchievements">
           <div class="dashboard-card-heading"><span>09</span><h2>Achievements</h2></div>
@@ -2192,6 +2240,12 @@ function showDashboard(session) {
 
   showElement($('#navLogout'));
   if (document.body.classList.contains('dashboard-page')) renderDailyStudyPlanner(user.id);
+  if (document.body.classList.contains('dashboard-page')) {
+    loadOfficialStudentJobs();
+    loadPersonalPerformance(session);
+    loadCompetitionZone(session, 'daily');
+    loadStudentAchievements(session);
+  }
   loadDashboardLevels(session);
   if (document.body.classList.contains("dashboard-page")) {
     loadDashboardLearningContent(session);
@@ -2615,6 +2669,96 @@ function renderDailyStudyPlanner(userId) {
   }
   render();
 }
+
+
+/* Student performance, competition and AI tools. All student records are scoped by RLS. */
+async function loadOfficialStudentJobs() {
+  const root = $('#studentOfficialJobs'); if (!root) return;
+  try {
+    const { data, error } = await supabase.from('crackmode_jobs')
+      .select('title,organization,notification_url,application_url,last_date,status')
+      .eq('status','published').order('last_date',{ascending:true}).limit(30);
+    if (error) throw error;
+    const rows = (data || []).filter(row => row.notification_url || row.application_url);
+    root.innerHTML = rows.length ? rows.map(row => {
+      const notice = row.notification_url ? '<a class="dashboard-content-link" href="'+safeURL(row.notification_url)+'" target="_blank" rel="noopener noreferrer">Official notification / PDF ↗</a>' : '<span class="dashboard-meta">Notification link not added</span>';
+      const apply = row.application_url ? '<a class="dashboard-content-link" href="'+safeURL(row.application_url)+'" target="_blank" rel="noopener noreferrer">Apply on official website ↗</a>' : '';
+      return '<article class="dashboard-list-item"><strong>'+escapeHTML(row.title)+'</strong><small>'+escapeHTML(row.organization || 'Recruitment')+(row.last_date?' · Last date: '+escapeHTML(row.last_date):'')+'</small><div class="cm-official-actions">'+notice+apply+'</div></article>';
+    }).join('') : '<p class="dashboard-empty">No published official links are available yet.</p>';
+  } catch(error) { console.warn('Official job links unavailable:',error); root.innerHTML='<p class="dashboard-empty">Official links could not be loaded. Please check again later.</p>'; }
+}
+
+async function loadPersonalPerformance(session) {
+  const root=$('#personalPerformanceSummary'); if(!root||!session?.user?.id)return;
+  const userId=session.user.id;
+  const dateInput=$('#studySessionForm [name="study_date"]');
+  if(dateInput&&!dateInput.value)dateInput.value=new Date().toLocaleDateString('en-CA');
+  try {
+    const [studyResult,attemptResult,testResult]=await Promise.all([
+      supabase.from('student_study_sessions').select('subject,study_date,duration_minutes').eq('student_id',userId).order('study_date',{ascending:false}).limit(500),
+      supabase.from('test_attempts').select('test_id,score_percentage,attempted_at').eq('student_id',userId).order('attempted_at',{ascending:false}).limit(500),
+      supabase.from('practice_tests').select('id,title,subject')
+    ]);
+    if(studyResult.error)throw studyResult.error;
+    if(attemptResult.error)throw attemptResult.error;
+    const tests=new Map((testResult.data||[]).map(test=>[test.id,test]));
+    const studies=studyResult.data||[], attempts=attemptResult.data||[];
+    const today=new Date().toLocaleDateString('en-CA'), weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);
+    const todayMinutes=studies.filter(row=>row.study_date===today).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
+    const weekMinutes=studies.filter(row=>new Date(row.study_date+'T00:00:00')>=weekStart).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
+    const bySubject=new Map();
+    attempts.forEach(row=>{const subject=tests.get(row.test_id)?.subject||'Uncategorised';const item=bySubject.get(subject)||{total:0,count:0,best:0};item.total+=Number(row.score_percentage||0);item.count++;item.best=Math.max(item.best,Number(row.score_percentage||0));bySubject.set(subject,item);});
+    const subjects=[...bySubject.entries()].map(([subject,item])=>({subject,average:item.total/item.count,count:item.count})).sort((a,b)=>a.average-b.average);
+    root.innerHTML='<div class="cm-performance-stat"><strong>'+Math.floor(todayMinutes/60)+'h '+todayMinutes%60+'m</strong><span>Studied today</span></div><div class="cm-performance-stat"><strong>'+Math.floor(weekMinutes/60)+'h '+weekMinutes%60+'m</strong><span>Last 7 days</span></div><div class="cm-performance-stat"><strong>'+attempts.length+'</strong><span>Test attempts</span></div><div class="cm-performance-stat"><strong>'+(attempts.length?(attempts.reduce((sum,row)=>sum+Number(row.score_percentage||0),0)/attempts.length).toFixed(1)+'%':'--')+'</strong><span>Average score</span></div><div class="cm-subject-performance"><h3>Subject-wise performance</h3>'+(subjects.length?subjects.map(item=>'<div class="cm-subject-row"><span>'+escapeHTML(item.subject)+'</span><strong>'+item.average.toFixed(1)+'%</strong><div class="study-planner-track"><span style="width:'+Math.max(0,Math.min(100,item.average))+'%"></span></div>'+(item.average<50?'<small class="cm-weak-topic">Needs revision</small>':'')+'</div>').join(''):'<p class="dashboard-empty">Subject analysis will appear after tests are tagged with a subject.</p>')+'</div><p class="dashboard-meta">Weekly and monthly totals are calculated from your saved study sessions. Subject scores use completed practice tests.</p>';
+  } catch(error){console.warn('Performance tracker unavailable:',error);root.innerHTML='<p class="dashboard-empty">Performance data is not ready. Apply the CrackMode performance SQL setup, then refresh.</p>';}
+}
+$('#studySessionForm')?.addEventListener('submit',async event=>{
+  event.preventDefault();const form=event.currentTarget,status=$('#studySessionStatus'),data=new FormData(form);
+  if(!currentSession?.user?.id){if(status)status.textContent='Please sign in again.';return;}
+  const hours=Number(data.get('hours')),minutes=Number(data.get('minutes')),duration=hours*60+minutes;
+  if(duration<1||duration>960){if(status)status.textContent='Enter study time between 1 minute and 16 hours.';return;}
+  const button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
+  try{const {error}=await supabase.from('student_study_sessions').insert({student_id:currentSession.user.id,subject:String(data.get('subject')).trim(),study_date:data.get('study_date'),duration_minutes:duration});if(error)throw error;status.textContent='Study time saved.';form.reset();const dateInput=form.querySelector('[name="study_date"]');if(dateInput)dateInput.value=new Date().toLocaleDateString('en-CA');await loadPersonalPerformance(currentSession);}
+  catch(error){console.error('Study session save failed:',error);status.textContent=error.message||'Could not save study time. Apply the SQL setup first.';}
+  finally{if(button)button.disabled=false;}
+});
+
+async function loadCompetitionZone(session,period='daily') {
+  const root=$('#competitionLeaderboard');if(!root||!session?.user?.id)return;
+  root.innerHTML='<p class="dashboard-empty">Loading leaderboard...</p>';
+  try{
+    const since=new Date();if(period==='daily')since.setHours(0,0,0,0);else if(period==='weekly')since.setDate(since.getDate()-7);else since.setDate(since.getDate()-30);
+    const {data,error}=await supabase.from('test_attempts').select('student_id,score_percentage,attempted_at').gte('attempted_at',since.toISOString()).limit(1000);
+    if(error)throw error;
+    const totals=new Map();(data||[]).forEach(row=>{const item=totals.get(row.student_id)||{score:0,count:0};item.score+=Number(row.score_percentage||0);item.count++;totals.set(row.student_id,item);});
+    const own=totals.get(session.user.id);const ordered=[...totals.entries()].map(([id,item])=>({id,...item,average:item.score/item.count})).sort((a,b)=>b.average-a.average||b.count-a.count);
+    const visible=ordered.slice(0,20);
+    root.innerHTML=visible.length?'<ol class="cm-leaderboard">'+visible.map((row,index)=>'<li><span>#'+(index+1)+'</span><strong>'+(row.id===session.user.id?'You':'CrackMode student')+'</strong><small>'+row.count+' tests</small><b>'+row.average.toFixed(1)+'%</b></li>').join('')+'</ol>'+(own&&!visible.some(row=>row.id===session.user.id)?'<p>Your rank: '+(ordered.findIndex(row=>row.id===session.user.id)+1)+'</p>':''):'<p class="dashboard-empty">No quiz scores have been recorded for this period yet.</p>';
+    if(period==='state')root.insertAdjacentHTML('beforeend','<p class="dashboard-meta">State-wise ranking will appear after students opt in and complete their state profiles. This view currently shows overall scores.</p>');
+  }catch(error){console.warn('Competition leaderboard unavailable:',error);root.innerHTML='<p class="dashboard-empty">Leaderboard is not ready. Apply the competition SQL setup first.</p>';}
+}
+$('#competitionZone')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-leaderboard-period]');if(!button)return;
+ $('#competitionZone').querySelectorAll('[data-leaderboard-period]').forEach(item=>item.classList.toggle('is-active',item===button));
+ loadCompetitionZone(currentSession,button.dataset.leaderboardPeriod);
+});
+async function loadStudentAchievements(session){
+ const root=$('#studentAchievementBadges');if(!root||!session?.user?.id)return;
+ try{const {count,error}=await supabase.from('test_attempts').select('id',{count:'exact',head:true}).eq('student_id',session.user.id);if(error)throw error;
+ const badges=[{label:'First Attempt',earned:(count||0)>=1,icon:'🎯'},{label:'10 Tests',earned:(count||0)>=10,icon:'📘'},{label:'25 Tests',earned:(count||0)>=25,icon:'🏆'}];
+ root.innerHTML=badges.map(badge=>'<span class="cm-achievement '+(badge.earned?'is-earned':'')+'">'+badge.icon+' '+badge.label+(badge.earned?' · Earned':' · Locked')+'</span>').join('');
+ }catch(error){root.innerHTML='<p class="dashboard-empty">Achievement badges will appear after performance setup.</p>';}
+}
+$('#aiStudyAssistantForm')?.addEventListener('submit',async event=>{
+ event.preventDefault();const input=$('#aiStudyQuestion'),reply=$('#aiStudyAssistantReply'),button=event.currentTarget.querySelector('button[type="submit"]'),question=String(input?.value||'').trim();
+ if(!currentSession?.user||!question)return;if(button){button.disabled=true;button.textContent='Thinking...';}reply.textContent='Preparing an explanation...';
+ try{const {data,error}=await supabase.functions.invoke('crackmode-study-assistant',{body:{question}});if(error)throw error;const answer=data?.answer||data?.message;if(!answer)throw new Error('The assistant did not return an answer.');reply.textContent=answer;}
+ catch(error){console.error('AI assistant error:',error);reply.textContent='AI assistant setup is not complete yet. The secure Supabase AI function and its API key must be deployed before answers can be generated.';}
+ finally{if(button){button.disabled=false;button.textContent='Ask AI assistant';}}
+});
+$('#aiStudyAssistant')?.addEventListener('click',event=>{
+ const button=event.target.closest('[data-ai-prompt]');if(!button)return;const input=$('#aiStudyQuestion');if(input){input.value=button.dataset.aiPrompt;input.focus();}
+});
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
 function openStudentDashboard(session) {
