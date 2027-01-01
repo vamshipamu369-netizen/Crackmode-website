@@ -2813,7 +2813,6 @@ function openStudentDashboard(session, view = 'home') {
   dashboard.hidden = false;
   dashboard.style.removeProperty('display');
   showDashboard(session);
-  showDashboardView(null, null, view);
   dashboard.style.display = 'block';
   if (mainElement) mainElement.style.display = 'none';
 
