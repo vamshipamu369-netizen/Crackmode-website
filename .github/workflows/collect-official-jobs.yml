@@ -1,8 +1,9 @@
 name: Collect official government job notifications
 
 on:
-  # Automatic collection paused until CrackMode jobs are reviewed and repaired.
-  # Manual runs remain available when the administrator is ready.
+  # Run every day at 08:00 India Standard Time (02:30 UTC).
+  schedule:
+    - cron: "30 2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
           python-version: "3.12"
       - name: Install PDF text extraction dependency
         run: pip install pypdf
-      - name: Collect and enrich official recruitment links into pending approval
+      - name: Collect official recruitment notices and expire closed jobs
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
