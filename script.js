@@ -314,18 +314,9 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
    NAVIGATION LOGIN / MY DASHBOARD BUTTON
 ======================================= */
 
-const homeNavToggle = document.getElementById('menuToggle');
-homeNavToggle?.addEventListener('click', event => {
-  if (!document.body.classList.contains('dashboard-page') &&
-      !document.body.classList.contains('beginner-page') &&
-      !document.body.classList.contains('beginner-test-page') &&
-      !document.body.classList.contains('beginner-syllabus-page') &&
-      currentSession?.user) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    openStudentDashboard(currentSession, 'account');
-  }
-});
+// The mobile hamburger only controls navigation. It must never open the
+// private Student Dashboard; that page is opened by the explicit My Dashboard
+// navigation button or the Home profile shortcut.
 
 const homeProfileOpen = document.getElementById('homeProfileOpenDashboard');
 const homeProfileDashboardBtn = document.getElementById('homeProfileDashboardBtn');
