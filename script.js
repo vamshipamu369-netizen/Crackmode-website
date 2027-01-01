@@ -1532,6 +1532,7 @@ if (loginForm) {
       <div class="dashboard-homebar"><a href="./index.html">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
       <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
+        <a href="#dashboardHome" data-dashboard-home><span>⌂</span><strong>Dashboard Home</strong><small>Your student details</small></a>
         <a href="#dailyStudyPlanner"><span>◷</span><strong>Daily Planner</strong><small>Plan today's study</small></a>
         <a href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt and review</small></a>
         <a href="#dashboardCourses"><span>🎓</span><strong>My Courses</strong><small>Your enrolled courses</small></a>
@@ -1796,6 +1797,44 @@ if (loginForm) {
   } else {
     document.body.prepend(dashboard);
   }
+
+  // Show one dashboard view at a time. The landing view contains only the
+  // student's profile; each learning feature opens as its own focused view.
+  const dashboardAccount = dashboard.querySelector('.dashboard-account');
+  const dashboardSectionGrid = dashboard.querySelector('.dashboard-section-grid');
+  const dashboardSectionLinks = [...dashboard.querySelectorAll('.dashboard-shortcuts a[href^="#"]')];
+  const dashboardSectionCards = dashboardSectionGrid ? [...dashboardSectionGrid.children] : [];
+  const showDashboardView = (card = null, activeLink = null) => {
+    if (dashboardAccount) dashboardAccount.style.display = card ? 'none' : '';
+    dashboardSectionCards.forEach(item => {
+      item.style.display = card === item ? '' : 'none';
+    });
+    dashboardSectionLinks.forEach(link => {
+      const active = link === activeLink;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    if (!card) dashboardAccount?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  dashboardSectionLinks.forEach(link => {
+    link.addEventListener('click', event => {
+      const href = link.getAttribute('href');
+      if (link.hasAttribute('data-dashboard-home')) {
+        event.preventDefault();
+        showDashboardView(null, link);
+        return;
+      }
+      const target = href ? dashboard.querySelector(href) : null;
+      const card = target?.closest('.dashboard-card');
+      if (!card || !dashboardSectionGrid?.contains(card)) return;
+      event.preventDefault();
+      showDashboardView(card, link);
+    });
+  });
+  showDashboardView(null, dashboard.querySelector('[data-dashboard-home]'));
 
   
   /* =======================================
