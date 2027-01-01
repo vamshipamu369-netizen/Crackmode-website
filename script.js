@@ -3072,14 +3072,17 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       }
 
       if (session) {
-        const oauthCallback = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1' ||
-          new URLSearchParams(window.location.search).has('code') ||
-          /(?:^|[&#])access_token=/.test(window.location.hash);
-        if (event === 'SIGNED_IN' && oauthCallback) {
+        if (event === 'SIGNED_IN') {
+          // Every fresh sign-in returns to public Home, regardless of provider.
+          // The private account page opens only through an explicit My Dashboard click.
           sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
           showPublicHomeAfterSignIn(session);
-        } else {
+        } else if (dashboardManuallyOpened) {
+          // Keep an account page open during token refreshes only when the
+          // student explicitly opened it.
           showDashboard(session);
+        } else {
+          showPublicHomeAfterSignIn(session);
         }
         refreshJobAdmin(session);
       } else if (event === 'SIGNED_OUT') {
@@ -3102,15 +3105,10 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     if (error) throw error;
 
     if (data.session) {
-      // Supabase may finish OAuth URL processing before the auth-state listener
-      // is attached. Consume the intent here as a second, reliable callback path.
-      const shouldOpenDashboard = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1';
-      if (shouldOpenDashboard) {
-        sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
-        showPublicHomeAfterSignIn(data.session);
-      } else {
-        showDashboard(data.session);
-      }
+      // A restored session must never force-open the private account page.
+      // Always start on public Home; My Dashboard is an explicit navigation action.
+      sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
+      showPublicHomeAfterSignIn(data.session);
     } else {
       hideDashboard();
       if (!document.body.classList.contains("dashboard-page") && !document.body.classList.contains("beginner-page") && !document.body.classList.contains("beginner-test-page") && !document.body.classList.contains("beginner-syllabus-page")) await loadDashboardLevels(null);
@@ -3676,13 +3674,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
   }
 
   if (currentSession?.user) {
-    const oauthDashboardPending = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1';
-    if (oauthDashboardPending) {
-      sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
-      showPublicHomeAfterSignIn(currentSession);
-    } else {
-      showDashboard(currentSession);
-    }
+    sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
+    if (dashboardManuallyOpened) showDashboard(currentSession);
+    else showPublicHomeAfterSignIn(currentSession);
   } else {
     hideDashboard();
   }
