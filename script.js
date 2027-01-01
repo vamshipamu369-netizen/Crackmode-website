@@ -1557,7 +1557,7 @@ if (loginForm) {
         <div class="student-home-shortcuts" aria-label="Student feature shortcuts">
           <a class="student-home-shortcut" href="./index.html?view=jobs"><span>💼</span><strong>Government Jobs</strong><small>Recruitment and vacancies</small><b>Open page ↗</b></a>
           <a class="student-home-shortcut" href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt tests and review scores</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dashboardUpcomingClasses"><span>🎓</span><strong>Recorded Classes</strong><small>Continue your lessons</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="./index.html?view=classes"><span>🎓</span><strong>Recorded Classes</strong><small>Continue your lessons</small><b>Open page ↗</b></a>
           <a class="student-home-shortcut" href="#officialNotificationLinks"><span>🔔</span><strong>Official Notifications</strong><small>Verified notices and links</small><b>Open page ↗</b></a>
           <a class="student-home-shortcut" href="#dashboardStudyMaterials"><span>📚</span><strong>Study Resources</strong><small>Notes and learning materials</small><b>Open page ↗</b></a>
           <a class="student-home-shortcut" href="#dailyStudyPlanner"><span>🗓️</span><strong>Daily Study Planner</strong><small>Plan your study routine</small><b>Open page ↗</b></a>
