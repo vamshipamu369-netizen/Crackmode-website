@@ -312,6 +312,19 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
    NAVIGATION LOGIN / MY DASHBOARD BUTTON
 ======================================= */
 
+const homeNavToggle = document.getElementById('menuToggle');
+homeNavToggle?.addEventListener('click', event => {
+  if (!document.body.classList.contains('dashboard-page') &&
+      !document.body.classList.contains('beginner-page') &&
+      !document.body.classList.contains('beginner-test-page') &&
+      !document.body.classList.contains('beginner-syllabus-page') &&
+      currentSession?.user) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openStudentDashboard(currentSession);
+  }
+});
+
 const homeProfileOpen = document.getElementById('homeProfileOpenDashboard');
 const homeProfileDashboardBtn = document.getElementById('homeProfileDashboardBtn');
 [homeProfileOpen, homeProfileDashboardBtn].forEach(button => {
@@ -2107,6 +2120,15 @@ function showDashboard(session) {
   const homeProfileInitial = $('#homeProfileInitial');
   if (homeProfileInitial) { homeProfileInitial.hidden = false; homeProfileInitial.textContent = 'S'; }
 
+  const homeNavToggle = $('#menuToggle');
+  const homeNavPhoto = $('#homeNavProfilePhoto');
+  const homeNavFallback = $('#homeNavProfileFallback');
+  const homeMenuSymbol = homeNavToggle?.querySelector('.menu-toggle-symbol');
+  if (homeNavToggle) homeNavToggle.classList.remove('has-student-profile');
+  if (homeNavPhoto) { homeNavPhoto.hidden = true; homeNavPhoto.removeAttribute('src'); }
+  if (homeNavFallback) homeNavFallback.hidden = true;
+  if (homeMenuSymbol) homeMenuSymbol.hidden = false;
+
   const navAvatar = $('#navStudentAvatar');
   const navAvatarFallback = $('#navStudentAvatarFallback');
   const navLoginLabel = $('#mainNav .nav-login-label');
@@ -2120,6 +2142,23 @@ function showDashboard(session) {
     navAvatarFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S';
   }
   if (navLoginLabel) navLoginLabel.textContent = 'My Dashboard';
+
+  const homeNavPhoto = $('#homeNavProfilePhoto');
+  const homeNavFallback = $('#homeNavProfileFallback');
+  const homeNavToggle = $('#menuToggle');
+  if (homeNavToggle) homeNavToggle.classList.add('has-student-profile');
+  if (homeNavPhoto) {
+    homeNavPhoto.hidden = !avatarUrl;
+    if (avatarUrl) homeNavPhoto.src = avatarUrl;
+    else homeNavPhoto.removeAttribute('src');
+    homeNavPhoto.alt = name + ' profile photo';
+  }
+  if (homeNavFallback) {
+    homeNavFallback.hidden = Boolean(avatarUrl);
+    homeNavFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+  }
+  const homeMenuSymbol = homeNavToggle?.querySelector('.menu-toggle-symbol');
+  if (homeMenuSymbol) homeMenuSymbol.hidden = true;
 
   const homeProfile = $('#homeStudentProfile');
   const homeProfileName = $('#homeProfileName');
