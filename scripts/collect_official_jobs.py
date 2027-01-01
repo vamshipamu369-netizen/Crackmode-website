@@ -11,6 +11,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from html.parser import HTMLParser
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urljoin, urlparse, urlunparse
@@ -152,6 +153,18 @@ def already_exists(source_url):
     _, body = api_request("GET", path)
     return bool(json.loads(body.decode("utf-8") or "[]"))
 
+def expire_closed_jobs():
+    """Hide jobs after their final application date while retaining rows for deduplication."""
+    today_ist = datetime.now(ZoneInfo("Asia/Kolkata")).date().isoformat()
+    filters = "crackmode_jobs?status=in.(draft,upcoming,published)&last_date=lt." + today_ist
+    try:
+        api_request("PATCH", filters, {"status": "expired"})
+        print(f"[OK] Expired jobs with application deadlines before {today_ist} (Asia/Kolkata).")
+    except Exception as error:
+        # The one-time SQL migration adds 'expired' to the database status constraint.
+        print(f"[WARN] Could not expire closed jobs. Apply supabase/expire-closed-jobs.sql in Supabase: {error}", file=sys.stderr)
+
+
 def _label_value(text, labels, max_length=240):
     lines = [re.sub(r"\\s+", " ", line).strip(" :.-\\t") for line in text.splitlines()]
     labels_re = "|".join(labels)
@@ -259,6 +272,7 @@ def main():
     if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
         raise RuntimeError("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY GitHub Actions secret.")
     totals = {"sources_ok": 0, "sources_failed": 0, "candidates": 0, "inserted": 0, "duplicates": 0}
+    expire_closed_jobs()
     for source in SOURCES:
         try:
             html = fetch(source["url"])
