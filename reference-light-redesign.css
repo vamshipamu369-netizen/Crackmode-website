@@ -925,3 +925,83 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(160,105,255,.3)!i
 
 
 #crackmodeDashboard .cm-inline-form .cm-opt-in{display:flex;align-items:center;gap:8px}#crackmodeDashboard .cm-inline-form .cm-opt-in input{width:auto;min-height:auto}
+
+
+/* CrackMode visual refresh: richer student cards, medal leaderboard and smartwatch tracker */
+:root{--cm-night:#0b1024;--cm-night-2:#131c3b;--cm-violet:#8b5cf6;--cm-cyan:#39c5ff;--cm-gold:#f6c453}
+.shortcut-home{padding:34px 0 42px!important;background:linear-gradient(135deg,#0b1024 0%,#151b3d 58%,#21164b 100%)!important;color:#f8fbff!important}
+.shortcut-home .eyebrow,.shortcut-home h1,.shortcut-home p{color:#f8fbff!important}
+.shortcut-home .shortcut-home-heading{margin-bottom:20px}
+.shortcut-home .shortcut-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.shortcut-home .shortcut-card{min-height:118px;padding:18px!important;display:flex!important;align-items:center!important;gap:13px!important;border:1px solid rgba(155,177,255,.2)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(37,50,94,.96),rgba(22,29,61,.98))!important;color:#f8fbff!important;box-shadow:0 12px 28px rgba(0,0,0,.18)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.shortcut-home .shortcut-card:hover{transform:translateY(-4px);border-color:rgba(92,190,255,.7)!important;box-shadow:0 18px 35px rgba(0,0,0,.28)!important}
+.shortcut-home .shortcut-card b{display:block;color:#fff!important;font-size:15px}
+.shortcut-home .shortcut-card small{display:block;margin-top:5px;color:#b9c7e8!important;font-size:12px;line-height:1.45}
+.shortcut-home .shortcut-icon{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:14px;background:linear-gradient(135deg,#315fbd,#794be0);font-size:22px}
+.shortcut-home .shortcut-arrow{margin-left:auto;color:#79d5ff!important;font-size:20px}
+.job-card,.class-card,.resource-item,.feature-tile{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.job-card:hover,.class-card:hover,.feature-tile:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(34,65,105,.13)!important}
+.job-card{overflow:hidden;border-top:3px solid #368ce5!important}
+.job-card .job-card-actions a,.job-card .btn{border-radius:10px!important}
+.class-card{overflow:hidden}
+.class-card .class-art{min-height:170px;border-radius:16px 16px 0 0}
+.class-card .class-content{padding:20px!important}
+.resources-section .resource-list{display:grid;gap:11px}
+.resources-section .resource-item{display:flex;align-items:center;gap:14px;padding:17px!important;border:1px solid #e0e9f5!important;border-radius:15px!important;background:#fff!important;box-shadow:0 8px 22px rgba(34,65,105,.06)}
+.resources-section .resource-item:hover{transform:translateX(4px);border-color:#83b9ee!important;box-shadow:0 12px 26px rgba(34,65,105,.1)}
+.resources-section .resource-no{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#eaf3ff;color:#1769c2;font-weight:850}
+.resources-section .resource-item b{display:block;color:#1c3554;font-size:14px}
+.resources-section .resource-item small{display:block;margin-top:3px;color:#6b7b91;font-size:12px}
+#crackmodeDashboard .cm-feature-card{overflow:hidden}
+#crackmodeDashboard #competitionZone{background:linear-gradient(145deg,#111a39,#171f49)!important;border:1px solid #35447d!important;color:#f7f9ff!important}
+#crackmodeDashboard #competitionZone .dashboard-card-heading h2,#crackmodeDashboard #competitionZone>p{color:#f7f9ff!important}
+#crackmodeDashboard #competitionZone .dashboard-card-heading>span{background:linear-gradient(135deg,#f7c85c,#d99126);color:#231b0b}
+#crackmodeDashboard #competitionZone .cm-inline-form input,#crackmodeDashboard #competitionZone .cm-inline-form select{background:#101832;color:#fff;border-color:#3a4b7e}
+#crackmodeDashboard .cm-leaderboard-table{overflow:hidden;border:1px solid #354578;border-radius:16px;background:#101832}
+#crackmodeDashboard .cm-leaderboard-head,#crackmodeDashboard .cm-leaderboard li{display:grid;grid-template-columns:62px minmax(0,1fr) 72px 82px;align-items:center;gap:12px}
+#crackmodeDashboard .cm-leaderboard-head{padding:12px 16px;background:#202d58;color:#aebfe9;font-size:10px;font-weight:850;letter-spacing:.12em}
+#crackmodeDashboard .cm-leaderboard{list-style:none;padding:0;margin:0}
+#crackmodeDashboard .cm-leaderboard li{min-height:76px;padding:12px 16px;border-bottom:1px solid rgba(142,164,226,.14);color:#f7f9ff}
+#crackmodeDashboard .cm-leaderboard li:last-child{border-bottom:0}
+#crackmodeDashboard .cm-leaderboard li.cm-rank-1{background:linear-gradient(90deg,rgba(244,190,66,.22),rgba(244,190,66,.04));border-left:4px solid #f5c451}
+#crackmodeDashboard .cm-leaderboard li.cm-rank-2{background:linear-gradient(90deg,rgba(190,205,225,.17),rgba(190,205,225,.03));border-left:4px solid #b9c8dd}
+#crackmodeDashboard .cm-leaderboard li.cm-rank-3{background:linear-gradient(90deg,rgba(194,126,78,.2),rgba(194,126,78,.03));border-left:4px solid #c78a58}
+#crackmodeDashboard .cm-rank-medal{font-size:25px;text-align:center;font-weight:900}
+#crackmodeDashboard .cm-topper{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;column-gap:10px;min-width:0}
+#crackmodeDashboard .cm-topper-avatar{grid-row:span 2;width:42px;height:42px;overflow:hidden;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#5479e8,#a05be8);border:2px solid rgba(255,255,255,.28)}
+#crackmodeDashboard .cm-topper-avatar img{width:100%;height:100%;object-fit:cover}
+#crackmodeDashboard .cm-topper-initial{font-weight:850;color:#fff}
+#crackmodeDashboard .cm-topper strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
+#crackmodeDashboard .cm-topper small{color:#aebfe0;font-size:11px}
+#crackmodeDashboard .cm-topper-attempts{color:#b9c8e8;font-size:12px;text-align:center}
+#crackmodeDashboard .cm-topper-score{color:#83dcff!important;text-align:right;font-size:15px}
+#crackmodeDashboard #competitionZone .cm-competition-tabs .dashboard-button{background:#1d2a54;color:#e8efff;border:1px solid #43558c}
+#crackmodeDashboard #competitionZone .cm-competition-tabs .is-active{background:#7052d8;border-color:#9a80ff}
+#crackmodeDashboard #competitionZone .cm-achievement{background:#202c55;color:#d5def5;border-color:#45558a}
+#crackmodeDashboard .cm-watch-panel{padding:18px;border:1px solid #334574;border-radius:20px;background:radial-gradient(circle at 85% 0%,rgba(86,91,207,.25),transparent 38%),linear-gradient(145deg,#101a37,#151d3c)}
+#crackmodeDashboard .cm-watch-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#crackmodeDashboard .cm-watch-heading h3{margin:3px 0 0;color:#f5f8ff;font-size:17px}
+#crackmodeDashboard .cm-watch-kicker{color:#9fb1dd;font-size:10px;font-weight:850;letter-spacing:.14em}
+#crackmodeDashboard .cm-watch-live{color:#75e4b0;font-size:9px;font-weight:850;letter-spacing:.1em}
+#crackmodeDashboard .cm-watch-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}
+#crackmodeDashboard .cm-watch-ring-card{display:grid;justify-items:center;gap:9px}
+#crackmodeDashboard .cm-watch-ring{--ring-progress:0%;width:min(100%,142px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#7c6cf1 var(--ring-progress),#28365d 0);padding:10px;box-shadow:0 0 25px rgba(112,99,237,.13)}
+#crackmodeDashboard .cm-watch-ring-card:nth-child(2) .cm-watch-ring{background:conic-gradient(#34c7e8 var(--ring-progress),#28365d 0)}
+#crackmodeDashboard .cm-watch-ring-card:nth-child(3) .cm-watch-ring{background:conic-gradient(#f3b84f var(--ring-progress),#28365d 0)}
+#crackmodeDashboard .cm-watch-ring-inner{width:100%;height:100%;border-radius:50%;display:grid;align-content:center;justify-items:center;background:#111a35;text-align:center}
+#crackmodeDashboard .cm-watch-ring-inner strong{color:#fff;font-size:clamp(14px,2vw,19px);font-weight:850}
+#crackmodeDashboard .cm-watch-ring-inner small{margin-top:3px;color:#a9b9dc;font-size:10px}
+#crackmodeDashboard .cm-watch-goal{color:#aebde0;font-size:11px;font-weight:750}
+#crackmodeDashboard .cm-watch-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#crackmodeDashboard .cm-watch-metrics>div{padding:12px;border-radius:12px;background:#202b50}
+#crackmodeDashboard .cm-watch-metrics span,#crackmodeDashboard .cm-watch-metrics strong{display:block}
+#crackmodeDashboard .cm-watch-metrics span{color:#a8b8db;font-size:9px;font-weight:800;letter-spacing:.08em}
+#crackmodeDashboard .cm-watch-metrics strong{margin-top:4px;color:#fff;font-size:21px}
+#crackmodeDashboard .cm-subject-performance{margin-top:16px;padding:16px;border:1px solid #344575;border-radius:16px;background:#111a35}
+#crackmodeDashboard .cm-subject-performance .cm-watch-heading{margin-bottom:12px}
+#crackmodeDashboard .cm-subject-row{color:#e8edff}
+#crackmodeDashboard .cm-subject-row .study-planner-track{height:8px;background:#28365d;border-radius:99px;overflow:hidden}
+#crackmodeDashboard .cm-subject-row .study-planner-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#37b9ec,#8a70f4)}
+#crackmodeDashboard .cm-weak-topic{color:#ffc86a}
+@media(max-width:900px){.shortcut-home .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.shortcut-home .shortcut-grid{grid-template-columns:1fr!important}.shortcut-home .shortcut-card{min-height:90px}.resources-section .resource-item{padding:13px!important}#crackmodeDashboard .cm-watch-rings{gap:7px}#crackmodeDashboard .cm-watch-ring{width:min(100%,104px);padding:7px}#crackmodeDashboard .cm-watch-ring-inner strong{font-size:13px}#crackmodeDashboard .cm-watch-ring-inner small{font-size:9px}#crackmodeDashboard .cm-watch-metrics{grid-template-columns:1fr 1fr}#crackmodeDashboard .cm-leaderboard-head,#crackmodeDashboard .cm-leaderboard li{grid-template-columns:42px minmax(0,1fr) 42px 64px;gap:7px;padding:10px 8px}#crackmodeDashboard .cm-topper{grid-template-columns:34px minmax(0,1fr);gap:7px}#crackmodeDashboard .cm-topper-avatar{width:34px;height:34px}#crackmodeDashboard .cm-topper-attempts{font-size:10px}#crackmodeDashboard .cm-topper-score{font-size:12px}#crackmodeDashboard .cm-rank-medal{font-size:20px}}
