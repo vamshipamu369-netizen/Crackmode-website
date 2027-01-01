@@ -1504,6 +1504,66 @@ if (loginForm) {
     #crackmodeDashboard td{color:#c2cbe5!important;border-color:#2b3767!important}
     #crackmodeDashboard input,#crackmodeDashboard select,#crackmodeDashboard textarea{background:#0b122b!important;color:#f4f5ff!important;border-color:#354272!important}
     @media(max-width:760px){#crackmodeDashboard .dashboard-shortcuts a{background:#101a38!important;border-color:#2a3768!important}}
+
+    /* Reference demo match: premium dashboard shell and home composition */
+    #crackmodeDashboard{min-height:100vh!important;padding:0 0 44px!important;background:radial-gradient(ellipse at 70% -10%,rgba(63,70,210,.24),transparent 42%),#080d25!important;color:#f5f7ff!important}
+    #crackmodeDashboard>.container{width:min(1560px,calc(100% - 34px))!important;max-width:1560px!important}
+    #crackmodeDashboard .dashboard-heading{display:none!important}
+    #crackmodeDashboard .dashboard-homebar{min-height:68px;margin:0 0 18px;padding:0 6px;border-bottom:1px solid rgba(107,126,210,.2)}
+    #crackmodeDashboard .dashboard-homebar a{color:#a9b8ff!important}
+    #crackmodeDashboard .dashboard-homebar [data-student-home]{border:1px solid #414b91!important;border-radius:999px!important;background:#171d4b!important;color:#f4f5ff!important;padding:9px 15px!important}
+    #crackmodeDashboard .dashboard-homebar span{color:#8d9ac5!important}
+    #crackmodeDashboard .dashboard-layout{display:grid!important;grid-template-columns:260px minmax(0,1fr)!important;gap:22px!important;align-items:start!important}
+    #crackmodeDashboard .dashboard-sidebar{display:block!important;position:sticky!important;top:18px!important;min-height:calc(100vh - 36px);padding:18px 14px!important;border:1px solid #28366b!important;border-radius:20px!important;background:linear-gradient(180deg,#101936,#0c1430)!important;box-shadow:0 18px 45px rgba(0,0,0,.28)!important}
+    #crackmodeDashboard .dashboard-sidebar-brand{padding:8px 7px 20px!important;margin-bottom:12px!important;border-color:#27345f!important;color:#fff!important;font-size:20px!important}
+    #crackmodeDashboard .dashboard-sidebar-mark{width:42px!important;height:42px!important;border-radius:13px!important;background:linear-gradient(135deg,#4b35d5,#2769f5)!important;color:#fff!important;font-weight:900}
+    #crackmodeDashboard .dashboard-sidebar-brand small{color:#8fa0d4!important}
+    #crackmodeDashboard .dashboard-shortcuts{display:grid!important;gap:5px!important}
+    #crackmodeDashboard .dashboard-shortcuts a{display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;gap:1px 10px!important;padding:10px 9px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#d4dcfa!important}
+    #crackmodeDashboard .dashboard-shortcuts a>span{grid-row:1/span 2!important;width:29px!important;height:29px!important;border-radius:9px!important;background:#1b2854!important;color:#a9b5ff!important}
+    #crackmodeDashboard .dashboard-shortcuts a strong{font-size:12px!important;color:inherit!important}
+    #crackmodeDashboard .dashboard-shortcuts a small{color:#8594c0!important;font-size:10px!important}
+    #crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible{background:linear-gradient(100deg,#3520a4,#5224d7)!important;border-color:#6b54e8!important;color:#fff!important}
+    #crackmodeDashboard .dashboard-content{min-width:0!important;padding:0 0 24px!important}
+    #crackmodeDashboard .student-home-heading{position:relative;overflow:hidden;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;min-height:154px!important;margin:0 0 20px!important;padding:28px 34px!important;border:1px solid #273c89!important;border-radius:22px!important;background:linear-gradient(110deg,#073d86 0%,#17185d 55%,#27106d 78%,#0751a2 100%)!important;box-shadow:0 18px 42px rgba(0,0,0,.22)!important}
+    #crackmodeDashboard .student-home-heading:after{content:"";position:absolute;right:-40px;top:-140px;width:340px;height:340px;border:1px solid rgba(137,160,255,.22);border-radius:50%;box-shadow:0 0 0 34px rgba(137,160,255,.05),0 0 0 70px rgba(137,160,255,.035);pointer-events:none}
+    #crackmodeDashboard .student-home-heading>div{position:relative;z-index:1}
+    #crackmodeDashboard .student-home-heading .dashboard-eyebrow{color:#93d9ff!important}
+    #crackmodeDashboard .student-home-heading h1{margin:5px 0 8px!important;color:#fff!important;font:800 clamp(28px,3vw,40px) Manrope,sans-serif!important;letter-spacing:-.04em!important}
+    #crackmodeDashboard .student-home-heading p:last-child{margin:0!important;color:#d5e3ff!important;font-size:14px!important}
+    #crackmodeDashboard .student-home-heading .dashboard-button{position:relative;z-index:1;border:1px solid #7c65ff!important;border-radius:999px!important;background:linear-gradient(120deg,#5632e8,#265cf5)!important;padding:12px 18px!important}
+    #crackmodeDashboard .student-home-shortcuts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important;margin:0 0 24px!important}
+    #crackmodeDashboard .student-home-shortcut{min-height:112px!important;padding:16px!important;gap:6px!important;border:1px solid rgba(128,150,255,.2)!important;border-radius:16px!important;background:linear-gradient(145deg,#142451,#111a3b)!important;color:#f8faff!important;box-shadow:0 10px 25px rgba(0,0,0,.16)!important}
+    #crackmodeDashboard .student-home-shortcut:nth-child(4n+1){background:linear-gradient(135deg,#075bd8,#0642a8)!important}
+    #crackmodeDashboard .student-home-shortcut:nth-child(4n+2){background:linear-gradient(135deg,#7628df,#4d20a9)!important}
+    #crackmodeDashboard .student-home-shortcut:nth-child(4n+3){background:linear-gradient(135deg,#009b72,#007d62)!important}
+    #crackmodeDashboard .student-home-shortcut:nth-child(4n){background:linear-gradient(135deg,#f49b08,#d66a00)!important}
+    #crackmodeDashboard .student-home-shortcut>span{width:36px!important;height:36px!important;background:rgba(255,255,255,.18)!important;color:#fff!important}
+    #crackmodeDashboard .student-home-shortcut strong{color:#fff!important;font-size:14px!important}
+    #crackmodeDashboard .student-home-shortcut small{color:rgba(255,255,255,.82)!important}
+    #crackmodeDashboard .student-home-shortcut b{color:#fff!important}
+    #crackmodeDashboard .student-home-feature-heading{margin:5px 0 14px!important}
+    #crackmodeDashboard .student-home-feature-heading h2{color:#fff!important;font-size:23px!important}
+    #crackmodeDashboard .student-home-feature-heading>span{color:#9daedc!important}
+    #crackmodeDashboard .student-home-feature-grid{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;gap:18px!important;align-items:stretch!important}
+    #crackmodeDashboard .student-home-feature-grid>.dashboard-card{min-width:0!important;margin:0!important;padding:19px!important;border:1px solid #303e7a!important;border-radius:19px!important;background:linear-gradient(145deg,#111a3a,#121a3b)!important;color:#f5f7ff!important;box-shadow:0 14px 34px rgba(0,0,0,.2)!important}
+    #crackmodeDashboard .student-home-feature-grid .dashboard-card-heading{display:flex!important;align-items:center!important;gap:11px!important;margin-bottom:12px!important}
+    #crackmodeDashboard .student-home-feature-grid .dashboard-card-heading>span{width:36px!important;height:36px!important;border-radius:12px!important;background:#252c62!important;color:#a99aff!important}
+    #crackmodeDashboard .student-home-feature-grid .dashboard-card-heading h2{color:#fff!important;font-size:20px!important}
+    #crackmodeDashboard .student-home-feature-grid>.dashboard-card p{color:#aebbe0!important}
+    #crackmodeDashboard #competitionZone{background:linear-gradient(145deg,#111a39,#171f49)!important;border-color:#3b4a8a!important}
+    #crackmodeDashboard #personalPerformanceTracker{background:linear-gradient(145deg,#101a38,#151e43)!important;border-color:#34477d!important}
+    #crackmodeDashboard .cm-leaderboard-table{border-color:#354578!important;background:#101832!important}
+    #crackmodeDashboard .cm-leaderboard-head{background:#202d58!important;color:#c5d1f4!important}
+    #crackmodeDashboard .cm-watch-panel{height:100%!important}
+    #crackmodeDashboard .dashboard-account,#crackmodeDashboard .dashboard-section-grid>.dashboard-card{background:linear-gradient(145deg,#121b3a,#101832)!important;border-color:#2b396d!important;color:#f4f6ff!important}
+    #crackmodeDashboard .dashboard-account h2,#crackmodeDashboard .dashboard-section-grid h2{color:#fff!important}
+    #crackmodeDashboard .dashboard-account p,#crackmodeDashboard .dashboard-section-grid p{color:#aab7d8!important}
+    @media(max-width:1100px){#crackmodeDashboard .student-home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important}#crackmodeDashboard .student-home-feature-grid{grid-template-columns:1fr!important}}
+    @media(max-width:820px){#crackmodeDashboard .dashboard-layout{grid-template-columns:1fr!important}#crackmodeDashboard .dashboard-sidebar{position:relative!important;top:auto!important;min-height:0!important}#crackmodeDashboard .dashboard-shortcuts{display:flex!important;overflow-x:auto!important;gap:7px!important}#crackmodeDashboard .dashboard-shortcuts a{flex:0 0 150px!important}}
+    @media(max-width:620px){#crackmodeDashboard>.container{width:calc(100% - 24px)!important}#crackmodeDashboard .student-home-heading{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}#crackmodeDashboard .student-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}#crackmodeDashboard .student-home-shortcut{min-height:105px!important;padding:12px!important}#crackmodeDashboard .student-home-feature-grid{grid-template-columns:1fr!important}#crackmodeDashboard .student-home-feature-heading{align-items:flex-start!important;flex-direction:column!important}}
+    @media(max-width:390px){#crackmodeDashboard .student-home-shortcuts{grid-template-columns:1fr!important}}
+
   `;
   document.head.appendChild(dashboardDarkStyles);
 
