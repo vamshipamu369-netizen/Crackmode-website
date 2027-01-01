@@ -2982,11 +2982,11 @@ async function loadPersonalPerformance(session) {
   const dateInput=$('#studySessionForm [name="study_date"]');
   if(dateInput&&!dateInput.value)dateInput.value=new Date().toLocaleDateString('en-CA');
   try {
-    const [studyResult,attemptResult,testResult]=await Promise.all([
+    const [studyResult,attemptResult,testResult]=await Promise.race([Promise.all([
       supabase.from('student_study_sessions').select('subject,study_date,duration_minutes').eq('student_id',userId).order('study_date',{ascending:false}).limit(500),
       supabase.from('test_attempts').select('test_id,score_percentage,attempted_at').eq('student_id',userId).order('attempted_at',{ascending:false}).limit(500),
       supabase.from('practice_tests').select('id,title,subject')
-    ]);
+    ]),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Performance data request timed out. Please refresh and check your Supabase connection.')),15000))]);
     if(studyResult.error)throw studyResult.error;
     if(attemptResult.error)throw attemptResult.error;
     const tests=new Map((testResult.data||[]).map(test=>[test.id,test]));
@@ -3022,7 +3022,7 @@ async function loadCompetitionZone(session,period='daily') {
   const {data,error}=await supabase.rpc('get_crackmode_leaderboard',{p_period:period});
   if(error)throw error;
   const rows=data||[];
-  if(!rows.length){root.innerHTML='<p class="dashboard-empty">No opted-in quiz scores have been recorded for this period yet.</p>';return;}
+  if(!rows.length){root.innerHTML='<div class="cm-leaderboard-empty"><span class="cm-empty-trophy">🏆</span><strong>No rankings yet</strong><p>No opted-in quiz scores are available for this period. Complete a practice test and keep your competition profile public to appear here.</p></div>';return;}
   const avatarMarkup=row=>row.avatar_url?'<img src="'+safeURL(row.avatar_url)+'" alt="'+escapeHTML(row.display_name||'Student')+' profile photo" loading="lazy">':'<span class="cm-topper-initial">'+escapeHTML((row.display_name||'S').trim().charAt(0).toUpperCase())+'</span>';
   const podiumOrder=[rows.find(row=>Number(row.rank)===2),rows.find(row=>Number(row.rank)===1),rows.find(row=>Number(row.rank)===3)].filter(Boolean);
   const podium=podiumOrder.length?'<section class="cm-leaderboard-podium" aria-label="Top three students">'+podiumOrder.map(row=>{const rank=Number(row.rank),medal=rank===1?'🥇':rank===2?'🥈':'🥉';return '<article class="cm-podium-card cm-podium-'+rank+'"><span class="cm-podium-medal">'+medal+'</span><span class="cm-podium-avatar">'+avatarMarkup(row)+'</span><strong class="cm-podium-name">'+escapeHTML(row.display_name||'Student')+'</strong><small class="cm-podium-state">'+escapeHTML(row.state||'')+'</small><b class="cm-podium-score">'+Number(row.average_score||0).toFixed(1)+'%</b><span class="cm-podium-rank">RANK #'+rank+'</span></article>';}).join('')+'</section>':'';
