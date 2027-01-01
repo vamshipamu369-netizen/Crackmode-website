@@ -566,7 +566,7 @@ if (navLoginButton) {
       currentSession = saved.session;
       document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
       if (authWelcomeScreen) authWelcomeScreen.hidden = true;
-      openStudentDashboard(saved.session);
+      showPublicHomeAfterSignIn(saved.session);
       closeModal(loginModal);
       loginForm?.reset();
       showAuthMessage('Email verified. Your dashboard is ready.', true);
@@ -661,7 +661,7 @@ if (navLoginButton) {
         pendingVerificationEmail = email;
 
         if (data.session) {
-          openStudentDashboard(data.session);
+          showPublicHomeAfterSignIn(data.session);
           closeModal(loginModal);
 
           registerForm.reset();
@@ -752,7 +752,7 @@ if (loginForm) {
       // them to the currently empty dashboard.html placeholder.
       document.body.classList.remove('crackmode-auth-required', 'crackmode-auth-checking');
       if (authWelcomeScreen) authWelcomeScreen.hidden = true;
-      openStudentDashboard(data.session);
+      showPublicHomeAfterSignIn(data.session);
 
       // Update navigation button
       const navLoginButton = document.querySelector(
@@ -2827,6 +2827,31 @@ document.addEventListener('click',event=>{
  const button=event.target.closest('#aiStudyAssistant [data-ai-prompt]');if(!button)return;const input=$('#aiStudyQuestion');if(input){input.value=button.dataset.aiPrompt;input.focus();}
 });
 
+/* After successful authentication, keep students on the public Home page.
+   The account dashboard opens only when they explicitly choose My Dashboard. */
+function showPublicHomeAfterSignIn(session) {
+  if (!session?.user) return;
+  dashboardManuallyOpened = false;
+  document.body.classList.remove('student-dashboard-open');
+  dashboard.hidden = true;
+  dashboard.style.setProperty('display', 'none', 'important');
+  const adminRoot = document.getElementById('crackmodeAdminDashboard');
+  if (adminRoot) adminRoot.style.display = 'none';
+  if (mainElement) {
+    mainElement.hidden = false;
+    mainElement.style.display = '';
+  }
+  const topbar = document.querySelector('.topbar');
+  const footer = document.querySelector('.footer');
+  const siteHeader = document.querySelector('.site-header');
+  if (topbar) topbar.style.display = '';
+  if (footer) footer.style.display = '';
+  if (siteHeader) siteHeader.style.display = '';
+  showDashboard(session);
+  dashboard.hidden = true;
+  dashboard.style.setProperty('display', 'none', 'important');
+}
+
 /* Open the private student dashboard only after the student clicks My Dashboard. */
 function openStudentDashboard(session, view = 'home') {
   if (!session || !session.user || !dashboard) {
@@ -3059,7 +3084,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
           /(?:^|[&#])access_token=/.test(window.location.hash);
         if (event === 'SIGNED_IN' && oauthCallback) {
           sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
-          openStudentDashboard(session);
+          showPublicHomeAfterSignIn(session);
         } else {
           showDashboard(session);
         }
@@ -3089,7 +3114,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       const shouldOpenDashboard = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1';
       if (shouldOpenDashboard) {
         sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
-        openStudentDashboard(data.session);
+        showPublicHomeAfterSignIn(data.session);
       } else {
         showDashboard(data.session);
       }
@@ -3661,7 +3686,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     const oauthDashboardPending = sessionStorage.getItem('crackmode_open_dashboard_after_oauth') === '1';
     if (oauthDashboardPending) {
       sessionStorage.removeItem('crackmode_open_dashboard_after_oauth');
-      openStudentDashboard(currentSession);
+      showPublicHomeAfterSignIn(currentSession);
     } else {
       showDashboard(currentSession);
     }
