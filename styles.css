@@ -4224,3 +4224,62 @@ body{background:var(--cm-bg)!important;color:var(--cm-text)!important}
  .crackmode-hero-panel{padding:14px}
  .daily-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Sparkling visual accents for Home shortcuts and feature icons */
+.shortcut-card,
+.feature-row .feature-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.shortcut-card::before,
+.feature-row .feature-tile::before {
+  content: "✦";
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  z-index: 1;
+  color: #c4a7ff;
+  font-size: 13px;
+  text-shadow: 0 0 6px rgba(196,167,255,.95), 0 0 14px rgba(96,165,250,.7);
+  opacity: .9;
+  pointer-events: none;
+  animation: cmSparkle 2.8s ease-in-out infinite;
+}
+.shortcut-icon,
+.feature-row .feature-icon {
+  position: relative;
+  box-shadow: 0 0 0 1px rgba(167,139,250,.22), 0 0 14px rgba(139,92,246,.22), inset 0 1px 0 rgba(255,255,255,.28);
+  text-shadow: 0 0 8px currentColor;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+.shortcut-icon::after,
+.feature-row .feature-icon::after {
+  content: "✧";
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  color: #f5d0fe;
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 0 5px #fff, 0 0 11px #a78bfa;
+  pointer-events: none;
+  animation: cmSparkle 2.2s ease-in-out infinite;
+}
+.shortcut-card:hover .shortcut-icon,
+.feature-row .feature-tile:hover .feature-icon {
+  transform: translateY(-2px) scale(1.06);
+  filter: brightness(1.12);
+  box-shadow: 0 0 0 1px rgba(196,181,253,.55), 0 0 20px rgba(139,92,246,.42);
+}
+@keyframes cmSparkle {
+  0%, 100% { opacity: .48; transform: scale(.82) rotate(-10deg); }
+  50% { opacity: 1; transform: scale(1.16) rotate(12deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shortcut-card::before,
+  .feature-row .feature-tile::before,
+  .shortcut-icon::after,
+  .feature-row .feature-icon::after { animation: none; }
+}
+
