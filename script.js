@@ -1632,6 +1632,7 @@ if (loginForm) {
         <article class="dashboard-card cm-feature-card" id="competitionZone">
           <div class="dashboard-card-heading"><span>12</span><h2>Competition Zone</h2></div>
           <p>Compare quiz performance, take part in weekly challenges and earn milestones.</p>
+          <form id="competitionProfileForm" class="cm-inline-form"><label>Leaderboard name<input name="display_name" required maxlength="40" placeholder="Public display name"></label><label>State / UT<select name="state" required><option value="">Choose state</option><option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Delhi</option><option>Other</option></select></label><label class="cm-opt-in"><input type="checkbox" name="allow_public" checked> Show me on public leaderboard</label><button class="dashboard-button" type="submit">Save competition profile</button></form><p id="competitionProfileStatus" class="dashboard-empty" role="status">Choose whether to appear on the public leaderboard.</p>
           <div class="cm-competition-tabs" role="group" aria-label="Leaderboard period">
             <button type="button" class="dashboard-button is-active" data-leaderboard-period="daily">Daily</button>
             <button type="button" class="dashboard-button" data-leaderboard-period="weekly">Weekly</button>
@@ -2724,19 +2725,25 @@ $('#studySessionForm')?.addEventListener('submit',async event=>{
 });
 
 async function loadCompetitionZone(session,period='daily') {
-  const root=$('#competitionLeaderboard');if(!root||!session?.user?.id)return;
-  root.innerHTML='<p class="dashboard-empty">Loading leaderboard...</p>';
-  try{
-    const since=new Date();if(period==='daily')since.setHours(0,0,0,0);else if(period==='weekly')since.setDate(since.getDate()-7);else since.setDate(since.getDate()-30);
-    const {data,error}=await supabase.from('test_attempts').select('student_id,score_percentage,attempted_at').gte('attempted_at',since.toISOString()).limit(1000);
-    if(error)throw error;
-    const totals=new Map();(data||[]).forEach(row=>{const item=totals.get(row.student_id)||{score:0,count:0};item.score+=Number(row.score_percentage||0);item.count++;totals.set(row.student_id,item);});
-    const own=totals.get(session.user.id);const ordered=[...totals.entries()].map(([id,item])=>({id,...item,average:item.score/item.count})).sort((a,b)=>b.average-a.average||b.count-a.count);
-    const visible=ordered.slice(0,20);
-    root.innerHTML=visible.length?'<ol class="cm-leaderboard">'+visible.map((row,index)=>'<li><span>#'+(index+1)+'</span><strong>'+(row.id===session.user.id?'You':'CrackMode student')+'</strong><small>'+row.count+' tests</small><b>'+row.average.toFixed(1)+'%</b></li>').join('')+'</ol>'+(own&&!visible.some(row=>row.id===session.user.id)?'<p>Your rank: '+(ordered.findIndex(row=>row.id===session.user.id)+1)+'</p>':''):'<p class="dashboard-empty">No quiz scores have been recorded for this period yet.</p>';
-    if(period==='state')root.insertAdjacentHTML('beforeend','<p class="dashboard-meta">State-wise ranking will appear after students opt in and complete their state profiles. This view currently shows overall scores.</p>');
-  }catch(error){console.warn('Competition leaderboard unavailable:',error);root.innerHTML='<p class="dashboard-empty">Leaderboard is not ready. Apply the competition SQL setup first.</p>';}
+ const root=$('#competitionLeaderboard');if(!root||!session?.user?.id)return;
+ root.innerHTML='<p class="dashboard-empty">Loading leaderboard...</p>';
+ try{
+  const {data,error}=await supabase.rpc('get_crackmode_leaderboard',{p_period:period});
+  if(error)throw error;
+  const rows=data||[];
+  root.innerHTML=rows.length?'<ol class="cm-leaderboard">'+rows.map(row=>'<li><span>#'+Number(row.rank)+'</span><strong>'+escapeHTML(row.display_name||'Student')+'</strong><small>'+escapeHTML(row.state||'')+' · '+Number(row.attempts||0)+' tests</small><b>'+Number(row.average_score||0).toFixed(1)+'%</b></li>').join('')+'</ol>':'<p class="dashboard-empty">No opted-in quiz scores have been recorded for this period yet.</p>';
+ }catch(error){console.warn('Competition leaderboard unavailable:',error);root.innerHTML='<p class="dashboard-empty">Leaderboard setup is incomplete. Apply supabase/add_student_features.sql and refresh.</p>';}
 }
+$('#competitionProfileForm')?.addEventListener('submit',async event=>{
+ event.preventDefault();const form=event.currentTarget,data=new FormData(form),status=$('#competitionProfileStatus');
+ if(!currentSession?.user?.id)return;
+ try{
+  const {error}=await supabase.from('student_competition_profiles').upsert({student_id:currentSession.user.id,display_name:String(data.get('display_name')).trim(),state:String(data.get('state')),allow_public:data.get('allow_public')==='on'},{onConflict:'student_id'});
+  if(error)throw error;
+  if(status)status.textContent='Competition profile saved. Your public name and state are shown only if you opted in.';
+  await loadCompetitionZone(currentSession,'daily');
+ }catch(error){console.error('Competition profile save failed:',error);if(status)status.textContent=error.message||'Could not save competition profile. Apply the competition SQL setup first.';}
+});
 $('#competitionZone')?.addEventListener('click',event=>{
  const button=event.target.closest('[data-leaderboard-period]');if(!button)return;
  $('#competitionZone').querySelectorAll('[data-leaderboard-period]').forEach(item=>item.classList.toggle('is-active',item===button));
