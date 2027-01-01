@@ -4302,7 +4302,7 @@ body.student-dashboard-open #crackmodeDashboard{display:block!important}
 #crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #crackmodeDashboard .dashboard-account-only>.dashboard-account input{max-width:100%;background:#0b122b;color:#f4f5ff;border:1px solid #354272;border-radius:9px;padding:10px}
 #crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-button{border:1px solid #654cff;border-radius:9px;background:linear-gradient(110deg,#5635e8,#286cff);color:#fff;padding:10px 16px;font-weight:700}
-#crackmodeDashboard .dashboard-account-only>#adminDashboard{display:none}
+
 @media(max-width:600px){#crackmodeDashboard .dashboard-account-only{width:calc(100% - 24px);margin:18px auto 36px}#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-grid{grid-template-columns:1fr}#crackmodeDashboard .dashboard-account-header{align-items:flex-start}}
 
 
