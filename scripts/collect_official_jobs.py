@@ -256,8 +256,8 @@ def extract_job_details(url, document_text=None):
             details[key] = value
     # Only accept explicit dates adjacent to application date labels.
     date_patterns = [
-        r"(?:online application|application process|registration)\s*(?:starts?|will start|from)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})",
-        r"(?:last date|closing date|last date for submission)\s*[:：-]?\s*(\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})"
+        r"(?:online application|application process|registration)\s*(?:starts?|will start|from)\s*[:：-]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})",
+        r"(?:last date|closing date|last date for submission)\s*[:：-]?\s*(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{1,2}\s+[A-Za-z]+\s+\d{4})"
     ]
     def iso_date(raw):
         for fmt in ("%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d/%m/%y", "%d-%m-%y", "%d.%m.%y", "%d %B %Y", "%d %b %Y"):
