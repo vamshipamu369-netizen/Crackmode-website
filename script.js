@@ -1870,13 +1870,27 @@ if (loginForm) {
   const dashboardSectionLinks = [...dashboard.querySelectorAll('.dashboard-shortcuts a[href^="#"]')];
   const performanceCard = dashboard.querySelector('#personalPerformanceTracker');
   const competitionCard = dashboard.querySelector('#competitionZone');
-  if (homeFeatureGrid && performanceCard && competitionCard) {
-    homeFeatureGrid.append(performanceCard, competitionCard);
+  // Keep the two overview cards in the Home section and control their
+  // visibility explicitly so dashboard feature-view styles cannot hide them.
+  if (homeFeatureGrid) {
+    [performanceCard, competitionCard].forEach(item => {
+      if (!item) return;
+      item.hidden = false;
+      item.style.removeProperty('display');
+      homeFeatureGrid.append(item);
+    });
   }
   const dashboardSectionCards = dashboardSectionGrid ? [...dashboardSectionGrid.children] : [];
   const showDashboardView = (card = null, activeLink = null, mode = 'home') => {
-    if (studentHome) studentHome.style.display = mode === 'home' ? '' : 'none';
+    const isHome = mode === 'home';
+    if (studentHome) studentHome.style.display = isHome ? '' : 'none';
     if (dashboardAccount) dashboardAccount.style.display = mode === 'account' ? '' : 'none';
+    if (homeFeatureGrid) homeFeatureGrid.style.display = isHome ? 'grid' : 'none';
+    [performanceCard, competitionCard].forEach(item => {
+      if (!item) return;
+      item.hidden = !isHome;
+      item.style.display = isHome ? 'block' : 'none';
+    });
     if (dashboardSectionGrid) dashboardSectionGrid.style.display = mode === 'feature' ? '' : 'none';
     dashboardSectionCards.forEach(item => {
       item.style.display = mode === 'feature' && card === item ? '' : 'none';
