@@ -33,7 +33,7 @@ create table if not exists public.crackmode_jobs (
   application_steps text not null default '',
   notification_url text not null default '',
   application_url text not null default '',
-  status text not null default 'draft' check (status in ('draft','upcoming','published')),
+  status text not null default 'draft' check (status in ('draft','upcoming','published','expired')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
