@@ -2113,13 +2113,6 @@ function showDashboard(session) {
   const dobInput = $('#dashboardDobInput');
   if (dobInput) { dobInput.value = dateOfBirth; dobInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
   const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
-  const homeProfile = $('#homeStudentProfile');
-  if (homeProfile) homeProfile.hidden = true;
-  const homeProfileAvatar = $('#homeProfileAvatar');
-  if (homeProfileAvatar) { homeProfileAvatar.hidden = true; homeProfileAvatar.removeAttribute('src'); }
-  const homeProfileInitial = $('#homeProfileInitial');
-  if (homeProfileInitial) { homeProfileInitial.hidden = false; homeProfileInitial.textContent = 'S'; }
-
   const navAvatar = $('#navStudentAvatar');
   const navAvatarFallback = $('#navStudentAvatarFallback');
   const navLoginLabel = $('#mainNav .nav-login-label');
