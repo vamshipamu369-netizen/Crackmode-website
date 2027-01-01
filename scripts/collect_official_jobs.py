@@ -180,12 +180,59 @@ def _label_value(text, labels, max_length=240):
             return value
     return ""
 
+def extract_application_url(text):
+    """Return a URL only when the notification explicitly labels it as an application portal."""
+    match = re.search(
+        r"(?:apply\\s+online|online\\s+application|application\\s+portal|apply\\s+at)\\s*(?:at|through|on|:|-)?\\s*(https?://[^\\s<>\\]\\[(){}]+)",
+        text,
+        re.I,
+    )
+    if not match:
+        return ""
+    candidate = match.group(1).rstrip(".,;:")
+    parsed = urlparse(candidate)
+    if parsed.scheme != "https" or not parsed.hostname:
+        return ""
+    if parsed.username or parsed.password:
+        return ""
+    return candidate
+
+
+def has_explicit_application_fee(text):
+    """Require a fee amount or an explicit statement that no fee is payable."""
+    return bool(re.search(
+        r"(?:application|examination|processing)\\s+fee.{0,100}(?:₹|rs\\.?|inr|nil|no fee|free|zero|0\\s*(?:/-|rupees?)?)",
+        text,
+        re.I | re.S,
+    ))
+
+
+def can_auto_publish(record, source_text):
+    """Publish only if essential facts and a clearly labelled HTTPS apply URL were extracted."""
+    required = (
+        bool(record.get("qualification")),
+        bool(record.get("last_date")),
+        bool(record.get("application_url")),
+        has_explicit_application_fee(source_text),
+    )
+    if not all(required):
+        return False
+    try:
+        deadline = datetime.strptime(record["last_date"], "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return False
+    return deadline >= datetime.now(ZoneInfo("Asia/Kolkata")).date()
+
+
 def extract_job_details(url):
     text = fetch_document(url)
     if not text:
         return {}
     text = re.sub(r"\\r", "", text)
     details = {}
+    application_url = extract_application_url(text)
+    if application_url:
+        details["application_url"] = application_url
     qualification = _label_value(text, [
         r"educational qualification(?:s)?", r"essential qualification(?:s)?",
         r"minimum qualification", r"required qualification", r"qualification"
@@ -260,6 +307,10 @@ def save_candidate(source, title, source_url):
         "discovered_at": datetime.now(timezone.utc).isoformat(),
     }
     record.update(extracted)
+    if can_auto_publish(record, fetch_document(source_url)):
+        record["status"] = "published"
+        record["description"] = "Automatically published from an official recruitment notification. Check the linked notification for complete eligibility, fee and application instructions."
+        print(f"[PUBLISH] {title}: essential fields and explicit HTTPS application link extracted.")
     try:
         api_request("POST", "crackmode_jobs", record)
         return "inserted"
