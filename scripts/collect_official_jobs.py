@@ -72,6 +72,21 @@ class DocumentTextParser(HTMLParser):
         if not self.hidden_depth:
             self.parts.append(data)
 
+def fetch(url):
+    """Fetch the raw HTML of an official recruitment index page for link discovery."""
+    request = Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": "text/html,application/xhtml+xml,*/*",
+        },
+    )
+    with urlopen(request, timeout=25) as response:
+        raw = response.read(8_000_000)
+        charset = response.headers.get_content_charset() or "utf-8"
+        return raw.decode(charset, errors="replace")
+
+
 def fetch_document(url):
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"})
     with urlopen(request, timeout=25) as response:
