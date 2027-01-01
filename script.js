@@ -2704,17 +2704,19 @@ async function loadPersonalPerformance(session) {
     if(attemptResult.error)throw attemptResult.error;
     const tests=new Map((testResult.data||[]).map(test=>[test.id,test]));
     const studies=studyResult.data||[], attempts=attemptResult.data||[];
-    const today=new Date().toLocaleDateString('en-CA'), weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);
+    const today=new Date().toLocaleDateString('en-CA'), weekStart=new Date(), monthStart=new Date();weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);monthStart.setDate(1);monthStart.setHours(0,0,0,0);
     const todayMinutes=studies.filter(row=>row.study_date===today).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
     const weekMinutes=studies.filter(row=>new Date(row.study_date+'T00:00:00')>=weekStart).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
+    const monthMinutes=studies.filter(row=>new Date(row.study_date+'T00:00:00')>=monthStart).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
     const bySubject=new Map();
     attempts.forEach(row=>{const subject=tests.get(row.test_id)?.subject||'Uncategorised';const item=bySubject.get(subject)||{total:0,count:0,best:0};item.total+=Number(row.score_percentage||0);item.count++;item.best=Math.max(item.best,Number(row.score_percentage||0));bySubject.set(subject,item);});
     const subjects=[...bySubject.entries()].map(([subject,item])=>({subject,average:item.total/item.count,count:item.count})).sort((a,b)=>a.average-b.average);
-    root.innerHTML='<div class="cm-performance-stat"><strong>'+Math.floor(todayMinutes/60)+'h '+todayMinutes%60+'m</strong><span>Studied today</span></div><div class="cm-performance-stat"><strong>'+Math.floor(weekMinutes/60)+'h '+weekMinutes%60+'m</strong><span>Last 7 days</span></div><div class="cm-performance-stat"><strong>'+attempts.length+'</strong><span>Test attempts</span></div><div class="cm-performance-stat"><strong>'+(attempts.length?(attempts.reduce((sum,row)=>sum+Number(row.score_percentage||0),0)/attempts.length).toFixed(1)+'%':'--')+'</strong><span>Average score</span></div><div class="cm-subject-performance"><h3>Subject-wise performance</h3>'+(subjects.length?subjects.map(item=>'<div class="cm-subject-row"><span>'+escapeHTML(item.subject)+'</span><strong>'+item.average.toFixed(1)+'%</strong><div class="study-planner-track"><span style="width:'+Math.max(0,Math.min(100,item.average))+'%"></span></div>'+(item.average<50?'<small class="cm-weak-topic">Needs revision</small>':'')+'</div>').join(''):'<p class="dashboard-empty">Subject analysis will appear after tests are tagged with a subject.</p>')+'</div><p class="dashboard-meta">Weekly and monthly totals are calculated from your saved study sessions. Subject scores use completed practice tests.</p>';
+    root.innerHTML='<div class="cm-performance-stat"><strong>'+Math.floor(todayMinutes/60)+'h '+todayMinutes%60+'m</strong><span>Studied today</span></div><div class="cm-performance-stat"><strong>'+Math.floor(weekMinutes/60)+'h '+weekMinutes%60+'m</strong><span>Last 7 days</span></div><div class="cm-performance-stat"><strong>'+Math.floor(monthMinutes/60)+'h '+monthMinutes%60+'m</strong><span>This month</span></div><div class="cm-performance-stat"><strong>'+attempts.length+'</strong><span>Test attempts</span></div><div class="cm-performance-stat"><strong>'+(attempts.length?(attempts.reduce((sum,row)=>sum+Number(row.score_percentage||0),0)/attempts.length).toFixed(1)+'%':'--')+'</strong><span>Average score</span></div><div class="cm-subject-performance"><h3>Subject-wise performance</h3>'+(subjects.length?subjects.map(item=>'<div class="cm-subject-row"><span>'+escapeHTML(item.subject)+'</span><strong>'+item.average.toFixed(1)+'%</strong><div class="study-planner-track"><span style="width:'+Math.max(0,Math.min(100,item.average))+'%"></span></div>'+(item.average<50?'<small class="cm-weak-topic">Needs revision</small>':'')+'</div>').join(''):'<p class="dashboard-empty">Subject analysis will appear after tests are tagged with a subject.</p>')+'</div><p class="dashboard-meta">Weekly and monthly totals are calculated from your saved study sessions. Subject scores use completed practice tests.</p>';
   } catch(error){console.warn('Performance tracker unavailable:',error);root.innerHTML='<p class="dashboard-empty">Performance data is not ready. Apply the CrackMode performance SQL setup, then refresh.</p>';}
 }
-$('#studySessionForm')?.addEventListener('submit',async event=>{
-  event.preventDefault();const form=event.currentTarget,status=$('#studySessionStatus'),data=new FormData(form);
+document.addEventListener('submit',async event=>{
+  if(event.target?.id!=='studySessionForm')return;
+  event.preventDefault();const form=event.target,status=$('#studySessionStatus'),data=new FormData(form);
   if(!currentSession?.user?.id){if(status)status.textContent='Please sign in again.';return;}
   const hours=Number(data.get('hours')),minutes=Number(data.get('minutes')),duration=hours*60+minutes;
   if(duration<1||duration>960){if(status)status.textContent='Enter study time between 1 minute and 16 hours.';return;}
@@ -2734,8 +2736,9 @@ async function loadCompetitionZone(session,period='daily') {
   root.innerHTML=rows.length?'<ol class="cm-leaderboard">'+rows.map(row=>'<li><span>#'+Number(row.rank)+'</span><strong>'+escapeHTML(row.display_name||'Student')+'</strong><small>'+escapeHTML(row.state||'')+' · '+Number(row.attempts||0)+' tests</small><b>'+Number(row.average_score||0).toFixed(1)+'%</b></li>').join('')+'</ol>':'<p class="dashboard-empty">No opted-in quiz scores have been recorded for this period yet.</p>';
  }catch(error){console.warn('Competition leaderboard unavailable:',error);root.innerHTML='<p class="dashboard-empty">Leaderboard setup is incomplete. Apply supabase/add_student_features.sql and refresh.</p>';}
 }
-$('#competitionProfileForm')?.addEventListener('submit',async event=>{
- event.preventDefault();const form=event.currentTarget,data=new FormData(form),status=$('#competitionProfileStatus');
+document.addEventListener('submit',async event=>{
+ if(event.target?.id!=='competitionProfileForm')return;
+ event.preventDefault();const form=event.target,data=new FormData(form),status=$('#competitionProfileStatus');
  if(!currentSession?.user?.id)return;
  try{
   const {error}=await supabase.from('student_competition_profiles').upsert({student_id:currentSession.user.id,display_name:String(data.get('display_name')).trim(),state:String(data.get('state')),allow_public:data.get('allow_public')==='on'},{onConflict:'student_id'});
@@ -2744,9 +2747,9 @@ $('#competitionProfileForm')?.addEventListener('submit',async event=>{
   await loadCompetitionZone(currentSession,'daily');
  }catch(error){console.error('Competition profile save failed:',error);if(status)status.textContent=error.message||'Could not save competition profile. Apply the competition SQL setup first.';}
 });
-$('#competitionZone')?.addEventListener('click',event=>{
- const button=event.target.closest('[data-leaderboard-period]');if(!button)return;
- $('#competitionZone').querySelectorAll('[data-leaderboard-period]').forEach(item=>item.classList.toggle('is-active',item===button));
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#competitionZone [data-leaderboard-period]');if(!button)return;
+ document.querySelectorAll('#competitionZone [data-leaderboard-period]').forEach(item=>item.classList.toggle('is-active',item===button));
  loadCompetitionZone(currentSession,button.dataset.leaderboardPeriod);
 });
 async function loadStudentAchievements(session){
@@ -2756,15 +2759,16 @@ async function loadStudentAchievements(session){
  root.innerHTML=badges.map(badge=>'<span class="cm-achievement '+(badge.earned?'is-earned':'')+'">'+badge.icon+' '+badge.label+(badge.earned?' · Earned':' · Locked')+'</span>').join('');
  }catch(error){root.innerHTML='<p class="dashboard-empty">Achievement badges will appear after performance setup.</p>';}
 }
-$('#aiStudyAssistantForm')?.addEventListener('submit',async event=>{
- event.preventDefault();const input=$('#aiStudyQuestion'),reply=$('#aiStudyAssistantReply'),button=event.currentTarget.querySelector('button[type="submit"]'),question=String(input?.value||'').trim();
+document.addEventListener('submit',async event=>{
+ if(event.target?.id!=='aiStudyAssistantForm')return;
+ event.preventDefault();const input=$('#aiStudyQuestion'),reply=$('#aiStudyAssistantReply'),button=event.target.querySelector('button[type="submit"]'),question=String(input?.value||'').trim();
  if(!currentSession?.user||!question)return;if(button){button.disabled=true;button.textContent='Thinking...';}reply.textContent='Preparing an explanation...';
  try{const {data,error}=await supabase.functions.invoke('crackmode-study-assistant',{body:{question}});if(error)throw error;const answer=data?.answer||data?.message;if(!answer)throw new Error('The assistant did not return an answer.');reply.textContent=answer;}
  catch(error){console.error('AI assistant error:',error);reply.textContent='AI assistant setup is not complete yet. The secure Supabase AI function and its API key must be deployed before answers can be generated.';}
  finally{if(button){button.disabled=false;button.textContent='Ask AI assistant';}}
 });
-$('#aiStudyAssistant')?.addEventListener('click',event=>{
- const button=event.target.closest('[data-ai-prompt]');if(!button)return;const input=$('#aiStudyQuestion');if(input){input.value=button.dataset.aiPrompt;input.focus();}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#aiStudyAssistant [data-ai-prompt]');if(!button)return;const input=$('#aiStudyQuestion');if(input){input.value=button.dataset.aiPrompt;input.focus();}
 });
 
 /* Open the private student dashboard only after the student clicks My Dashboard. */
