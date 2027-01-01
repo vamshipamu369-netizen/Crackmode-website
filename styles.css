@@ -4284,3 +4284,13 @@ body.student-dashboard-open .topbar,
 body.student-dashboard-open .site-header,
 body.student-dashboard-open .footer{display:none!important}
 body.student-dashboard-open #crackmodeDashboard{display:block!important}
+
+
+/* STUDENT DASHBOARD: account/profile only */
+/* Keep the private student dashboard limited to the student's own profile. */
+#crackmodeDashboard #studentHomeView,
+#crackmodeDashboard .dashboard-sidebar,
+#crackmodeDashboard .dashboard-section-grid{display:none!important}
+#crackmodeDashboard .dashboard-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+#crackmodeDashboard .dashboard-content{width:100%!important;min-width:0!important}
+#crackmodeDashboard .dashboard-account{display:block!important;max-width:100%!important}
