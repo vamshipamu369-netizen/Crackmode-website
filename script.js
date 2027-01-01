@@ -2120,15 +2120,6 @@ function showDashboard(session) {
   const homeProfileInitial = $('#homeProfileInitial');
   if (homeProfileInitial) { homeProfileInitial.hidden = false; homeProfileInitial.textContent = 'S'; }
 
-  const homeNavToggle = $('#menuToggle');
-  const homeNavPhoto = $('#homeNavProfilePhoto');
-  const homeNavFallback = $('#homeNavProfileFallback');
-  const homeMenuSymbol = homeNavToggle?.querySelector('.menu-toggle-symbol');
-  if (homeNavToggle) homeNavToggle.classList.remove('has-student-profile');
-  if (homeNavPhoto) { homeNavPhoto.hidden = true; homeNavPhoto.removeAttribute('src'); }
-  if (homeNavFallback) homeNavFallback.hidden = true;
-  if (homeMenuSymbol) homeMenuSymbol.hidden = false;
-
   const navAvatar = $('#navStudentAvatar');
   const navAvatarFallback = $('#navStudentAvatarFallback');
   const navLoginLabel = $('#mainNav .nav-login-label');
