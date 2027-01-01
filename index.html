@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./styles.css?v=mint-lemon-theme-20261230a">
-  <link rel="stylesheet" href="./reference-light-redesign.css?v=16">
+  <link rel="stylesheet" href="./reference-light-redesign.css?v=17">
 </head>
 
 <body>
@@ -77,8 +77,8 @@
           <h1 id="crackmodeHeroTitle">Prepare with purpose.<br><span>Crack your next exam.</span></h1>
           <p>Find verified job notifications, learn through free classes, practise with quizzes and track your preparation in one place.</p>
           <div class="crackmode-hero-actions">
-            <a class="btn btn-primary" href="?view=jobs">Explore latest jobs <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline" href="?view=tests">Start practising <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#jobs">Explore latest jobs <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#tests">Start practising <span aria-hidden="true">→</span></a>
           </div>
           <div class="crackmode-hero-points"><span>✓ Job updates</span><span>✓ Free learning</span><span>✓ Exam practice</span></div>
         </div>
@@ -97,16 +97,6 @@
       </div>
     </section>
 
-    <!-- QUICK VALUE STRIP: the four core parts of the CrackMode portal -->
-    <section class="home-value-strip" aria-label="CrackMode preparation features">
-      <div class="container home-value-grid">
-        <a href="#jobs"><span class="home-value-icon">▣</span><span><b>Job notifications</b><small>Check opportunities and official notices</small></span><span class="home-value-arrow">↗</span></a>
-        <a href="#exam-hub"><span class="home-value-icon">⌕</span><span><b>Exam guidance</b><small>Understand exam categories and next steps</small></span><span class="home-value-arrow">↗</span></a>
-        <a href="#tests"><span class="home-value-icon">✓</span><span><b>Practice tests</b><small>Build confidence through regular practice</small></span><span class="home-value-arrow">↗</span></a>
-        <a href="#resources"><span class="home-value-icon">▤</span><span><b>Study resources</b><small>Find notes and revision materials</small></span><span class="home-value-arrow">↗</span></a>
-      </div>
-    </section>
-
     <!-- COMPACT HOME SHORTCUTS -->
     <section class="shortcut-home" id="home">
       <div class="container">
@@ -119,39 +109,22 @@
         </div>
         <div class="shortcut-grid" aria-label="CrackMode shortcuts">
         
-                    <a class="shortcut-card" href="?view=jobs"><span class="shortcut-icon" aria-hidden="true">💼</span><span><b>Government Jobs</b><small>New notifications and vacancies</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=exam-hub"><span class="shortcut-icon" aria-hidden="true">🎯</span><span><b>Exam Guide</b><small>Explore exams and preparation steps</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=tests"><span class="shortcut-icon" aria-hidden="true">📝</span><span><b>Practice Tests</b><small>Tests and learning levels</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=classes"><span class="shortcut-icon" aria-hidden="true">🎓</span><span><b>Recorded Classes</b><small>Learn and revise at your pace</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=resources"><span class="shortcut-icon" aria-hidden="true">📚</span><span><b>Study Resources</b><small>Notes, syllabus and revision</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=planner"><span class="shortcut-icon" aria-hidden="true">🗓️</span><span><b>Daily Study Plan</b><small>Organise your study time</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=apply"><span class="shortcut-icon" aria-hidden="true">✍️</span><span><b>Application Help</b><small>Guidance for exam applications</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=official-links"><span class="shortcut-icon" aria-hidden="true">🔗</span><span><b>Official Links</b><small>Recruitment authority websites</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=faqs"><span class="shortcut-icon" aria-hidden="true">💡</span><span><b>FAQs &amp; Help</b><small>Quick answers and guidance</small></span><span class="shortcut-arrow">↗</span></a>
-                    <a class="shortcut-card" href="?view=contact"><span class="shortcut-icon" aria-hidden="true">✉️</span><span><b>Contact Support</b><small>Send a question to CrackMode</small></span><span class="shortcut-arrow">↗</span></a></div>
+                    <a class="shortcut-card" href="#jobs"><span class="shortcut-icon" aria-hidden="true">💼</span><span><b>Government Jobs</b><small>New notifications and vacancies</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#exam-hub"><span class="shortcut-icon" aria-hidden="true">🎯</span><span><b>Exam Guide</b><small>Explore exams and preparation steps</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#tests"><span class="shortcut-icon" aria-hidden="true">📝</span><span><b>Practice Tests</b><small>Tests and learning levels</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#classes"><span class="shortcut-icon" aria-hidden="true">🎓</span><span><b>Recorded Classes</b><small>Learn and revise at your pace</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#resources"><span class="shortcut-icon" aria-hidden="true">📚</span><span><b>Study Resources</b><small>Notes, syllabus and revision</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#planner"><span class="shortcut-icon" aria-hidden="true">🗓️</span><span><b>Daily Study Plan</b><small>Organise your study time</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#apply"><span class="shortcut-icon" aria-hidden="true">✍️</span><span><b>Application Help</b><small>Guidance for exam applications</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#official-links"><span class="shortcut-icon" aria-hidden="true">🔗</span><span><b>Official Links</b><small>Recruitment authority websites</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#faqs"><span class="shortcut-icon" aria-hidden="true">💡</span><span><b>FAQs &amp; Help</b><small>Quick answers and guidance</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#contact"><span class="shortcut-icon" aria-hidden="true">✉️</span><span><b>Contact Support</b><small>Send a question to CrackMode</small></span><span class="shortcut-arrow">↗</span></a></div>
       </div>
     </section>
 
     <div class="tab-page-toolbar" id="tabPageToolbar" hidden>
       <a href="./index.html">← Back to all shortcuts</a>
     </div>
-
-    <!-- DAILY STUDY PLAN -->
-    <section class="section daily-plan-section" id="planner">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">BUILD A CONSISTENT ROUTINE</div><h2>Your daily study plan</h2><p>A simple four-hour template. Adjust the subjects and duration according to your exam syllabus and available time.</p></div>
-          <span class="section-pill">PLAN · STUDY · REVIEW</span>
-        </div>
-        <div class="daily-plan-grid">
-          <article><span>01</span><h3>Learn concepts</h3><b>90 minutes</b><p>Study one topic from your target exam syllabus. Make short notes.</p></article>
-          <article><span>02</span><h3>Practise questions</h3><b>60 minutes</b><p>Answer topic-wise questions and mark doubts for revision.</p></article>
-          <article><span>03</span><h3>General awareness</h3><b>45 minutes</b><p>Revise relevant current affairs and static general knowledge.</p></article>
-          <article><span>04</span><h3>Mock test & review</h3><b>45 minutes</b><p>Attempt a short timed test, check mistakes and revise weak areas.</p></article>
-        </div>
-        <p class="daily-plan-note">Tip: Follow the official syllabus for your chosen recruitment. Consistency and reviewing mistakes matter more than copying someone else's timetable.</p>
-      </div>
-    </section>
 
     <!-- EXAM APPLICATION ASSISTANCE -->
     <section class="section" id="jobs">
@@ -327,7 +300,7 @@
               <div class="class-label"><span class="dot-recorded"></span> STUDY NOTES</div>
               <h3>Notes and topic revision</h3>
               <p>Use organised notes and topic guides to strengthen your preparation.</p>
-              <div class="class-bottom"><span>Study resources</span><a class="small-link" href="?view=resources">Explore →</a></div>
+              <div class="class-bottom"><span>Study resources</span><a class="small-link" href="#resources">Explore →</a></div>
             </div>
           </article>
 
@@ -423,7 +396,7 @@
             Explore published notes, topic practice and learning materials in your student dashboard.
           </p>
 
-          <a class="btn btn-primary" href="?view=contact">
+          <a class="btn btn-primary" href="#contact">
             Ask about resources <span>→</span>
           </a>
         </div>
