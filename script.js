@@ -1917,6 +1917,7 @@ if (loginForm) {
     event.preventDefault();
     event.stopImmediatePropagation();
     dashboardManuallyOpened = false;
+    document.body.classList.remove('student-dashboard-open');
 
     // Hide the dashboard with the HTML hidden state as well as inline display.
     // The !important rule below protects this from dashboard layout CSS.
@@ -3074,6 +3075,7 @@ function openStudentDashboard(session, view = 'home') {
   // The real student dashboard is rendered dynamically on index.html.
   // Keep it visible across later Supabase auth-state refresh events.
   dashboardManuallyOpened = true;
+  document.body.classList.add('student-dashboard-open');
   dashboard.hidden = false;
   dashboard.style.removeProperty('display');
   showDashboard(session);
@@ -3168,6 +3170,7 @@ $('#dashboardProfileForm')?.addEventListener('submit', async event => {
 
 function hideDashboard() {
   dashboardManuallyOpened = false;
+  document.body.classList.remove('student-dashboard-open');
   currentSession = null;
   adminLoadedUserId = '';
 
