@@ -238,3 +238,85 @@
  #crackmodeDashboard .cm-assistant-launcher>span:last-child{min-width:0!important}
  #crackmodeDashboard .cm-assistant-launcher strong,#crackmodeDashboard .cm-assistant-launcher small{white-space:nowrap!important}
 }
+
+
+/* Performance Tracker: refined smartwatch dashboard, desktop and mobile. */
+#crackmodeDashboard #personalPerformanceTracker{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(18px,2.5vw,28px)!important;
+  border:1px solid rgba(119,145,232,.32)!important;
+  border-radius:24px!important;
+  background:radial-gradient(ellipse at 92% 0,rgba(105,83,235,.22),transparent 38%),linear-gradient(145deg,#111b3b 0%,#151f45 55%,#101a36 100%)!important;
+  box-shadow:0 18px 48px rgba(3,8,24,.2),inset 0 1px rgba(255,255,255,.06)!important;
+}
+#crackmodeDashboard #personalPerformanceTracker:before{
+  content:"";position:absolute;z-index:-1;right:-100px;top:-120px;width:260px;height:260px;
+  border:1px solid rgba(145,135,255,.12);border-radius:50%;
+  box-shadow:0 0 0 26px rgba(145,135,255,.025),0 0 0 52px rgba(145,135,255,.02);
+}
+#crackmodeDashboard #personalPerformanceTracker>.dashboard-card-heading{position:relative;z-index:1;margin-bottom:10px}
+#crackmodeDashboard #personalPerformanceTracker>.dashboard-card-heading>span{
+  display:grid;place-items:center;width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(145deg,#3c83ef,#8058ef)!important;color:#fff!important;
+  box-shadow:0 7px 20px rgba(83,100,235,.28)
+}
+#crackmodeDashboard #personalPerformanceTracker>p:not(#studySessionStatus){
+  max-width:680px;color:#b6c4e5!important;font-size:14px;line-height:1.65
+}
+#crackmodeDashboard #personalPerformanceTracker #studySessionForm{
+  position:relative;z-index:1;grid-template-columns:1.3fr 1fr .7fr .7fr auto!important;
+  gap:11px!important;margin:18px 0 10px!important;padding:16px!important;
+  border:1px solid rgba(132,153,221,.2)!important;border-radius:18px!important;
+  background:rgba(7,14,33,.48)!important;backdrop-filter:blur(12px)
+}
+#crackmodeDashboard #personalPerformanceTracker #studySessionForm label{
+  display:grid;gap:7px;color:#bdc9e7!important;font-size:12px;font-weight:750
+}
+#crackmodeDashboard #personalPerformanceTracker #studySessionForm input{
+  width:100%;min-width:0;min-height:44px;padding:10px 12px!important;
+  border:1px solid #354675!important;border-radius:11px!important;
+  background:#172344!important;color:#f5f7ff!important;font-size:14px!important
+}
+#crackmodeDashboard #personalPerformanceTracker #studySessionForm button{
+  min-height:44px;padding:10px 15px!important;border-radius:11px!important;
+  background:linear-gradient(120deg,#3478e8,#7958e9)!important;color:white!important;
+  font-weight:850;white-space:nowrap;box-shadow:0 8px 20px rgba(72,95,224,.2)
+}
+#crackmodeDashboard #studySessionStatus{min-height:0;margin:7px 2px 12px;color:#aebfe3!important;font-size:12px;line-height:1.5}
+#crackmodeDashboard #personalPerformanceSummary{display:grid;gap:14px;min-width:0}
+#crackmodeDashboard #personalPerformanceSummary>.cm-watch-panel{padding:clamp(16px,2.2vw,24px)!important;border-radius:20px!important}
+#crackmodeDashboard #personalPerformanceSummary .cm-watch-rings{align-items:start}
+#crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-card{padding:14px 10px!important}
+#crackmodeDashboard #personalPerformanceSummary .cm-watch-ring{width:min(100%,168px)!important;padding:11px!important}
+#crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-inner strong{font-size:clamp(15px,2vw,21px)!important}
+#crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-inner small{font-size:11px!important}
+#crackmodeDashboard #personalPerformanceSummary .cm-watch-metrics>div{min-height:82px}
+#crackmodeDashboard #personalPerformanceSummary .cm-subject-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;
+  align-items:center;margin:13px 0;padding:12px 13px;border:1px solid rgba(132,153,221,.13);
+  border-radius:12px;background:rgba(255,255,255,.025)
+}
+#crackmodeDashboard #personalPerformanceSummary .cm-subject-row .study-planner-track{grid-column:1/-1}
+#crackmodeDashboard #personalPerformanceSummary .cm-subject-row small{grid-column:1/-1}
+#crackmodeDashboard #personalPerformanceSummary>.dashboard-meta{
+  margin:0;padding:12px 14px;border-radius:12px;background:rgba(10,18,39,.45);
+  color:#aebcdd!important;font-size:11px;line-height:1.55
+}
+@media(max-width:760px){
+ #crackmodeDashboard #personalPerformanceTracker #studySessionForm{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #crackmodeDashboard #personalPerformanceTracker #studySessionForm label:first-child{grid-column:1/-1}
+ #crackmodeDashboard #personalPerformanceTracker #studySessionForm button{grid-column:1/-1;width:100%}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-rings{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-card{padding:10px 5px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-ring{width:min(100%,132px)!important;padding:8px!important}
+}
+@media(max-width:420px){
+ #crackmodeDashboard #personalPerformanceTracker{padding:14px!important}
+ #crackmodeDashboard #personalPerformanceTracker #studySessionForm{padding:12px!important;gap:9px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-rings{gap:5px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-card{padding:8px 3px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-ring{padding:6px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-inner strong{font-size:11px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-ring-inner small{font-size:9px!important}
+ #crackmodeDashboard #personalPerformanceSummary .cm-watch-goal{font-size:9px!important}
+}
