@@ -12,3 +12,11 @@ create index if not exists crackmode_jobs_pending_discovery_idx
 comment on column public.crackmode_jobs.source_url is 'Official source URL used for duplicate detection.';
 comment on column public.crackmode_jobs.source_name is 'Official recruitment source name.';
 comment on column public.crackmode_jobs.discovered_at is 'Timestamp when the collector first discovered this candidate.';
+
+
+-- Allow the collector to mark closed listings as expired.
+alter table public.crackmode_jobs
+  drop constraint if exists crackmode_jobs_status_check;
+alter table public.crackmode_jobs
+  add constraint crackmode_jobs_status_check
+  check (status in ('draft','upcoming','published','expired'));
