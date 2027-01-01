@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Collect candidate recruitment notices from configured official portals.
 
-Every discovered item is inserted as status=draft. This script never publishes jobs.
+Only notices with an extracted qualification, closing date, and fee detail are published.
+Incomplete notices are skipped rather than displaying guessed or missing facts.
 """
 import hashlib
 from io import BytesIO
@@ -71,6 +72,13 @@ class DocumentTextParser(HTMLParser):
     def handle_data(self, data):
         if not self.hidden_depth:
             self.parts.append(data)
+
+def fetch_html(url):
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,*/*"})
+    with urlopen(request, timeout=25) as response:
+        raw = response.read(8_000_000)
+        charset = response.headers.get_content_charset() or "utf-8"
+        return raw.decode(charset, errors="replace")
 
 def fetch_document(url):
     request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/xhtml+xml,application/pdf,*/*"})
@@ -226,12 +234,21 @@ def save_candidate(source, title, source_url):
         "description": "Automatically collected candidate. Extracted details are suggestions from the linked official page/PDF. Verify every field against the original notification before publishing.",
         "notification_url": source_url,
         "application_url": "",
-        "status": "draft",
+        "status": "published",
         "source_url": source_url,
         "source_name": source["name"],
         "discovered_at": datetime.now(timezone.utc).isoformat(),
     }
     record.update(extracted)
+    # Publish only when the official notice yielded the minimum facts students need.
+    # Fee details must be explicitly extracted; never invent a zero-fee value.
+    if not record.get("qualification") or not record.get("last_date"):
+        print(f"[SKIP] Incomplete qualification/deadline: {source_url}")
+        return "skipped_incomplete"
+    fee_fields = ("fee_general", "fee_obc", "fee_sc_st", "fee_ews", "fee_pwd")
+    if not any(record.get(field) for field in fee_fields):
+        print(f"[SKIP] No verifiable application fee detail: {source_url}")
+        return "skipped_incomplete"
     try:
         api_request("POST", "crackmode_jobs", record)
         return "inserted"
@@ -240,13 +257,20 @@ def save_candidate(source, title, source_url):
             return "duplicate"
         raise
 
+def expire_closed_jobs():
+    today = datetime.now(timezone.utc).date().isoformat()
+    path = "crackmode_jobs?status=eq.published&last_date=lt." + quote(today, safe="")
+    status, _ = api_request("PATCH", path, {"status": "expired"})
+    print(f"[OK] Expired published jobs with deadlines before {today} (HTTP {status}).")
+
 def main():
     if not os.environ.get("SUPABASE_URL") or not os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
         raise RuntimeError("Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY GitHub Actions secret.")
-    totals = {"sources_ok": 0, "sources_failed": 0, "candidates": 0, "inserted": 0, "duplicates": 0}
+    expire_closed_jobs()
+    totals = {"sources_ok": 0, "sources_failed": 0, "candidates": 0, "inserted": 0, "duplicates": 0, "skipped_incomplete": 0}
     for source in SOURCES:
         try:
-            html = fetch(source["url"])
+            html = fetch_html(source["url"])
             totals["sources_ok"] += 1
             candidates = collect_candidates(source, html)
             totals["candidates"] += len(candidates)
