@@ -1613,52 +1613,12 @@ if (loginForm) {
   dashboard.id = 'crackmodeDashboard';
 
   dashboard.innerHTML = `
-    <div class="container">
-
-      <div class="dashboard-heading">
-        <p class="dashboard-eyebrow">YOUR CRACKMODE LEARNING SPACE</p>
-        <h1>My Learning Hub</h1>
-        <p>Track your account, courses and learning activity in one place.</p>
+    <div class="container dashboard-account-only">
+      <div class="dashboard-account-header">
+        <a href="./index.html" id="dashboardBackToHome">← Back to CrackMode Home</a>
+        <span>STUDENT ACCOUNT</span>
       </div>
-
-      <div class="dashboard-homebar"><a href="./index.html" id="dashboardBackToHome">← Back to CrackMode home</a><button type="button" data-student-home>Student Home</button><span>MY LEARNING HUB</span></div>
-      <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
-      <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
-        <a href="#dashboardHome" data-dashboard-account><span>⌂</span><strong>Student Dashboard</strong><small>Your account details</small></a>
-        <a href="#dailyStudyPlanner"><span>◷</span><strong>Daily Planner</strong><small>Plan today's study</small></a>
-        <a href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt and review</small></a>
-        <a href="#dashboardCourses"><span>🎓</span><strong>My Courses</strong><small>Your enrolled courses</small></a>
-        <a href="#dashboardStudyMaterials"><span>📚</span><strong>Study Materials</strong><small>Notes and resources</small></a>
-        <a href="#dashboardUpcomingClasses"><span>▶</span><strong>Upcoming Classes</strong><small>Your class schedule</small></a>
-        <a href="#dashboardLearningProgress"><span>📈</span><strong>My Progress</strong><small>Track your learning</small></a>
-        <a href="#dashboardLearningHistory"><span>↶</span><strong>Learning History</strong><small>Your past activity</small></a>
-        <a href="#dashboardNotifications"><span>🔔</span><strong>Notifications</strong><small>Important updates</small></a>
-        <a href="#dashboardRecentActivity"><span>▤</span><strong>Recent Activity</strong><small>Your latest actions</small></a>
-        <a href="#officialNotificationLinks"><span>🔗</span><strong>Official Links</strong><small>Notices and applications</small></a>
-        <a href="#aiStudyAssistant"><span>🤖</span><strong>AI Assistant</strong><small>Ask and practise</small></a>
-        <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
-        <a href="./beginner.html"><span>🌱</span><strong>Level Up</strong><small>10 skill stages</small></a>
-      </nav></aside><div class="dashboard-content">
-      <section class="dashboard-student-home" id="studentHomeView">
-        <div class="student-home-heading">
-          <div><p class="dashboard-eyebrow">CRACKMODE STUDENT HUB</p><h1>Student Home</h1><p>Choose a shortcut to open a dedicated learning page.</p></div>
-          <button type="button" class="dashboard-button" data-student-account>Student Dashboard ↗</button>
-        </div>
-        <div class="student-home-shortcuts" aria-label="Student feature shortcuts">
-          <a class="student-home-shortcut" href="./index.html?view=jobs"><span>💼</span><strong>Government Jobs</strong><small>Recruitment and vacancies</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt tests and review scores</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="./index.html?view=classes"><span>🎓</span><strong>Recorded Classes</strong><small>Continue your lessons</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#officialNotificationLinks"><span>🔔</span><strong>Official Notifications</strong><small>Verified notices and links</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dashboardStudyMaterials"><span>📚</span><strong>Study Resources</strong><small>Notes and learning materials</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dailyStudyPlanner"><span>🗓️</span><strong>Daily Study Planner</strong><small>Plan your study routine</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dashboardCourses"><span>🎯</span><strong>My Courses</strong><small>Your enrolled courses</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dashboardLearningProgress"><span>📈</span><strong>My Progress</strong><small>Review learning progress</small><b>Open page ↗</b></a>
-          <a class="student-home-shortcut" href="#dashboardNotifications"><span>📩</span><strong>My Notifications</strong><small>Student updates</small><b>Open page ↗</b></a>
-          <button type="button" class="student-home-shortcut" data-open-crackbuddy><span>🤖</span><strong>CrackBuddy AI</strong><small>Open your study assistant</small><b>Open assistant ↗</b></button>
-        </div>
-      </section>
-
-      <div class="dashboard-card dashboard-account" id="dashboardHome">
+            <div class="dashboard-card dashboard-account" id="dashboardHome">
         <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
         <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
         <div class="dashboard-profile-grid">
@@ -1678,101 +1638,7 @@ if (loginForm) {
         </form>
         <button type="button" class="dashboard-button" id="dashboardLogout">Logout</button>
       </div>
-
-      <div class="dashboard-section-grid">
-        <article class="dashboard-card dashboard-study-planner-card">
-          <div class="dashboard-card-heading"><span>00</span><h2>Daily Study Planner</h2></div>
-          <p>Set today's study topics, tick them off and build a consistent routine.</p>
-          <div id="dailyStudyPlanner" class="daily-study-planner" aria-live="polite">
-            <p class="dashboard-empty">Preparing your personal study plan...</p>
-          </div>
-        </article>
-        <article class="dashboard-card dashboard-primary-card">
-          <div class="dashboard-card-heading"><span>01</span><h2>Practice Tests</h2></div>
-          <p>Attempt published tests and review your scores.</p>
-          <div id="dashboardPracticeTests" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading published practice tests...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>02</span><h2>My Courses</h2></div>
-          <div id="dashboardCourses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your courses...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>03</span><h2>Study Materials</h2></div>
-          <p>Open published notes and downloadable resources.</p>
-          <div id="dashboardStudyMaterials" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading study materials...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>04</span><h2>Upcoming Classes</h2></div>
-          <div id="dashboardUpcomingClasses" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading upcoming classes...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>05</span><h2>Learning Progress</h2></div>
-          <div id="dashboardLearningProgress" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning progress...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>06</span><h2>Learning History</h2></div>
-          <div id="dashboardLearningHistory" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading your learning history...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>07</span><h2>Notifications</h2></div>
-          <div id="dashboardNotifications" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading notifications...</p></div>
-        </article>
-        <article class="dashboard-card">
-          <div class="dashboard-card-heading"><span>08</span><h2>Recent Activity</h2></div>
-          <div id="dashboardRecentActivity" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading recent activity...</p></div>
-        </article>
-        <article class="dashboard-card cm-feature-card" id="officialNotificationLinks">
-          <div class="dashboard-card-heading"><span>10</span><h2>Official Notifications &amp; Applications</h2></div>
-          <p>Open official recruitment notices and application portals from verified job listings.</p>
-          <div id="studentOfficialJobs" class="dashboard-collection"><p class="dashboard-empty">Loading official job links...</p></div>
-        </article>
-        <article class="dashboard-card cm-feature-card" id="personalPerformanceTracker">
-          <div class="dashboard-card-heading"><span>11</span><h2>Personal Performance Tracker</h2></div>
-          <p>Record focused study time and review subject-wise test performance.</p>
-          <form id="studySessionForm" class="cm-inline-form">
-            <label>Subject<input name="subject" required maxlength="80" placeholder="e.g. Indian Polity"></label>
-            <label>Study date<input name="study_date" type="date" required></label>
-            <label>Hours<input name="hours" type="number" min="0" max="16" value="1" required></label>
-            <label>Minutes<input name="minutes" type="number" min="0" max="59" value="0" required></label>
-            <button class="dashboard-button" type="submit">Save study time</button>
-          </form>
-          <p id="studySessionStatus" class="dashboard-empty" role="status"></p>
-          <div id="personalPerformanceSummary" class="cm-performance-grid"><p class="dashboard-empty">Loading performance...</p></div>
-        </article>
-        <article class="dashboard-card cm-feature-card" id="competitionZone">
-          <div class="dashboard-card-heading"><span>12</span><h2>Competition Zone</h2></div>
-          <p>Compare quiz performance, take part in weekly challenges and earn milestones.</p>
-          <form id="competitionProfileForm" class="cm-inline-form"><label>Leaderboard name<input name="display_name" required maxlength="40" placeholder="Public display name"></label><label>State / UT<select name="state" required><option value="">Choose state</option><option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Delhi</option><option>Other</option></select></label><label class="cm-opt-in"><input type="checkbox" name="allow_public" checked> Show me on public leaderboard</label><button class="dashboard-button" type="submit">Save competition profile</button></form><p id="competitionProfileStatus" class="dashboard-empty" role="status">Choose whether to appear on the public leaderboard.</p>
-          <div class="cm-competition-tabs" role="group" aria-label="Leaderboard period">
-            <button type="button" class="dashboard-button is-active" data-leaderboard-period="daily">Daily</button>
-            <button type="button" class="dashboard-button" data-leaderboard-period="weekly">Weekly</button>
-            <button type="button" class="dashboard-button" data-leaderboard-period="state">State-wise</button>
-          </div>
-          <div id="competitionLeaderboard" class="dashboard-collection"><p class="dashboard-empty">Loading leaderboard...</p></div>
-          <div id="studentAchievementBadges" class="cm-achievement-badges" aria-live="polite"></div>
-        </article>
-        <article class="dashboard-card cm-feature-card" id="aiStudyAssistant">
-          <div class="dashboard-card-heading"><span>13</span><h2>AI Study Assistant</h2></div>
-          <p>Ask study doubts, request explanations, generate practice questions or plan your preparation.</p>
-          <div class="cm-ai-prompts">
-            <button type="button" class="dashboard-button" data-ai-prompt="Explain a difficult exam question step by step.">Explain a question</button>
-            <button type="button" class="dashboard-button" data-ai-prompt="Generate 5 multiple-choice practice questions with answers and explanations for my exam preparation.">Practice questions</button>
-            <button type="button" class="dashboard-button" data-ai-prompt="Create a realistic 7-day personalized study plan for my government exam preparation.">Study plan</button>
-          </div>
-          <form id="aiStudyAssistantForm" class="cm-ai-form">
-            <label for="aiStudyQuestion">Your question</label>
-            <textarea id="aiStudyQuestion" name="question" rows="4" maxlength="3000" required placeholder="Ask a doubt or tell the assistant what you want to practise..."></textarea>
-            <button class="dashboard-button" type="submit">Ask AI assistant</button>
-          </form>
-          <div id="aiStudyAssistantReply" class="cm-ai-reply" aria-live="polite">AI answers will appear here.</div>
-        </article>
-        <article class="dashboard-card" id="dashboardAchievements">
-          <div class="dashboard-card-heading"><span>09</span><h2>Achievements</h2></div>
-          <p class="dashboard-empty">Your certificates and learning milestones will appear here when achievement tracking is available.</p>
-        </article>
-      </div>
-
-      <div
+            <div
         class="dashboard-card"
         id="adminDashboard"
         style="display:none">
@@ -1883,12 +1749,7 @@ if (loginForm) {
             <tbody id="adminContactEnquiriesBody"><tr><td colspan="5">Loading...</td></tr></tbody>
           </table>
         </div>
-
-      </div>
-      </div>
-      </div>
-    </div>
-  `;
+    </div>`;
 
   if (document.body.classList.contains('beginner-page')) {
     dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./dashboard.html">← Back to dashboard</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · BEGINNER JOURNEY</p><h1>🚀 Level Up: 10 Stages</h1><p>Pass every stage with a perfect 25/25. One wrong answer resets your journey to Stage 1.</p></div><div class="beginner-info-grid"><article><span>📚</span><strong>5 subjects</strong><small>English, Reasoning, Arithmetic, Numerical Ability and General Knowledge</small></article><article><span>📝</span><strong>50 questions</strong><small>10 from each subject · 0.5 mark each</small></article><article><span>🏆</span><strong>25/25 to pass</strong><small>All 50 answers must be correct</small></article></div><p class="beginner-page-links"><a class="btn btn-outline" href="./beginner-syllabus.html">Open Learning Roadmap →</a></p><section class="dashboard-card beginner-tests-card"><p class="dashboard-eyebrow">YOUR PROGRESS</p><h2>Your Level Up Path</h2><p id="beginnerProgressSummary">Loading your stage progress...</p><div id="beginnerStageList" class="beginner-stage-grid" aria-live="polite"></div></section></div>`;
@@ -1950,136 +1811,6 @@ if (loginForm) {
     }));
   }, true);
 
-  // Student Home is the landing view. Account details and each learning feature
-  // are separate focused views. Competition and Performance remain visible on Home.
-  const dashboardAccount = dashboard.querySelector('.dashboard-account');
-  const studentHome = dashboard.querySelector('#studentHomeView');
-  const publicHomeFeatureGrid = document.querySelector('#publicHomeFeatureGrid');
-  const publicHomeFeatureSection = document.querySelector('#publicHomeFeatureSection');
-  const dashboardSectionGrid = dashboard.querySelector('.dashboard-section-grid');
-  const dashboardSectionLinks = [...dashboard.querySelectorAll('.dashboard-shortcuts a[href^="#"]')];
-  const performanceCard = dashboard.querySelector('#personalPerformanceTracker');
-  const competitionCard = dashboard.querySelector('#competitionZone');
-  // These two live learning sections belong to the main website Home page,
-  // not the private Student Dashboard. Move the original nodes so their
-  // existing forms, IDs, delegated events and Supabase-backed updates survive.
-  if (publicHomeFeatureGrid) {
-    [competitionCard, performanceCard].forEach(item => {
-      if (!item) return;
-      item.hidden = false;
-      item.style.removeProperty('display');
-      item.classList.add('public-home-feature-card');
-      publicHomeFeatureGrid.append(item);
-    });
-  }
-  if (publicHomeFeatureSection) publicHomeFeatureSection.hidden = !publicHomeFeatureGrid?.children.length;
-  const dashboardSectionCards = dashboardSectionGrid ? [...dashboardSectionGrid.children] : [];
-  const showDashboardView = (card = null, activeLink = null, mode = 'home') => {
-    const isHome = mode === 'home';
-    if (studentHome) studentHome.style.display = isHome ? '' : 'none';
-    if (dashboardAccount) dashboardAccount.style.display = mode === 'account' ? '' : 'none';
-    if (dashboardSectionGrid) dashboardSectionGrid.style.display = mode === 'feature' ? '' : 'none';
-    dashboardSectionCards.forEach(item => {
-      item.style.display = mode === 'feature' && card === item ? '' : 'none';
-    });
-    dashboardSectionLinks.forEach(link => {
-      const active = link === activeLink;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    if (mode === 'feature' && card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
-  dashboardSectionLinks.forEach(link => {
-    link.addEventListener('click', event => {
-      const href = link.getAttribute('href');
-      if (link.hasAttribute('data-dashboard-account')) {
-        event.preventDefault();
-        showDashboardView(null, link, 'account');
-        return;
-      }
-      const target = href ? dashboard.querySelector(href) : null;
-      const card = target?.closest('.dashboard-card');
-      if (!card || !dashboardSectionGrid?.contains(card)) return;
-      event.preventDefault();
-      showDashboardView(card, link, 'feature');
-    });
-  });
-  dashboard.querySelectorAll('[data-student-home]').forEach(button => {
-    button.addEventListener('click', () => showDashboardView(null, null, 'home'));
-  });
-  dashboard.querySelectorAll('[data-student-account]').forEach(button => {
-    button.addEventListener('click', () => showDashboardView(null, null, 'account'));
-  });
-  dashboard.querySelectorAll('.student-home-shortcut[href^="#"]').forEach(link => {
-    link.addEventListener('click', event => {
-      const target = dashboard.querySelector(link.getAttribute('href'));
-      const card = target?.closest('.dashboard-card');
-      if (!card || !dashboardSectionGrid?.contains(card)) return;
-      event.preventDefault();
-      showDashboardView(card, null, 'feature');
-    });
-  });
-  showDashboardView(null, null, 'home');
-
-  // Floating CrackBuddy assistant: available from the dashboard home without
-  // taking up a full page section. The existing secure AI form is reused.
-  const aiCard = dashboard.querySelector('#aiStudyAssistant');
-  const aiNavLink = dashboard.querySelector('.dashboard-shortcuts a[href="#aiStudyAssistant"]');
-  aiNavLink?.remove();
-  if (aiCard) {
-    aiCard.remove();
-    aiCard.classList.add('cm-assistant-window');
-    aiCard.setAttribute('role', 'dialog');
-    aiCard.setAttribute('aria-label', 'CrackBuddy AI Study Assistant');
-    aiCard.insertAdjacentHTML('afterbegin', '<div class="cm-assistant-topbar"><div><span class="cm-assistant-status-dot"></span><strong>CrackBuddy</strong><small>Your AI study companion</small></div><button type="button" class="cm-assistant-close" aria-label="Close assistant">×</button></div>');
-    aiCard.querySelector('.dashboard-card-heading')?.remove();
-    aiCard.querySelector('p')?.remove();
-    dashboard.appendChild(aiCard);
-    const assistantLauncher = document.createElement('button');
-    assistantLauncher.type = 'button';
-    assistantLauncher.className = 'cm-assistant-launcher';
-    assistantLauncher.setAttribute('aria-label', 'Open CrackBuddy AI Study Assistant');
-    assistantLauncher.innerHTML = '<span class="cm-assistant-launcher-icon">✦</span><span><strong>CrackBuddy</strong><small>Ask your study assistant</small></span>';
-    dashboard.appendChild(assistantLauncher);
-    const closeAssistant = () => { aiCard.classList.remove('is-open'); assistantLauncher.focus(); };
-    assistantLauncher.addEventListener('click', () => {
-      aiCard.classList.add('is-open');
-      aiCard.querySelector('textarea')?.focus();
-    });
-    dashboard.querySelector('[data-open-crackbuddy]')?.addEventListener('click', () => assistantLauncher.click());
-    aiCard.querySelector('.cm-assistant-close')?.addEventListener('click', closeAssistant);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && aiCard.classList.contains('is-open')) closeAssistant();
-    });
-    const assistantStyle = document.createElement('style');
-    assistantStyle.textContent = `
-      #crackmodeDashboard .cm-assistant-launcher{position:fixed;right:26px;bottom:24px;z-index:10020;display:flex;align-items:center;gap:11px;padding:12px 18px 12px 12px;border:1px solid #5b8bff;border-radius:999px;background:linear-gradient(135deg,#172554,#4338ca 58%,#2563eb);color:#fff;box-shadow:0 12px 34px rgba(37,70,170,.32);cursor:pointer;text-align:left}
-      #crackmodeDashboard .cm-assistant-launcher-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);font-size:23px}
-      #crackmodeDashboard .cm-assistant-launcher strong,#crackmodeDashboard .cm-assistant-launcher small{display:block}
-      #crackmodeDashboard .cm-assistant-launcher strong{font-size:13px}#crackmodeDashboard .cm-assistant-launcher small{margin-top:2px;color:#dbeafe;font-size:10px}
-      #crackmodeDashboard .cm-assistant-window{display:none;position:fixed;right:26px;bottom:92px;z-index:10021;width:min(410px,calc(100vw - 28px));max-height:min(680px,calc(100vh - 125px));overflow:auto;margin:0!important;padding:18px!important;border:1px solid #cbd9f3!important;border-radius:20px!important;background:#fff!important;box-shadow:0 22px 70px rgba(15,35,80,.28)!important}
-      #crackmodeDashboard .cm-assistant-window.is-open{display:block}
-      #crackmodeDashboard .cm-assistant-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-2px 0 16px;padding-bottom:13px;border-bottom:1px solid #e7edf7}
-      #crackmodeDashboard .cm-assistant-topbar strong,#crackmodeDashboard .cm-assistant-topbar small{display:block}
-      #crackmodeDashboard .cm-assistant-topbar strong{color:#1e3262;font-size:16px}
-      #crackmodeDashboard .cm-assistant-topbar small{margin-top:3px;color:#7b8ba6;font-size:11px}
-      #crackmodeDashboard .cm-assistant-status-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#22c55e}
-      #crackmodeDashboard .cm-assistant-close{width:34px;height:34px;border:0;border-radius:50%;background:#eef2ff;color:#334155;font-size:23px;cursor:pointer}
-      #crackmodeDashboard .cm-assistant-window .cm-ai-prompts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
-      #crackmodeDashboard .cm-assistant-window .cm-ai-prompts button{font-size:11px}
-      #crackmodeDashboard .cm-assistant-window .cm-ai-form label{display:block;margin:10px 0 6px;color:#344765;font-size:12px;font-weight:700}
-      #crackmodeDashboard .cm-assistant-window .cm-ai-form textarea{width:100%;min-height:90px;resize:vertical}
-      #crackmodeDashboard .cm-assistant-window .cm-ai-form button{width:100%;margin-top:9px}
-      #crackmodeDashboard .cm-assistant-window .cm-ai-reply{max-height:220px;overflow:auto;margin-top:12px;padding:12px;border-radius:12px;background:#f4f7ff;color:#334155;white-space:pre-wrap;font-size:13px;line-height:1.55}
-      @media(max-width:600px){#crackmodeDashboard .cm-assistant-launcher{right:14px;bottom:16px;padding:9px 13px 9px 9px}#crackmodeDashboard .cm-assistant-launcher-icon{width:36px;height:36px}#crackmodeDashboard .cm-assistant-window{right:10px;bottom:78px;width:calc(100vw - 20px);max-height:calc(100vh - 100px)}}
-    `;
-    dashboard.appendChild(assistantStyle);
-  }
-
-  
   /* =======================================
      ADMIN STUDENT LIST
   ======================================= */
