@@ -1801,11 +1801,22 @@ if (loginForm) {
   // Return to the public homepage in-place. Navigating to index.html here
   // reloads the page and mobile browsers may restore the old scroll position
   // (often landing on the profile photo upload form).
+  // Prevent browser scroll restoration from reopening the dashboard at the
+  // profile-photo form after returning to the public homepage.
+  if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
   dashboard.querySelector('#dashboardBackToHome')?.addEventListener('click', event => {
     event.preventDefault();
+    event.stopImmediatePropagation();
     dashboardManuallyOpened = false;
-    dashboard.style.display = 'none';
-    if (mainElement) mainElement.style.display = '';
+
+    // Hide the dashboard with the HTML hidden state as well as inline display.
+    // The !important rule below protects this from dashboard layout CSS.
+    dashboard.hidden = true;
+    dashboard.style.setProperty('display', 'none', 'important');
+    if (mainElement) {
+      mainElement.hidden = false;
+      mainElement.style.display = '';
+    }
 
     const topbar = document.querySelector('.topbar');
     const footer = document.querySelector('.footer');
@@ -1815,14 +1826,19 @@ if (loginForm) {
 
     const nav = document.getElementById('mainNav');
     const toggle = document.getElementById('menuToggle');
-    nav?.classList.remove('active');
+    nav?.classList.remove('active', 'open');
     toggle?.setAttribute('aria-expanded', 'false');
     toggle?.setAttribute('aria-label', 'Open navigation');
     if (toggle) toggle.textContent = '☰';
 
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  });
+    // Wait for the homepage layout to be restored before resetting scroll.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }));
+  }, true);
 
   // Show one dashboard view at a time. The landing view contains only the
   // student's profile; each learning feature opens as its own focused view.
@@ -2902,6 +2918,8 @@ function openStudentDashboard(session) {
   // The real student dashboard is rendered dynamically on index.html.
   // Keep it visible across later Supabase auth-state refresh events.
   dashboardManuallyOpened = true;
+  dashboard.hidden = false;
+  dashboard.style.removeProperty('display');
   showDashboard(session);
   dashboard.style.display = 'block';
   if (mainElement) mainElement.style.display = 'none';
@@ -2996,8 +3014,9 @@ function hideDashboard() {
   currentSession = null;
   adminLoadedUserId = '';
 
-  dashboard.style.display = 'none';
-  if (mainElement) mainElement.style.display = '';
+  dashboard.hidden = true;
+  dashboard.style.setProperty('display', 'none', 'important');
+  if (mainElement) { mainElement.hidden = false; mainElement.style.display = ''; }
 
   // Show homepage header and footer again
   const footer = document.querySelector('.footer');
