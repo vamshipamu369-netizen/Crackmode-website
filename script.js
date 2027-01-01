@@ -1836,6 +1836,60 @@ if (loginForm) {
   });
   showDashboardView(null, dashboard.querySelector('[data-dashboard-home]'));
 
+  // Floating CrackBuddy assistant: available from the dashboard home without
+  // taking up a full page section. The existing secure AI form is reused.
+  const aiCard = dashboard.querySelector('#aiStudyAssistant');
+  const aiNavLink = dashboard.querySelector('.dashboard-shortcuts a[href="#aiStudyAssistant"]');
+  aiNavLink?.remove();
+  if (aiCard) {
+    aiCard.remove();
+    aiCard.classList.add('cm-assistant-window');
+    aiCard.setAttribute('role', 'dialog');
+    aiCard.setAttribute('aria-label', 'CrackBuddy AI Study Assistant');
+    aiCard.insertAdjacentHTML('afterbegin', '<div class="cm-assistant-topbar"><div><span class="cm-assistant-status-dot"></span><strong>CrackBuddy</strong><small>Your AI study companion</small></div><button type="button" class="cm-assistant-close" aria-label="Close assistant">×</button></div>');
+    aiCard.querySelector('.dashboard-card-heading')?.remove();
+    aiCard.querySelector('p')?.remove();
+    dashboard.appendChild(aiCard);
+    const assistantLauncher = document.createElement('button');
+    assistantLauncher.type = 'button';
+    assistantLauncher.className = 'cm-assistant-launcher';
+    assistantLauncher.setAttribute('aria-label', 'Open CrackBuddy AI Study Assistant');
+    assistantLauncher.innerHTML = '<span class="cm-assistant-launcher-icon">✦</span><span><strong>CrackBuddy</strong><small>Ask your study assistant</small></span>';
+    dashboard.appendChild(assistantLauncher);
+    const closeAssistant = () => { aiCard.classList.remove('is-open'); assistantLauncher.focus(); };
+    assistantLauncher.addEventListener('click', () => {
+      aiCard.classList.add('is-open');
+      aiCard.querySelector('textarea')?.focus();
+    });
+    aiCard.querySelector('.cm-assistant-close')?.addEventListener('click', closeAssistant);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && aiCard.classList.contains('is-open')) closeAssistant();
+    });
+    const assistantStyle = document.createElement('style');
+    assistantStyle.textContent = `
+      #crackmodeDashboard .cm-assistant-launcher{position:fixed;right:26px;bottom:24px;z-index:10020;display:flex;align-items:center;gap:11px;padding:12px 18px 12px 12px;border:1px solid #5b8bff;border-radius:999px;background:linear-gradient(135deg,#172554,#4338ca 58%,#2563eb);color:#fff;box-shadow:0 12px 34px rgba(37,70,170,.32);cursor:pointer;text-align:left}
+      #crackmodeDashboard .cm-assistant-launcher-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);font-size:23px}
+      #crackmodeDashboard .cm-assistant-launcher strong,#crackmodeDashboard .cm-assistant-launcher small{display:block}
+      #crackmodeDashboard .cm-assistant-launcher strong{font-size:13px}#crackmodeDashboard .cm-assistant-launcher small{margin-top:2px;color:#dbeafe;font-size:10px}
+      #crackmodeDashboard .cm-assistant-window{display:none;position:fixed;right:26px;bottom:92px;z-index:10021;width:min(410px,calc(100vw - 28px));max-height:min(680px,calc(100vh - 125px));overflow:auto;margin:0!important;padding:18px!important;border:1px solid #cbd9f3!important;border-radius:20px!important;background:#fff!important;box-shadow:0 22px 70px rgba(15,35,80,.28)!important}
+      #crackmodeDashboard .cm-assistant-window.is-open{display:block}
+      #crackmodeDashboard .cm-assistant-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-2px 0 16px;padding-bottom:13px;border-bottom:1px solid #e7edf7}
+      #crackmodeDashboard .cm-assistant-topbar strong,#crackmodeDashboard .cm-assistant-topbar small{display:block}
+      #crackmodeDashboard .cm-assistant-topbar strong{color:#1e3262;font-size:16px}
+      #crackmodeDashboard .cm-assistant-topbar small{margin-top:3px;color:#7b8ba6;font-size:11px}
+      #crackmodeDashboard .cm-assistant-status-dot{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#22c55e}
+      #crackmodeDashboard .cm-assistant-close{width:34px;height:34px;border:0;border-radius:50%;background:#eef2ff;color:#334155;font-size:23px;cursor:pointer}
+      #crackmodeDashboard .cm-assistant-window .cm-ai-prompts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+      #crackmodeDashboard .cm-assistant-window .cm-ai-prompts button{font-size:11px}
+      #crackmodeDashboard .cm-assistant-window .cm-ai-form label{display:block;margin:10px 0 6px;color:#344765;font-size:12px;font-weight:700}
+      #crackmodeDashboard .cm-assistant-window .cm-ai-form textarea{width:100%;min-height:90px;resize:vertical}
+      #crackmodeDashboard .cm-assistant-window .cm-ai-form button{width:100%;margin-top:9px}
+      #crackmodeDashboard .cm-assistant-window .cm-ai-reply{max-height:220px;overflow:auto;margin-top:12px;padding:12px;border-radius:12px;background:#f4f7ff;color:#334155;white-space:pre-wrap;font-size:13px;line-height:1.55}
+      @media(max-width:600px){#crackmodeDashboard .cm-assistant-launcher{right:14px;bottom:16px;padding:9px 13px 9px 9px}#crackmodeDashboard .cm-assistant-launcher-icon{width:36px;height:36px}#crackmodeDashboard .cm-assistant-window{right:10px;bottom:78px;width:calc(100vw - 20px);max-height:calc(100vh - 100px)}}
+    `;
+    dashboard.appendChild(assistantStyle);
+  }
+
   
   /* =======================================
      ADMIN STUDENT LIST
