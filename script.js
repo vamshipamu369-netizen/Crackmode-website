@@ -1529,7 +1529,7 @@ if (loginForm) {
         <p>Track your account, courses and learning activity in one place.</p>
       </div>
 
-      <div class="dashboard-homebar"><a href="#" id="dashboardBackToHome">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
+      <div class="dashboard-homebar"><a href="./index.html" id="dashboardBackToHome">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
       <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
         <a href="#dashboardHome" data-dashboard-home><span>⌂</span><strong>Dashboard Home</strong><small>Your student details</small></a>
