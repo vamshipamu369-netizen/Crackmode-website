@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="./styles.css?v=mint-lemon-theme-20261230a">
+  <link rel="stylesheet" href="./reference-light-redesign.css?v=19">
 </head>
 
 <body>
@@ -51,32 +52,32 @@
         id="menuToggle"
         aria-label="Open navigation"
         aria-expanded="false"
-      >☰</button>
+      ><span class="menu-toggle-symbol" aria-hidden="true">☰</span><img class="home-nav-profile-photo" id="homeNavProfilePhoto" alt="" hidden><span class="home-nav-profile-fallback" id="homeNavProfileFallback" hidden aria-hidden="true">S</span></button>
 
-      <nav id="mainNav">
-        <a href="./index.html">Home</a>
-        <a href="?view=jobs">Government Jobs</a>
-        <a href="?view=classes">Recorded Classes</a>
-        <a href="?view=tests">Practice Tests &amp; Levels</a>
-        <a href="?view=apply">Exam Application Help</a>
-        <a href="?view=resources">Study Resources</a>
-        <a href="?view=planner">Daily Study Plan</a>
-        <a href="?view=exam-hub">Exam Guide</a>
-        <a href="?view=official-links">Official Links</a>
-        <a href="?view=faqs">FAQs</a>
-        <a href="?view=about">About</a>
-
-        <button
-          type="button"
-          class="btn btn-outline nav-login"
-          data-open-modal="loginModal"
-        >
-          Student Login
-        </button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="#jobs">Latest Jobs</a>
+        <a href="#classes">Classes</a>
+        <a href="#tests">Practice Tests</a>
+        <a href="#resources">Study Resources</a>
+        <a href="#exam-hub">Exam Guide</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-primary nav-login" data-open-modal="loginModal"><img class="nav-student-avatar" id="navStudentAvatar" alt="" hidden><span class="nav-student-avatar-fallback" id="navStudentAvatarFallback" hidden aria-hidden="true">S</span><span class="nav-login-label">Student Login</span></button>
       </nav>
 
     </div>
   </header>
+
+  <!-- PERSONAL STUDENT PROFILE: shown after sign-in -->
+  <section class="home-student-profile" id="homeStudentProfile" hidden aria-label="Student profile">
+    <div class="container home-student-profile-inner">
+      <button type="button" class="home-profile-identity" id="homeProfileOpenDashboard" aria-label="Open student dashboard">
+        <span class="home-profile-avatar"><img id="homeProfileAvatar" alt="" hidden><span id="homeProfileInitial">S</span><i aria-hidden="true">✦</i></span>
+        <span class="home-profile-copy"><small>WELCOME BACK</small><strong id="homeProfileName">Student</strong><em id="homeProfileSubline">Your preparation journey continues</em></span>
+      </button>
+      <div class="home-profile-right"><span class="home-profile-status"><i></i> READY TO LEARN</span><button type="button" class="home-profile-dashboard-btn" id="homeProfileDashboardBtn">My learning hub <span aria-hidden="true">↗</span></button></div>
+    </div>
+  </section>
 
   <main>
     <!-- CRACKMODE PREMIUM HERO -->
@@ -87,8 +88,8 @@
           <h1 id="crackmodeHeroTitle">Prepare with purpose.<br><span>Crack your next exam.</span></h1>
           <p>Find verified job notifications, learn through free classes, practise with quizzes and track your preparation in one place.</p>
           <div class="crackmode-hero-actions">
-            <a class="btn btn-primary" href="?view=jobs">Explore latest jobs <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline" href="?view=tests">Start practising <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="#jobs">Explore latest jobs <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#tests">Start practising <span aria-hidden="true">→</span></a>
           </div>
           <div class="crackmode-hero-points"><span>✓ Job updates</span><span>✓ Free learning</span><span>✓ Exam practice</span></div>
         </div>
@@ -107,7 +108,6 @@
       </div>
     </section>
 
-
     <!-- COMPACT HOME SHORTCUTS -->
     <section class="shortcut-home" id="home">
       <div class="container">
@@ -119,40 +119,23 @@
           </div>
         </div>
         <div class="shortcut-grid" aria-label="CrackMode shortcuts">
-          <a class="shortcut-card" href="?view=jobs"><span class="shortcut-icon">▣</span><span><b>Government Jobs</b><small>New notifications and vacancies</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=tests"><span class="shortcut-icon">✓</span><span><b>Practice Tests</b><small>Tests and learning levels</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=apply"><span class="shortcut-icon">✎</span><span><b>Application Help</b><small>Guidance for exam applications</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=resources"><span class="shortcut-icon">▤</span><span><b>Study Resources</b><small>Notes, syllabus and revision</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=exam-hub"><span class="shortcut-icon">⌕</span><span><b>Exam Guide</b><small>Explore exams and preparation steps</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=official-links"><span class="shortcut-icon">↗</span><span><b>Official Links</b><small>Recruitment authority websites</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=classes"><span class="shortcut-icon">▶</span><span><b>Recorded Classes</b><small>Learn and revise at your pace</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=planner"><span class="shortcut-icon">◷</span><span><b>Daily Study Plan</b><small>Organise your study time</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=faqs"><span class="shortcut-icon">?</span><span><b>FAQs &amp; Help</b><small>Quick answers and guidance</small></span><span class="shortcut-arrow">↗</span></a>
-          <a class="shortcut-card" href="?view=contact"><span class="shortcut-icon">✉</span><span><b>Contact Support</b><small>Send a question to CrackMode</small></span><span class="shortcut-arrow">↗</span></a>
-        </div>
+        
+                    <a class="shortcut-card" href="#jobs"><span class="shortcut-icon" aria-hidden="true">💼</span><span><b>Government Jobs</b><small>New notifications and vacancies</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#exam-hub"><span class="shortcut-icon" aria-hidden="true">🎯</span><span><b>Exam Guide</b><small>Explore exams and preparation steps</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#tests"><span class="shortcut-icon" aria-hidden="true">📝</span><span><b>Practice Tests</b><small>Tests and learning levels</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#classes"><span class="shortcut-icon" aria-hidden="true">🎓</span><span><b>Recorded Classes</b><small>Learn and revise at your pace</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#resources"><span class="shortcut-icon" aria-hidden="true">📚</span><span><b>Study Resources</b><small>Notes, syllabus and revision</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#planner"><span class="shortcut-icon" aria-hidden="true">🗓️</span><span><b>Daily Study Plan</b><small>Organise your study time</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#apply"><span class="shortcut-icon" aria-hidden="true">✍️</span><span><b>Application Help</b><small>Guidance for exam applications</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#official-links"><span class="shortcut-icon" aria-hidden="true">🔗</span><span><b>Official Links</b><small>Recruitment authority websites</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#faqs"><span class="shortcut-icon" aria-hidden="true">💡</span><span><b>FAQs &amp; Help</b><small>Quick answers and guidance</small></span><span class="shortcut-arrow">↗</span></a>
+                    <a class="shortcut-card" href="#contact"><span class="shortcut-icon" aria-hidden="true">✉️</span><span><b>Contact Support</b><small>Send a question to CrackMode</small></span><span class="shortcut-arrow">↗</span></a></div>
       </div>
     </section>
 
     <div class="tab-page-toolbar" id="tabPageToolbar" hidden>
       <a href="./index.html">← Back to all shortcuts</a>
     </div>
-
-    <!-- DAILY STUDY PLAN -->
-    <section class="section daily-plan-section" id="planner">
-      <div class="container">
-        <div class="section-heading">
-          <div><div class="eyebrow">BUILD A CONSISTENT ROUTINE</div><h2>Your daily study plan</h2><p>A simple four-hour template. Adjust the subjects and duration according to your exam syllabus and available time.</p></div>
-          <span class="section-pill">PLAN · STUDY · REVIEW</span>
-        </div>
-        <div class="daily-plan-grid">
-          <article><span>01</span><h3>Learn concepts</h3><b>90 minutes</b><p>Study one topic from your target exam syllabus. Make short notes.</p></article>
-          <article><span>02</span><h3>Practise questions</h3><b>60 minutes</b><p>Answer topic-wise questions and mark doubts for revision.</p></article>
-          <article><span>03</span><h3>General awareness</h3><b>45 minutes</b><p>Revise relevant current affairs and static general knowledge.</p></article>
-          <article><span>04</span><h3>Mock test & review</h3><b>45 minutes</b><p>Attempt a short timed test, check mistakes and revise weak areas.</p></article>
-        </div>
-        <p class="daily-plan-note">Tip: Follow the official syllabus for your chosen recruitment. Consistency and reviewing mistakes matter more than copying someone else's timetable.</p>
-      </div>
-    </section>
 
     <!-- EXAM APPLICATION ASSISTANCE -->
     <section class="section" id="jobs">
@@ -268,7 +251,7 @@
     <!-- GOVERNMENT JOBS -->
     
 
-        <!-- Jobs are loaded from Supabase by script.js?v=premium-dark-dashboard-20261230a -->
+        <!-- Jobs are loaded from Supabase by script.js?v=crackmode-home-profile-20270101a -->
         <div class="job-grid" id="jobGrid"></div>
 
         <div class="section-heading upcoming-jobs-heading">
@@ -328,7 +311,7 @@
               <div class="class-label"><span class="dot-recorded"></span> STUDY NOTES</div>
               <h3>Notes and topic revision</h3>
               <p>Use organised notes and topic guides to strengthen your preparation.</p>
-              <div class="class-bottom"><span>Study resources</span><a class="small-link" href="?view=resources">Explore →</a></div>
+              <div class="class-bottom"><span>Study resources</span><a class="small-link" href="#resources">Explore →</a></div>
             </div>
           </article>
 
@@ -424,7 +407,7 @@
             Explore published notes, topic practice and learning materials in your student dashboard.
           </p>
 
-          <a class="btn btn-primary" href="?view=contact">
+          <a class="btn btn-primary" href="#contact">
             Ask about resources <span>→</span>
           </a>
         </div>
@@ -963,9 +946,9 @@
   ></div>
 
   <!-- MAIN JAVASCRIPT -->
-  <script type="module" src="./script.js?v=premium-dark-dashboard-20261230a"></script>
+  <script type="module" src="./script.js?v=crackmode-home-nav-avatar-20270101e"></script>
   <script type="module" src="./admin-content.js?v=admin-content-studio-20261230a"></script>
-  <script type="module" src="./admin-exams.js?v=exam-studio-20261230a"></script>
+  <script type="module" src="./admin-exams.js?v=exam-studio-20261231b"></script>
   <script>
     (() => {
       const pageNames = { jobs: 'Government Jobs', classes: 'Recorded Classes', tests: 'Practice Tests', apply: 'Application Help', resources: 'Study Resources', 'exam-hub': 'Exam Guide', 'official-links': 'Official Links', faqs: 'FAQs & Help', about: 'About CrackMode', contact: 'Contact Support', planner: 'Daily Study Plan' };
@@ -1028,11 +1011,12 @@
       const button = document.getElementById('menuToggle');
       const nav = document.getElementById('mainNav');
       if (!button || !nav) return;
+      const menuSymbol = button.querySelector('.menu-toggle-symbol');
       const closeMenu = () => {
         nav.classList.remove('active');
         button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-label', 'Open navigation');
-        button.textContent = '☰';
+        if (menuSymbol) menuSymbol.textContent = '☰';
       };
       button.addEventListener('click', (event) => {
         event.preventDefault();
@@ -1041,7 +1025,7 @@
         nav.classList.toggle('active', open);
         button.setAttribute('aria-expanded', String(open));
         button.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-        button.textContent = open ? '✕' : '☰';
+        if (menuSymbol) menuSymbol.textContent = open ? '✕' : '☰';
       });
       nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
       document.addEventListener('click', event => {

@@ -100,8 +100,43 @@ document.addEventListener('DOMContentLoaded', async () => {
   const menuToggle = $('#menuToggle');
   const mainNav = $('#mainNav');
 
-  // The standalone fallback in index.html owns mobile menu clicks.
-  // Do not attach a second toggle here: two handlers cancel each other out.
+  // index.html has a standalone fallback for its public homepage menu.
+  // The student learning pages do not, so provide their mobile navigation here.
+  const isStudentLearningPage = document.body.classList.contains('dashboard-page') ||
+    document.body.classList.contains('beginner-page') ||
+    document.body.classList.contains('beginner-test-page') ||
+    document.body.classList.contains('beginner-syllabus-page');
+
+  if (isStudentLearningPage && menuToggle && mainNav) {
+    const closeStudentMenu = () => {
+      mainNav.classList.remove('active', 'open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+    };
+
+    menuToggle.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      const open = !mainNav.classList.contains('active');
+      mainNav.classList.toggle('active', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = open ? '✕' : '☰';
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeStudentMenu);
+    });
+
+    document.addEventListener('click', event => {
+      if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) closeStudentMenu();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeStudentMenu();
+    });
+  }
 
   const authWelcomeScreen = $('#authWelcomeScreen');
   const welcomeCreateAccount = $('#welcomeCreateAccount');
@@ -276,6 +311,28 @@ $$('[data-open-modal]:not(.nav-login)').forEach(button => {
 /* =======================================
    NAVIGATION LOGIN / MY DASHBOARD BUTTON
 ======================================= */
+
+const homeNavToggle = document.getElementById('menuToggle');
+homeNavToggle?.addEventListener('click', event => {
+  if (!document.body.classList.contains('dashboard-page') &&
+      !document.body.classList.contains('beginner-page') &&
+      !document.body.classList.contains('beginner-test-page') &&
+      !document.body.classList.contains('beginner-syllabus-page') &&
+      currentSession?.user) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openStudentDashboard(currentSession);
+  }
+});
+
+const homeProfileOpen = document.getElementById('homeProfileOpenDashboard');
+const homeProfileDashboardBtn = document.getElementById('homeProfileDashboardBtn');
+[homeProfileOpen, homeProfileDashboardBtn].forEach(button => {
+  button?.addEventListener('click', () => {
+    if (currentSession?.user) openStudentDashboard(currentSession);
+    else document.querySelector('#mainNav button.nav-login')?.click();
+  });
+});
 
 const navLoginButton = document.querySelector(
   '#mainNav button.nav-login'
@@ -1301,9 +1358,155 @@ if (loginForm) {
     #crackmodeDashboard .dashboard-level-item.is-locked { background: #11192B !important; }
     #crackmodeDashboard .dashboard-level-item:after { border-color: #283550 !important; }
     #crackmodeDashboard .level-node { border-color: #283550 !important; box-shadow: none !important; }
+
+    /* CrackMode reference-led student and admin dashboard layout */
+    #crackmodeDashboard {
+      display:block!important;
+      min-height:calc(100vh - 70px);
+      padding:30px 0 64px!important;
+      background:#f3f7fc!important;
+      color:#1b2b43!important;
+      font-family:"DM Sans",Arial,sans-serif;
+    }
+    #crackmodeDashboard > .container {width:min(1440px,calc(100% - 40px));max-width:1440px;margin:0 auto}
+    #crackmodeDashboard .dashboard-heading {
+      padding:28px 32px!important;
+      margin:0 0 16px!important;
+      border:1px solid #d9e7f5!important;
+      border-radius:18px!important;
+      background:linear-gradient(115deg,#e8f3ff 0%,#f8fbff 65%,#e4f1ff 100%)!important;
+      box-shadow:0 10px 28px rgba(35,78,125,.07)!important;
+      color:#183453!important;
+    }
+    #crackmodeDashboard .dashboard-heading h1 {margin:5px 0 8px;color:#17375d!important;font-size:clamp(28px,3vw,38px);letter-spacing:-.04em}
+    #crackmodeDashboard .dashboard-heading .dashboard-eyebrow,
+    #crackmodeDashboard .dashboard-eyebrow {color:#216bb4!important;font-size:11px;font-weight:800;letter-spacing:.12em}
+    #crackmodeDashboard .dashboard-heading>p:last-child {margin:0;color:#637991!important}
+    #crackmodeDashboard .dashboard-homebar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;padding:0 2px}
+    #crackmodeDashboard .dashboard-homebar a {color:#1769c2;font-size:13px;font-weight:700;text-decoration:none}
+    #crackmodeDashboard .dashboard-homebar span {color:#8292a6;font-size:10px;font-weight:800;letter-spacing:.12em}
+    #crackmodeDashboard .dashboard-layout {display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
+    #crackmodeDashboard .dashboard-sidebar {position:sticky;top:96px;min-width:0;padding:18px;background:#fff;border:1px solid #dce6f1;border-radius:18px;box-shadow:0 10px 28px rgba(34,65,105,.07)}
+    #crackmodeDashboard .dashboard-sidebar-brand {display:flex;align-items:center;gap:11px;padding:4px 5px 18px;margin-bottom:12px;border-bottom:1px solid #edf1f6;color:#1d3858;font-family:Manrope,sans-serif;font-weight:800;font-size:17px}
+    #crackmodeDashboard .dashboard-sidebar-brand small {display:block;margin-top:2px;color:#8a9aaf;font:700 9px "DM Sans",sans-serif;letter-spacing:.12em}
+    #crackmodeDashboard .dashboard-sidebar-mark {display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#eaf3ff;color:#1769c2;font-size:15px}
+    #crackmodeDashboard .dashboard-shortcuts {display:grid;gap:5px}
+    #crackmodeDashboard .dashboard-shortcuts a {display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;column-gap:9px;padding:10px 9px;border:1px solid transparent;border-radius:10px;background:transparent;color:#52657d;text-decoration:none;transition:background .18s,border-color .18s}
+    #crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible {background:#edf5ff;border-color:#d8e9fb;color:#155fae;outline:none}
+    #crackmodeDashboard .dashboard-shortcuts a>span {grid-row:span 2;display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#f0f6fd;color:#2878c5;font-size:15px}
+    #crackmodeDashboard .dashboard-shortcuts strong {font-size:12px;font-weight:800;line-height:1.25}
+    #crackmodeDashboard .dashboard-shortcuts small {margin-top:2px;color:#8a98aa;font-size:10px;line-height:1.3}
+    #crackmodeDashboard .dashboard-content {min-width:0}
+    #crackmodeDashboard .dashboard-card {min-width:0;margin:0 0 18px!important;padding:22px!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:16px!important;box-shadow:0 8px 24px rgba(34,65,105,.055)!important;color:#233a56!important}
+    #crackmodeDashboard .dashboard-card h2,#crackmodeDashboard .dashboard-card h3 {color:#1d3858!important}
+    #crackmodeDashboard .dashboard-card p,#crackmodeDashboard .dashboard-empty {color:#71839a!important}
+    #crackmodeDashboard .dashboard-account {display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.72fr);gap:16px 22px;align-items:start}
+    #crackmodeDashboard .dashboard-profile-hero {grid-column:1/-1;display:flex;align-items:center;gap:15px;margin:0 0 2px}
+    #crackmodeDashboard .dashboard-profile-hero h2 {margin:2px 0 3px;font-size:22px}
+    #crackmodeDashboard .dashboard-avatar {width:66px;height:66px;flex:0 0 66px;border:3px solid #e5f1fc;background:#eaf3ff;color:#1769c2;box-shadow:none}
+    #crackmodeDashboard .dashboard-profile-grid {grid-column:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+    #crackmodeDashboard .dashboard-profile-grid p {display:flex;flex-direction:column;gap:4px;min-width:0;margin:0;padding:11px 12px;background:#f6f9fd!important;border:1px solid #e5edf6!important;border-radius:10px}
+    #crackmodeDashboard .dashboard-profile-grid span {color:#8292a6!important;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+    #crackmodeDashboard .dashboard-profile-grid strong {overflow-wrap:anywhere;color:#263f5c!important;font-size:12px}
+    #crackmodeDashboard .dashboard-avatar-form,#crackmodeDashboard .dashboard-profile-form {margin:0;padding:14px;background:#f7faff!important;border:1px solid #e3edf7!important;border-radius:12px}
+    #crackmodeDashboard .dashboard-avatar-form {grid-column:2;grid-row:2}
+    #crackmodeDashboard .dashboard-profile-form {grid-column:2;grid-row:3}
+    #crackmodeDashboard .dashboard-avatar-form label,#crackmodeDashboard .dashboard-profile-form label {display:block;margin-bottom:7px;color:#405873!important;font-size:12px;font-weight:800}
+    #crackmodeDashboard .dashboard-profile-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    #crackmodeDashboard .dashboard-profile-actions input {min-width:0;flex:1}
+    #crackmodeDashboard .dashboard-profile-form p,#crackmodeDashboard #dashboardAvatarStatus {margin:8px 0 0;color:#8493a6!important;font-size:10px}
+    #crackmodeDashboard .dashboard-button {padding:10px 14px!important;border:1px solid #1769c2!important;border-radius:9px!important;background:#1769c2!important;color:#fff!important;font-size:12px;font-weight:800;cursor:pointer}
+    #crackmodeDashboard .dashboard-button:hover {background:#10589f!important}
+    #crackmodeDashboard #dashboardLogout {grid-column:1/-1;justify-self:start;background:#fff!important;border-color:#d4e0ed!important;color:#52657d!important}
+    #crackmodeDashboard .dashboard-section-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    #crackmodeDashboard .dashboard-section-grid .dashboard-card {margin:0!important}
+    #crackmodeDashboard .dashboard-section-grid .dashboard-study-planner-card,
+    #crackmodeDashboard .dashboard-section-grid .dashboard-primary-card {grid-column:span 1}
+    #crackmodeDashboard .dashboard-card-heading {display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    #crackmodeDashboard .dashboard-card-heading>span {display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf3ff;color:#1769c2;font-size:11px;font-weight:800}
+    #crackmodeDashboard .dashboard-card-heading h2 {margin:0;font-size:17px}
+    #crackmodeDashboard .dashboard-list-item,#crackmodeDashboard .dashboard-mini-card,#crackmodeDashboard .dashboard-progress-summary,#crackmodeDashboard .dashboard-assessment {background:#f7faff!important;border:1px solid #e4edf6!important;border-radius:11px;color:#2b425e!important}
+    #crackmodeDashboard .dashboard-list-item strong,#crackmodeDashboard .dashboard-mini-card h3 {color:#263f5c!important}
+    #crackmodeDashboard .dashboard-list-item small,#crackmodeDashboard .dashboard-meta {color:#8292a6!important}
+    #crackmodeDashboard .dashboard-content-link,#crackmodeDashboard .dashboard-resource-link {color:#1769c2!important}
+    #crackmodeDashboard .dashboard-progress-summary strong {color:#1769c2!important}
+    #crackmodeDashboard .dashboard-question {background:#fff!important;border:1px solid #dce6f1!important;border-radius:11px}
+    #crackmodeDashboard .dashboard-question legend {color:#263f5c!important}
+    #crackmodeDashboard .dashboard-answer {color:#405873!important}
+    #crackmodeDashboard .dashboard-answer input {accent-color:#1769c2}
+    #crackmodeDashboard #adminDashboard {display:block;margin-top:22px!important;padding:24px!important;background:#fff!important;border:1px solid #dce6f1!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(34,65,105,.055)!important}
+    #crackmodeDashboard .admin-dashboard-heading {display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 18px;margin-bottom:18px;border-bottom:1px solid #e9eff6}
+    #crackmodeDashboard .admin-dashboard-heading h2 {margin:3px 0 5px;padding:0!important;border:0!important;font-size:24px!important;color:#1d3858!important}
+    #crackmodeDashboard .admin-dashboard-heading p:last-child {margin:0;color:#71839a!important;font-size:13px}
+    #crackmodeDashboard .admin-dashboard-badge {flex:0 0 auto;padding:8px 11px;border:1px solid #d8e9fb;border-radius:999px;background:#edf5ff;color:#1769c2;font-size:10px;font-weight:800;letter-spacing:.08em}
+    #crackmodeDashboard #adminDashboard .admin-section-title {margin:22px 0 8px;color:#1d3858;font-size:16px}
+    #crackmodeDashboard #adminDashboard .admin-status {color:#71839a;font-size:12px}
+    #crackmodeDashboard #adminDashboard .dashboard-button {margin:4px 0 12px}
+    #crackmodeDashboard #adminDashboard hr.admin-divider {height:1px;margin:24px 0;border:0;background:#e9eff6}
+    #crackmodeDashboard #adminDashboard h2:not(.admin-dashboard-heading h2) {padding-bottom:10px;border-bottom:1px solid #e9eff6;font-size:19px}
+    #crackmodeDashboard .table-scroll {overflow-x:auto;border:1px solid #e4edf6;border-radius:10px}
+    #crackmodeDashboard table {min-width:620px;background:#fff}
+    #crackmodeDashboard th {background:#f0f6fd;color:#3b5674;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+    #crackmodeDashboard td {color:#526780;font-size:12px}
+    #crackmodeDashboard input,#crackmodeDashboard select,#crackmodeDashboard textarea {max-width:100%;border:1px solid #ccd9e7;border-radius:8px;background:#fff;color:#253c58}
+    @media(max-width:1050px) {
+      #crackmodeDashboard .dashboard-layout {grid-template-columns:210px minmax(0,1fr);gap:15px}
+      #crackmodeDashboard .dashboard-account {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-profile-grid,#crackmodeDashboard .dashboard-avatar-form,#crackmodeDashboard .dashboard-profile-form {grid-column:1;grid-row:auto}
+    }
+    @media(max-width:760px) {
+      #crackmodeDashboard > .container {width:calc(100% - 28px)}
+      #crackmodeDashboard .dashboard-layout {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-sidebar {position:static;padding:12px}
+      #crackmodeDashboard .dashboard-sidebar-brand {padding:2px 4px 10px;margin-bottom:8px}
+      #crackmodeDashboard .dashboard-shortcuts {display:flex;overflow-x:auto;gap:7px;padding-bottom:4px;scroll-snap-type:x proximity}
+      #crackmodeDashboard .dashboard-shortcuts a {flex:0 0 158px;scroll-snap-align:start;background:#f8fbff;border-color:#e7eef6}
+      #crackmodeDashboard .dashboard-section-grid {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-section-grid .dashboard-card {grid-column:1}
+      #crackmodeDashboard .dashboard-profile-grid {grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:480px) {
+      #crackmodeDashboard .dashboard-heading {padding:22px 18px!important}
+      #crackmodeDashboard .dashboard-card {padding:17px!important}
+      #crackmodeDashboard .dashboard-homebar span {display:none}
+      #crackmodeDashboard .dashboard-profile-grid {grid-template-columns:1fr}
+      #crackmodeDashboard .dashboard-profile-actions {align-items:stretch;flex-direction:column}
+      #crackmodeDashboard .dashboard-profile-actions>* {width:100%}
+    }
   `;
 
   document.head.appendChild(dashboardStyles);
+
+  /* Final approved dark dashboard skin, applied after legacy dashboard rules. */
+  const dashboardDarkStyles = document.createElement('style');
+  dashboardDarkStyles.id = 'crackmode-dashboard-dark-theme';
+  dashboardDarkStyles.textContent = `
+    #crackmodeDashboard{background:radial-gradient(ellipse at 80% 0%,rgba(80,55,220,.2),transparent 38%),#080d25!important;color:#f4f5ff!important}
+    #crackmodeDashboard .dashboard-heading{background:linear-gradient(115deg,#17194b,#111a3d 62%,#20145c)!important;border-color:#30366f!important;color:#f4f5ff!important;box-shadow:0 16px 42px rgba(0,0,0,.28)!important}
+    #crackmodeDashboard .dashboard-heading h1,#crackmodeDashboard .dashboard-card h2,#crackmodeDashboard .dashboard-card h3,#crackmodeDashboard .dashboard-profile-grid strong,#crackmodeDashboard .dashboard-list-item strong,#crackmodeDashboard .dashboard-mini-card h3{color:#f4f5ff!important}
+    #crackmodeDashboard .dashboard-heading>p:last-child,#crackmodeDashboard .dashboard-card p,#crackmodeDashboard .dashboard-empty,#crackmodeDashboard .dashboard-profile-grid span,#crackmodeDashboard .dashboard-list-item small,#crackmodeDashboard .dashboard-meta{color:#aab5d4!important}
+    #crackmodeDashboard .dashboard-eyebrow,#crackmodeDashboard .dashboard-homebar a,#crackmodeDashboard .dashboard-content-link,#crackmodeDashboard .dashboard-resource-link{color:#a99aff!important}
+    #crackmodeDashboard .dashboard-sidebar,#crackmodeDashboard .dashboard-card,#crackmodeDashboard #adminDashboard{background:linear-gradient(145deg,#151e42,#101832)!important;border-color:#2a3768!important;color:#edf0ff!important;box-shadow:0 14px 36px rgba(0,0,0,.24)!important}
+    #crackmodeDashboard .dashboard-sidebar-brand{color:#f4f5ff!important;border-color:#2a3768!important}
+    #crackmodeDashboard .dashboard-sidebar-brand small{color:#9ba8ca!important}
+    #crackmodeDashboard .dashboard-sidebar-mark,#crackmodeDashboard .dashboard-card-heading>span{background:#252b60!important;color:#aa9cff!important}
+    #crackmodeDashboard .dashboard-shortcuts a{color:#c6cdec!important}
+    #crackmodeDashboard .dashboard-shortcuts a:hover,#crackmodeDashboard .dashboard-shortcuts a:focus-visible{background:#222b59!important;border-color:#414d82!important;color:#fff!important}
+    #crackmodeDashboard .dashboard-shortcuts a>span{background:#252b60!important;color:#a99aff!important}
+    #crackmodeDashboard .dashboard-profile-grid p,#crackmodeDashboard .dashboard-avatar-form,#crackmodeDashboard .dashboard-profile-form,#crackmodeDashboard .dashboard-list-item,#crackmodeDashboard .dashboard-mini-card,#crackmodeDashboard .dashboard-progress-summary,#crackmodeDashboard .dashboard-assessment,#crackmodeDashboard .dashboard-question{background:#0d1530!important;border-color:#2b3767!important;color:#e8ebff!important}
+    #crackmodeDashboard .dashboard-avatar{background:#242b5c!important;border-color:#414d82!important;color:#fff!important}
+    #crackmodeDashboard .dashboard-avatar-form label,#crackmodeDashboard .dashboard-profile-form label,#crackmodeDashboard .dashboard-question legend{color:#e7eaff!important}
+    #crackmodeDashboard .dashboard-button{background:linear-gradient(110deg,#5635e8,#286cff)!important;border-color:#654cff!important;color:#fff!important}
+    #crackmodeDashboard #dashboardLogout{background:#271b36!important;border-color:#69405a!important;color:#ffc3d1!important}
+    #crackmodeDashboard .table-scroll{border-color:#2b3767!important}
+    #crackmodeDashboard table{background:#0d1530!important}
+    #crackmodeDashboard th{background:#202a54!important;color:#e6eaff!important}
+    #crackmodeDashboard td{color:#c2cbe5!important;border-color:#2b3767!important}
+    #crackmodeDashboard input,#crackmodeDashboard select,#crackmodeDashboard textarea{background:#0b122b!important;color:#f4f5ff!important;border-color:#354272!important}
+    @media(max-width:760px){#crackmodeDashboard .dashboard-shortcuts a{background:#101a38!important;border-color:#2a3768!important}}
+  `;
+  document.head.appendChild(dashboardDarkStyles);
+
 
   /* =======================================
      CREATE DASHBOARD
@@ -1322,11 +1525,12 @@ if (loginForm) {
 
       <div class="dashboard-heading">
         <p class="dashboard-eyebrow">YOUR CRACKMODE LEARNING SPACE</p>
-        <h1>Student Dashboard</h1>
+        <h1>My Learning Hub</h1>
         <p>Track your account, courses and learning activity in one place.</p>
       </div>
 
-      <div class="dashboard-homebar"><a href="./index.html">← Back to CrackMode home</a><span>STUDENT DASHBOARD</span></div>
+      <div class="dashboard-homebar"><a href="./index.html">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
+      <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
         <a href="#dailyStudyPlanner"><span>◷</span><strong>Daily Planner</strong><small>Plan today's study</small></a>
         <a href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt and review</small></a>
@@ -1337,10 +1541,13 @@ if (loginForm) {
         <a href="#dashboardLearningHistory"><span>↶</span><strong>Learning History</strong><small>Your past activity</small></a>
         <a href="#dashboardNotifications"><span>🔔</span><strong>Notifications</strong><small>Important updates</small></a>
         <a href="#dashboardRecentActivity"><span>▤</span><strong>Recent Activity</strong><small>Your latest actions</small></a>
+        <a href="#officialNotificationLinks"><span>🔗</span><strong>Official Links</strong><small>Notices and applications</small></a>
+        <a href="#personalPerformanceTracker"><span>📊</span><strong>Performance</strong><small>Study time and scores</small></a>
+        <a href="#competitionZone"><span>🏆</span><strong>Competition</strong><small>Leaderboards and badges</small></a>
+        <a href="#aiStudyAssistant"><span>🤖</span><strong>AI Assistant</strong><small>Ask and practise</small></a>
         <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
-        <a href="./beginner.html"><span>🌱</span><strong>Beginner Practice</strong><small>10 learning stages</small></a>
-      </nav>
-
+        <a href="./beginner.html"><span>🌱</span><strong>Level Up</strong><small>10 skill stages</small></a>
+      </nav></aside><div class="dashboard-content">
       <div class="dashboard-card dashboard-account">
         <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
         <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
@@ -1404,9 +1611,54 @@ if (loginForm) {
           <div class="dashboard-card-heading"><span>08</span><h2>Recent Activity</h2></div>
           <div id="dashboardRecentActivity" class="dashboard-collection" aria-live="polite"><p class="dashboard-empty">Loading recent activity...</p></div>
         </article>
-        <article class="dashboard-card">
+        <article class="dashboard-card cm-feature-card" id="officialNotificationLinks">
+          <div class="dashboard-card-heading"><span>10</span><h2>Official Notifications &amp; Applications</h2></div>
+          <p>Open official recruitment notices and application portals from verified job listings.</p>
+          <div id="studentOfficialJobs" class="dashboard-collection"><p class="dashboard-empty">Loading official job links...</p></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="personalPerformanceTracker">
+          <div class="dashboard-card-heading"><span>11</span><h2>Personal Performance Tracker</h2></div>
+          <p>Record focused study time and review subject-wise test performance.</p>
+          <form id="studySessionForm" class="cm-inline-form">
+            <label>Subject<input name="subject" required maxlength="80" placeholder="e.g. Indian Polity"></label>
+            <label>Study date<input name="study_date" type="date" required></label>
+            <label>Hours<input name="hours" type="number" min="0" max="16" value="1" required></label>
+            <label>Minutes<input name="minutes" type="number" min="0" max="59" value="0" required></label>
+            <button class="dashboard-button" type="submit">Save study time</button>
+          </form>
+          <p id="studySessionStatus" class="dashboard-empty" role="status"></p>
+          <div id="personalPerformanceSummary" class="cm-performance-grid"><p class="dashboard-empty">Loading performance...</p></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="competitionZone">
+          <div class="dashboard-card-heading"><span>12</span><h2>Competition Zone</h2></div>
+          <p>Compare quiz performance, take part in weekly challenges and earn milestones.</p>
+          <form id="competitionProfileForm" class="cm-inline-form"><label>Leaderboard name<input name="display_name" required maxlength="40" placeholder="Public display name"></label><label>State / UT<select name="state" required><option value="">Choose state</option><option>Andhra Pradesh</option><option>Telangana</option><option>Karnataka</option><option>Tamil Nadu</option><option>Maharashtra</option><option>Delhi</option><option>Other</option></select></label><label class="cm-opt-in"><input type="checkbox" name="allow_public" checked> Show me on public leaderboard</label><button class="dashboard-button" type="submit">Save competition profile</button></form><p id="competitionProfileStatus" class="dashboard-empty" role="status">Choose whether to appear on the public leaderboard.</p>
+          <div class="cm-competition-tabs" role="group" aria-label="Leaderboard period">
+            <button type="button" class="dashboard-button is-active" data-leaderboard-period="daily">Daily</button>
+            <button type="button" class="dashboard-button" data-leaderboard-period="weekly">Weekly</button>
+            <button type="button" class="dashboard-button" data-leaderboard-period="state">State-wise</button>
+          </div>
+          <div id="competitionLeaderboard" class="dashboard-collection"><p class="dashboard-empty">Loading leaderboard...</p></div>
+          <div id="studentAchievementBadges" class="cm-achievement-badges" aria-live="polite"></div>
+        </article>
+        <article class="dashboard-card cm-feature-card" id="aiStudyAssistant">
+          <div class="dashboard-card-heading"><span>13</span><h2>AI Study Assistant</h2></div>
+          <p>Ask study doubts, request explanations, generate practice questions or plan your preparation.</p>
+          <div class="cm-ai-prompts">
+            <button type="button" class="dashboard-button" data-ai-prompt="Explain a difficult exam question step by step.">Explain a question</button>
+            <button type="button" class="dashboard-button" data-ai-prompt="Generate 5 multiple-choice practice questions with answers and explanations for my exam preparation.">Practice questions</button>
+            <button type="button" class="dashboard-button" data-ai-prompt="Create a realistic 7-day personalized study plan for my government exam preparation.">Study plan</button>
+          </div>
+          <form id="aiStudyAssistantForm" class="cm-ai-form">
+            <label for="aiStudyQuestion">Your question</label>
+            <textarea id="aiStudyQuestion" name="question" rows="4" maxlength="3000" required placeholder="Ask a doubt or tell the assistant what you want to practise..."></textarea>
+            <button class="dashboard-button" type="submit">Ask AI assistant</button>
+          </form>
+          <div id="aiStudyAssistantReply" class="cm-ai-reply" aria-live="polite">AI answers will appear here.</div>
+        </article>
+        <article class="dashboard-card" id="dashboardAchievements">
           <div class="dashboard-card-heading"><span>09</span><h2>Achievements</h2></div>
-          <p class="dashboard-empty">Certificates and milestones will appear here when achievement tracking is added.</p>
+          <p class="dashboard-empty">Your certificates and learning milestones will appear here when achievement tracking is available.</p>
         </article>
       </div>
 
@@ -1415,20 +1667,31 @@ if (loginForm) {
         id="adminDashboard"
         style="display:none">
 
-        <h2>Admin Dashboard</h2>
+        <div class="admin-dashboard-heading">
+          <div>
+            <p class="dashboard-eyebrow">CRACKMODE MANAGEMENT</p>
+            <h2>Admin Dashboard</h2>
+            <p>Manage student accounts and review incoming enquiries from one workspace.</p>
+          </div>
+          <span class="admin-dashboard-badge">ADMIN WORKSPACE</span>
+        </div>
 
-        <p>Registered student accounts</p>
+        <h3 class="admin-section-title">Registered student accounts</h3>
 
         <p id="adminStudentStatus" class="admin-status">
           Loading student accounts...
         </p>
 
-        <button
-          type="button"
-          class="dashboard-button"
-          id="refreshAdminStudents">
-          Refresh Students
-        </button>
+        <div class="admin-student-tools">
+          <label for="adminStudentSearch">Search students by name or email</label>
+          <input type="search" id="adminStudentSearch" placeholder="Type a name or email address" autocomplete="off">
+          <button
+            type="button"
+            class="dashboard-button"
+            id="refreshAdminStudents">
+            Refresh Students
+          </button>
+        </div>
 
         <div class="table-scroll">
           <table>
@@ -1441,6 +1704,40 @@ if (loginForm) {
               </tr>
             </thead>
             <tbody id="adminStudentsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
+        <hr class="admin-divider">
+        <h2>Assessment Results &amp; Attempt Review</h2>
+        <p id="adminAssessmentResultsStatus" class="admin-status" role="status" aria-live="polite">Loading assessment attempts...</p>
+        <div class="admin-student-tools">
+          <label for="adminAssessmentResultsSearch">Search by exam name or student ID
+            <input type="search" id="adminAssessmentResultsSearch" placeholder="Search assessment or student ID" autocomplete="off">
+          </label>
+          <button type="button" class="dashboard-button" id="refreshAdminAssessmentResults">Refresh Results</button>
+        </div>
+        <div id="adminAssessmentResultsSummary" class="admin-results-summary" aria-live="polite"></div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Assessment</th><th>Student</th><th>Student ID</th><th>Score</th><th>Result</th></tr></thead>
+            <tbody id="adminAssessmentResultsBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+          </table>
+        </div>
+        <h3 class="admin-section-title">Individual Student Performance</h3>
+        <p class="admin-status">Aggregated from the latest 200 recorded attempts.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Student</th><th>Student ID</th><th>Attempts</th><th>Passed</th><th>Average</th><th>Best</th><th>Latest attempt</th></tr></thead>
+            <tbody id="adminStudentPerformanceBody"><tr><td colspan="7">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
+        <h3 class="admin-section-title">Exam-wise Performance</h3>
+        <p class="admin-status">Aggregated from the same latest 200 recorded attempts. Use the search above to filter exams.</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Assessment</th><th>Attempts</th><th>Passed</th><th>Pass rate</th><th>Average score</th><th>Best score</th><th>Latest attempt</th></tr></thead>
+            <tbody id="adminExamPerformanceBody"><tr><td colspan="7">Loading...</td></tr></tbody>
           </table>
         </div>
 
@@ -1478,16 +1775,18 @@ if (loginForm) {
         </div>
 
       </div>
+      </div>
+      </div>
     </div>
   `;
 
   if (document.body.classList.contains('beginner-page')) {
-    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./dashboard.html">← Back to dashboard</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · BEGINNER JOURNEY</p><h1>🌱 Beginner: 10 Stages</h1><p>Pass every stage with a perfect 25/25. One wrong answer resets your journey to Stage 1.</p></div><div class="beginner-info-grid"><article><span>📚</span><strong>5 subjects</strong><small>English, Reasoning, Arithmetic, Numerical Ability and General Knowledge</small></article><article><span>📝</span><strong>50 questions</strong><small>10 from each subject · 0.5 mark each</small></article><article><span>🏆</span><strong>25/25 to pass</strong><small>All 50 answers must be correct</small></article></div><p class="beginner-page-links"><a class="btn btn-outline" href="./beginner-syllabus.html">View Beginner syllabus →</a></p><section class="dashboard-card beginner-tests-card"><p class="dashboard-eyebrow">YOUR PROGRESS</p><h2>Beginner stages</h2><p id="beginnerProgressSummary">Loading your stage progress...</p><div id="beginnerStageList" class="beginner-stage-grid" aria-live="polite"></div></section></div>`;
+    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./dashboard.html">← Back to dashboard</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · BEGINNER JOURNEY</p><h1>🚀 Level Up: 10 Stages</h1><p>Pass every stage with a perfect 25/25. One wrong answer resets your journey to Stage 1.</p></div><div class="beginner-info-grid"><article><span>📚</span><strong>5 subjects</strong><small>English, Reasoning, Arithmetic, Numerical Ability and General Knowledge</small></article><article><span>📝</span><strong>50 questions</strong><small>10 from each subject · 0.5 mark each</small></article><article><span>🏆</span><strong>25/25 to pass</strong><small>All 50 answers must be correct</small></article></div><p class="beginner-page-links"><a class="btn btn-outline" href="./beginner-syllabus.html">Open Learning Roadmap →</a></p><section class="dashboard-card beginner-tests-card"><p class="dashboard-eyebrow">YOUR PROGRESS</p><h2>Your Level Up Path</h2><p id="beginnerProgressSummary">Loading your stage progress...</p><div id="beginnerStageList" class="beginner-stage-grid" aria-live="polite"></div></section></div>`;
   } else if (document.body.classList.contains('beginner-syllabus-page')) {
-    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Beginner stages</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · STUDY PLAN</p><h1>📚 Beginner syllabus</h1><p>Study these five subjects before attempting each 50-question stage.</p></div><section class="dashboard-card beginner-tests-card"><div class="beginner-syllabus-grid"><article><h2>English</h2><ul><li>Parts of speech and sentence structure</li><li>Articles, prepositions and pronouns</li><li>Tenses, subject-verb agreement and voice</li><li>Synonyms, antonyms and vocabulary</li><li>Spelling, comprehension and grammar</li></ul></article><article><h2>Reasoning</h2><ul><li>Number and letter series</li><li>Analogies and classification</li><li>Coding-decoding</li><li>Direction sense and basic logic</li><li>Calendar and patterns</li></ul></article><article><h2>Arithmetic</h2><ul><li>Basic operations and fractions</li><li>Decimals and percentages</li><li>Ratio and proportion</li><li>Averages and mensuration</li><li>Simple interest</li></ul></article><article><h2>Numerical Ability</h2><ul><li>Speed, distance and time</li><li>Profit, loss and discount</li><li>Unitary method and proportions</li><li>Work-rate basics and averages</li><li>Percentage change and calculations</li></ul></article><article><h2>General Knowledge</h2><ul><li>Indian polity and Constitution</li><li>Indian history, geography and culture</li><li>Telangana history, geography and festivals</li><li>General science and environment</li><li>Banking, economy and computer basics</li></ul></article></div><p class="beginner-syllabus-note">Difficulty increases from Stage 1 to Stage 10. Revise the subjects and practise before each test.</p><a class="btn btn-primary" href="./beginner.html">Go to Beginner stages →</a></section></div>`;
+    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Level Up</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · STUDY PLAN</p><h1>🗺️ Learning Roadmap</h1><p>Study these five subjects before attempting each 50-question stage.</p></div><section class="dashboard-card beginner-tests-card"><div class="beginner-syllabus-grid"><article><h2>English</h2><ul><li>Parts of speech and sentence structure</li><li>Articles, prepositions and pronouns</li><li>Tenses, subject-verb agreement and voice</li><li>Synonyms, antonyms and vocabulary</li><li>Spelling, comprehension and grammar</li></ul></article><article><h2>Reasoning</h2><ul><li>Number and letter series</li><li>Analogies and classification</li><li>Coding-decoding</li><li>Direction sense and basic logic</li><li>Calendar and patterns</li></ul></article><article><h2>Arithmetic</h2><ul><li>Basic operations and fractions</li><li>Decimals and percentages</li><li>Ratio and proportion</li><li>Averages and mensuration</li><li>Simple interest</li></ul></article><article><h2>Numerical Ability</h2><ul><li>Speed, distance and time</li><li>Profit, loss and discount</li><li>Unitary method and proportions</li><li>Work-rate basics and averages</li><li>Percentage change and calculations</li></ul></article><article><h2>General Knowledge</h2><ul><li>Indian polity and Constitution</li><li>Indian history, geography and culture</li><li>Telangana history, geography and festivals</li><li>General science and environment</li><li>Banking, economy and computer basics</li></ul></article></div><p class="beginner-syllabus-note">Difficulty increases from Stage 1 to Stage 10. Revise the subjects and practise before each test.</p><a class="btn btn-primary" href="./beginner.html">Go to Level Up →</a></section></div>`;
   } else if (document.body.classList.contains('beginner-test-page')) {
     const stage = Math.max(1, Math.min(10, Number(new URLSearchParams(window.location.search).get('stage')) || 1));
-    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Beginner stages</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · 50 QUESTIONS</p><h1 id="beginnerTestTitle">Beginner Stage ${stage}</h1><p>50 questions · 25 marks · 0.5 mark each · 25/25 required to pass.</p></div><div id="beginnerTestMount" class="dashboard-card beginner-test-mount"><p>Loading your assessment...</p></div></div>`;
+    dashboard.innerHTML = `<div class="container beginner-page-wrap"><a class="beginner-back-link" href="./beginner.html">← Back to Level Up</a><div class="dashboard-heading beginner-page-heading"><p class="dashboard-eyebrow">CRACKMODE · 50 QUESTIONS</p><h1 id="beginnerTestTitle">Level Up Challenge · Stage ${stage}</h1><p>50 questions · 25 marks · 0.5 mark each · 25/25 required to pass.</p></div><div id="beginnerTestMount" class="dashboard-card beginner-test-mount"><p>Loading your assessment...</p></div></div>`;
   }
   const siteHeader = document.querySelector('.site-header');
   const mainElement = document.querySelector('main');
@@ -1581,6 +1880,163 @@ if (loginForm) {
     }
   }
 
+  async function loadAdminAssessmentResults() {
+    const status = $('#adminAssessmentResultsStatus');
+    const body = $('#adminAssessmentResultsBody');
+    const summary = $('#adminAssessmentResultsSummary');
+    if (!status || !body || !currentSession?.user?.id) return;
+    status.textContent = 'Loading recorded assessment attempts...';
+    body.innerHTML = '<tr><td colspan="6">Loading...</td></tr>';
+    if (summary) summary.innerHTML = '';
+    try {
+      const { data: attempts, error } = await supabase.from('test_attempts')
+        .select('id,student_id,test_id,score,total_marks,score_percentage,passed,attempted_at')
+        .order('attempted_at', { ascending: false }).limit(200);
+      if (error) throw error;
+      const rows = attempts || [];
+      const testIds = [...new Set(rows.map(row => row.test_id).filter(Boolean))];
+      let titles = new Map();
+      if (testIds.length) {
+        const { data: tests, error: testsError } = await supabase.from('practice_tests')
+          .select('id,title').in('id', testIds);
+        if (testsError) throw testsError;
+        titles = new Map((tests || []).map(test => [test.id, test.title]));
+      }
+
+      // Reuse the existing admin-only user-list function to resolve attempt IDs
+      // to names and email addresses. Result rows remain usable if lookup fails.
+      let students = new Map();
+      let studentLookupAvailable = false;
+      try {
+        const { data: studentData, error: studentError } = await supabase.functions.invoke(ADMIN_FUNCTION, { body: {} });
+        if (studentError) throw studentError;
+        if (studentData?.success === true && Array.isArray(studentData.students)) {
+          studentLookupAvailable = true;
+          students = new Map(studentData.students.map(student => {
+            const id = student.id || student.user_id || student.uid || student.student_id;
+            return [String(id || ''), {
+              name: student.name || student.full_name || student.user_metadata?.full_name || '',
+              email: student.email || ''
+            }];
+          }).filter(([id]) => id));
+        }
+      } catch (lookupError) {
+        console.warn('Admin student names could not be resolved for assessment results:', lookupError);
+      }
+
+      const search = $('#adminAssessmentResultsSearch');
+      const passedCount = rows.filter(row => row.passed).length;
+      const averageScore = rows.length
+        ? rows.reduce((total, row) => total + Number(row.score_percentage || 0), 0) / rows.length
+        : 0;
+      const passRate = rows.length ? passedCount / rows.length * 100 : 0;
+      if (summary) {
+        summary.innerHTML = rows.length
+          ? '<div><strong>' + rows.length + '</strong><span>Attempts</span></div>' +
+            '<div><strong>' + passedCount + '</strong><span>Passed</span></div>' +
+            '<div><strong>' + passRate.toFixed(1) + '%</strong><span>Pass rate</span></div>' +
+            '<div><strong>' + averageScore.toFixed(1) + '%</strong><span>Average score</span></div>'
+          : '<p>No assessment attempts have been recorded yet.</p>';
+      }
+      const render = (query = '') => {
+        const q = String(query).trim().toLowerCase();
+        const filtered = rows.filter(row => {
+          const student = students.get(String(row.student_id || '')) || {};
+          return String(row.student_id || '').toLowerCase().includes(q) ||
+            String(student.name || '').toLowerCase().includes(q) ||
+            String(student.email || '').toLowerCase().includes(q) ||
+            String(titles.get(row.test_id) || '').toLowerCase().includes(q);
+        });
+        body.innerHTML = filtered.length ? filtered.map(row => {
+          const student = students.get(String(row.student_id || '')) || {};
+          return '<tr><td>' + escapeHTML(formatDate(row.attempted_at)) + '</td><td>' +
+            escapeHTML(titles.get(row.test_id) || 'Assessment') + '</td><td>' +
+            escapeHTML(student.name || student.email || (studentLookupAvailable ? 'Student account unavailable' : 'Name lookup unavailable')) +
+            '</td><td><code>' + escapeHTML(row.student_id || 'Unavailable') + '</code></td><td>' +
+            Number(row.score || 0) + ' / ' + Number(row.total_marks || 0) + ' (' +
+            Number(row.score_percentage || 0).toFixed(1) + '%)</td><td><strong class="' +
+            (row.passed ? 'admin-result-passed' : 'admin-result-failed') + '">' +
+            (row.passed ? 'Passed' : 'Not passed') + '</strong></td></tr>';
+        }).join('') : '<tr><td colspan="6">' +
+          (rows.length ? 'No attempts match this search.' : 'No assessment attempts have been recorded yet.') + '</td></tr>';
+        status.textContent = q
+          ? 'Showing ' + filtered.length + ' of ' + rows.length + ' recorded attempts.'
+          : 'Showing ' + rows.length + ' recent assessment attempts.' +
+            (studentLookupAvailable ? ' Student details lookup completed.' : ' Student names could not be resolved; IDs are shown instead.');
+
+        // Exam-wise aggregates use the same filtered, authorized attempt set.
+        const examPerformanceBody = $('#adminExamPerformanceBody');
+        if (examPerformanceBody) {
+          const byExam = new Map();
+          filtered.forEach(row => {
+            const examId = String(row.test_id || 'unknown');
+            const item = byExam.get(examId) || {
+              title: titles.get(row.test_id) || 'Assessment',
+              attempts: 0, passed: 0, scoreTotal: 0, best: 0, latest: null
+            };
+            const percentage = Number(row.score_percentage || 0);
+            item.attempts += 1;
+            item.passed += row.passed ? 1 : 0;
+            item.scoreTotal += percentage;
+            item.best = Math.max(item.best, percentage);
+            if (!item.latest || new Date(row.attempted_at) > new Date(item.latest)) item.latest = row.attempted_at;
+            byExam.set(examId, item);
+          });
+          const rankedExams = [...byExam.values()].sort((a, b) =>
+            b.attempts - a.attempts || a.title.localeCompare(b.title)
+          );
+          examPerformanceBody.innerHTML = rankedExams.length ? rankedExams.map(item => {
+            const passRate = item.passed / item.attempts * 100;
+            return '<tr><td>' + escapeHTML(item.title) + '</td><td>' + item.attempts +
+              '</td><td>' + item.passed + '</td><td>' + passRate.toFixed(1) +
+              '%</td><td>' + (item.scoreTotal / item.attempts).toFixed(1) +
+              '%</td><td>' + item.best.toFixed(1) + '%</td><td>' +
+              escapeHTML(formatDate(item.latest)) + '</td></tr>';
+          }).join('') : '<tr><td colspan="7">' +
+            (filtered.length ? 'No exam performance data is available.' : 'No exams match this search.') +
+            '</td></tr>';
+        }
+      };
+      render(search?.value || '');
+
+      // Build per-student aggregates from the same authorized attempt rows.
+      // No additional database columns or sample data are introduced.
+      const performanceBody = $('#adminStudentPerformanceBody');
+      if (performanceBody) {
+        const byStudent = new Map();
+        rows.forEach(row => {
+          const studentId = String(row.student_id || '');
+          if (!studentId) return;
+          const item = byStudent.get(studentId) || { attempts: 0, passed: 0, scoreTotal: 0, best: 0, latest: null };
+          const percentage = Number(row.score_percentage || 0);
+          item.attempts += 1;
+          item.passed += row.passed ? 1 : 0;
+          item.scoreTotal += percentage;
+          item.best = Math.max(item.best, percentage);
+          if (!item.latest || new Date(row.attempted_at) > new Date(item.latest)) item.latest = row.attempted_at;
+          byStudent.set(studentId, item);
+        });
+        const ranked = [...byStudent.entries()].sort((a, b) => b[1].attempts - a[1].attempts || b[1].scoreTotal / b[1].attempts - a[1].scoreTotal / a[1].attempts);
+        performanceBody.innerHTML = ranked.length ? ranked.map(([studentId, item]) => {
+          const student = students.get(studentId) || {};
+          return '<tr><td>' + escapeHTML(student.name || student.email || 'Student') +
+            '</td><td><code>' + escapeHTML(studentId) + '</code></td><td>' + item.attempts +
+            '</td><td>' + item.passed + '</td><td>' + (item.scoreTotal / item.attempts).toFixed(1) +
+            '%</td><td>' + item.best.toFixed(1) + '%</td><td>' + escapeHTML(formatDate(item.latest)) + '</td></tr>';
+        }).join('') : '<tr><td colspan="7">No student performance data is available yet.</td></tr>';
+      }
+
+      if (search && search.dataset.bound !== 'true') {
+        search.addEventListener('input', () => render(search.value));
+        search.dataset.bound = 'true';
+      }
+    } catch (error) {
+      console.error('Admin assessment results error:', error);
+      status.textContent = 'Assessment results could not be loaded. ' + (error.message || 'Check admin read permissions for test_attempts and practice_tests.');
+      body.innerHTML = '<tr><td colspan="6">Results are unavailable until the database grants this admin account read access.</td></tr>';
+    }
+  }
+
   async function loadAdminStudents(forceRefresh = false) {
     const adminDashboard = $('#adminDashboard');
     const status = $('#adminStudentStatus');
@@ -1623,24 +2079,38 @@ if (loginForm) {
       }
 
       const students = Array.isArray(data.students) ? data.students : [];
-
-      if (students.length === 0) {
-        body.innerHTML =
-          '<tr><td colspan="4">No student accounts found.</td></tr>';
-      } else {
-        body.innerHTML = students.map((student, index) => `
-          <tr>
-            <td>${index + 1}</td>
-            <td>${escapeHTML(student.name || 'Not provided')}</td>
-            <td>${escapeHTML(student.email || '')}</td>
-            <td>${escapeHTML(formatDate(student.registeredAt))}</td>
-          </tr>
-        `).join('');
+      const searchInput = $('#adminStudentSearch');
+      const renderStudents = (query = '') => {
+        const normalizedQuery = String(query).trim().toLowerCase();
+        const filtered = students.filter(student =>
+          String(student.name || '').toLowerCase().includes(normalizedQuery) ||
+          String(student.email || '').toLowerCase().includes(normalizedQuery)
+        );
+        if (!students.length) {
+          body.innerHTML = '<tr><td colspan="4">No student accounts found.</td></tr>';
+        } else if (!filtered.length) {
+          body.innerHTML = '<tr><td colspan="4">No students match this search.</td></tr>';
+        } else {
+          body.innerHTML = filtered.map((student, index) => `
+            <tr>
+              <td>${index + 1}</td>
+              <td>${escapeHTML(student.name || 'Not provided')}</td>
+              <td>${escapeHTML(student.email || '')}</td>
+              <td>${escapeHTML(formatDate(student.registeredAt))}</td>
+            </tr>
+          `).join('');
+        }
+        status.textContent = normalizedQuery
+          ? `Showing ${filtered.length} of ${students.length} registered students.`
+          : `Total registered students: ${students.length}`;
+      };
+      renderStudents(searchInput?.value || '');
+      if (searchInput && searchInput.dataset.bound !== 'true') {
+        searchInput.addEventListener('input', () => renderStudents(searchInput.value));
+        searchInput.dataset.bound = 'true';
       }
-
-      status.textContent = `Total registered students: ${students.length}`;
       adminLoadedUserId = user.id;
-      await Promise.all([loadAdminCourseEnquiries(), loadAdminExamRequests(), loadAdminContactEnquiries()]);
+      await Promise.all([loadAdminCourseEnquiries(), loadAdminExamRequests(), loadAdminContactEnquiries(), loadAdminAssessmentResults()]);
 
     } catch (error) {
       console.error('Admin student loading error:', error);
@@ -1691,7 +2161,56 @@ function showDashboard(session) {
   if (profileAge) profileAge.textContent = calculateStudentAge(dateOfBirth);
   const dobInput = $('#dashboardDobInput');
   if (dobInput) { dobInput.value = dateOfBirth; dobInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
-  const avatarUrl = user.user_metadata?.avatar_url || '';
+  const avatarUrl = user.user_metadata?.avatar_url || user.user_metadata?.picture || '';
+  const navAvatar = $('#navStudentAvatar');
+  const navAvatarFallback = $('#navStudentAvatarFallback');
+  const navLoginLabel = $('#mainNav .nav-login-label');
+  if (navAvatar) {
+    navAvatar.hidden = !avatarUrl;
+    if (avatarUrl) navAvatar.src = avatarUrl;
+    navAvatar.alt = name + ' profile photo';
+  }
+  if (navAvatarFallback) {
+    navAvatarFallback.hidden = Boolean(avatarUrl);
+    navAvatarFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+  }
+  if (navLoginLabel) navLoginLabel.textContent = 'My Dashboard';
+
+  const homeNavPhoto = $('#homeNavProfilePhoto');
+  const homeNavFallback = $('#homeNavProfileFallback');
+  const homeNavToggle = $('#menuToggle');
+  if (homeNavToggle) homeNavToggle.classList.add('has-student-profile');
+  if (homeNavPhoto) {
+    homeNavPhoto.hidden = !avatarUrl;
+    if (avatarUrl) homeNavPhoto.src = avatarUrl;
+    else homeNavPhoto.removeAttribute('src');
+    homeNavPhoto.alt = name + ' profile photo';
+  }
+  if (homeNavFallback) {
+    homeNavFallback.hidden = Boolean(avatarUrl);
+    homeNavFallback.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+  }
+  const homeMenuSymbol = homeNavToggle?.querySelector('.menu-toggle-symbol');
+  if (homeMenuSymbol) homeMenuSymbol.hidden = true;
+
+  const homeProfile = $('#homeStudentProfile');
+  const homeProfileName = $('#homeProfileName');
+  const homeProfileAvatar = $('#homeProfileAvatar');
+  const homeProfileInitial = $('#homeProfileInitial');
+  const homeProfileSubline = $('#homeProfileSubline');
+  if (homeProfile) homeProfile.hidden = false;
+  if (homeProfileName) homeProfileName.textContent = name;
+  if (homeProfileSubline) homeProfileSubline.textContent = email || 'Your preparation journey continues';
+  if (homeProfileAvatar) {
+    homeProfileAvatar.hidden = !avatarUrl;
+    if (avatarUrl) homeProfileAvatar.src = avatarUrl;
+    else homeProfileAvatar.removeAttribute('src');
+    homeProfileAvatar.alt = name + ' profile photo';
+  }
+  if (homeProfileInitial) {
+    homeProfileInitial.hidden = Boolean(avatarUrl);
+    homeProfileInitial.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+  }
   const avatarImage = $('#dashboardAvatarImage');
   const avatarFallback = $('#dashboardAvatarFallback');
   if (avatarImage) { avatarImage.src = avatarUrl; avatarImage.hidden = !avatarUrl; }
@@ -1715,11 +2234,19 @@ function showDashboard(session) {
   const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
-    loginButton.textContent = 'My Dashboard';
+    const label = loginButton.querySelector('.nav-login-label');
+    if (label) label.textContent = 'My Dashboard';
+    else loginButton.textContent = 'My Dashboard';
   }
 
   showElement($('#navLogout'));
   if (document.body.classList.contains('dashboard-page')) renderDailyStudyPlanner(user.id);
+  if (document.body.classList.contains('dashboard-page')) {
+    loadOfficialStudentJobs();
+    loadPersonalPerformance(session);
+    loadCompetitionZone(session, 'daily');
+    loadStudentAchievements(session);
+  }
   loadDashboardLevels(session);
   if (document.body.classList.contains("dashboard-page")) {
     loadDashboardLearningContent(session);
@@ -1855,12 +2382,44 @@ async function startDashboardAssessment(testId, session) {
   if (!test || !Array.isArray(test.questions) || !test.questions.length) { panel.innerHTML = '<p class="dashboard-empty">This assessment has no questions yet.</p>'; return; }
   const durationSeconds = Math.max(60, Number(test.duration_minutes || 20) * 60);
   const deadline = Date.now() + durationSeconds * 1000;
-  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}% · <strong id="dashboardAssessmentTimer" aria-live="off">${Math.floor(durationSeconds / 60)}:00</strong> remaining</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div><form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}"><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
+  const questionCount = test.questions.length;
+  panel.innerHTML = `<div class="dashboard-assessment-heading"><div><h3>${escapeHTML(test.title)}</h3><p>${escapeHTML(test.level)} level · Pass mark: ${Number(test.pass_percentage || 70)}% · <strong id="dashboardAssessmentTimer" aria-live="off">${Math.floor(durationSeconds / 60)}:00</strong> remaining</p></div><button type="button" class="dashboard-button dashboard-close-test">Close</button></div>
+    <section class="dashboard-exam-progress" aria-label="Assessment answer progress">
+      <div class="dashboard-exam-progress-top"><strong>Question navigator</strong><span id="dashboardAnsweredCount" aria-live="polite">0 of ${questionCount} answered</span></div>
+      <div class="dashboard-exam-progress-track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="${questionCount}" aria-valuenow="0"><span id="dashboardAnsweredBar"></span></div>
+      <div class="dashboard-exam-palette" aria-label="Jump to a question">${test.questions.map((q,index)=>`<button type="button" class="dashboard-exam-palette-item" data-question-index="${index}" aria-label="Go to question ${index+1}" aria-current="false">${index+1}</button>`).join('')}</div>
+      <p class="dashboard-exam-palette-help">Select a number to jump to that question. Answered questions are highlighted.</p>
+    </section>
+    <form id="dashboardAssessmentForm">${test.questions.map((q, index) => `<fieldset class="dashboard-question" id="dashboard-question-${index}"><legend>${index + 1}. ${escapeHTML(q.prompt)}</legend>${(q.options || []).map((option, n) => `<label class="dashboard-answer"><input type="radio" name="question_${escapeHTML(q.id)}" value="${n}"><span>${escapeHTML(option)}</span></label>`).join('')}</fieldset>`).join('')}<button class="dashboard-button dashboard-submit-test" type="submit">Submit assessment</button><p class="dashboard-assessment-status" role="status"></p></form>`;
   let timerId = null;
   let submitted = false;
   const stopTimer = () => { if (timerId !== null) { clearInterval(timerId); timerId = null; } };
   panel.querySelector('.dashboard-close-test')?.addEventListener('click', () => { stopTimer(); panel.hidden = true; panel.innerHTML = ''; });
   const form = panel.querySelector('#dashboardAssessmentForm');
+  const paletteButtons = [...panel.querySelectorAll('.dashboard-exam-palette-item')];
+  const updateAnswerProgress = () => {
+    const answered = test.questions.reduce((count, q) =>
+      count + (form.querySelector(`input[name="question_${CSS.escape(q.id)}"]:checked`) ? 1 : 0), 0);
+    const countNode = panel.querySelector('#dashboardAnsweredCount');
+    const bar = panel.querySelector('#dashboardAnsweredBar');
+    const track = panel.querySelector('.dashboard-exam-progress-track');
+    if (countNode) countNode.textContent = answered + ' of ' + questionCount + ' answered';
+    if (bar) bar.style.width = (answered / questionCount * 100) + '%';
+    if (track) track.setAttribute('aria-valuenow', String(answered));
+    paletteButtons.forEach((button, index) => {
+      const q = test.questions[index];
+      const selected = form.querySelector(`input[name="question_${CSS.escape(q.id)}"]:checked`);
+      button.classList.toggle('is-answered', Boolean(selected));
+      button.setAttribute('aria-current', 'false');
+    });
+  };
+  form.addEventListener('change', updateAnswerProgress);
+  paletteButtons.forEach(button => button.addEventListener('click', () => {
+    const target = panel.querySelector('#dashboard-question-' + Number(button.dataset.questionIndex));
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    paletteButtons.forEach(item => item.setAttribute('aria-current', String(item === button)));
+  }));
+  updateAnswerProgress();
   const submitAssessment = async (autoSubmitted = false) => {
     if (submitted) return;
     submitted = true;
@@ -1873,7 +2432,8 @@ async function startDashboardAssessment(testId, session) {
     const result = await supabase.rpc('submit_level_test', { p_test_id: test.id, p_answers: answers });
     if (result.error) { submitted = false; status.textContent = result.error.message || 'Could not submit this assessment.'; button.disabled = false; button.textContent = 'Try submitting again'; return; }
     const score = result.data || {};
-    panel.innerHTML = `<div class="dashboard-assessment-result"><h3>Assessment result</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><p>${score.passed ? 'Passed. The next level is now unlocked.' : `Not passed yet. You need at least ${Number(score.pass_percentage ?? 70)}% to unlock the next level.`}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
+    const answeredCount = answers.filter(answer => answer.selected_option !== null).length;
+    panel.innerHTML = `<div class="dashboard-assessment-result"><span class="dashboard-result-kicker">${escapeHTML(test.title || 'Assessment')}</span><h3>${score.passed ? 'Assessment passed' : 'Assessment completed'}</h3><p class="dashboard-result-score">${Number(score.score || 0)} / ${Number(score.total_marks || 0)} marks · ${Number(score.percentage || 0).toFixed(2)}%</p><div class="dashboard-result-details"><span><strong>${answeredCount}/${questionCount}</strong> answered</span><span><strong>${questionCount - answeredCount}</strong> unanswered</span><span><strong>${Number(score.pass_percentage ?? 70)}%</strong> pass mark</span></div><p>${score.passed ? 'Well done. The next level is now unlocked.' : `Keep practising. You need at least ${Number(score.pass_percentage ?? 70)}% to unlock the next level.`}</p><button type="button" class="dashboard-button dashboard-result-close">Back to my levels</button></div>`;
     panel.querySelector('.dashboard-result-close')?.addEventListener('click', () => { panel.hidden = true; panel.innerHTML = ''; });
     await loadDashboardLevels(session);
   };
@@ -1915,6 +2475,18 @@ async function loadDashboardLearningContent(session) {
     return result.value.data || [];
   });
   const enrollments = data[0], materials = data[1], tests = data[2], attempts = data[3], progress = data[4], classes = data[5], notifications = data[6];
+  let historicalTestTitles = new Map((tests || []).map(test => [test.id, test.title]));
+  if (attempts && attempts.length) {
+    const historicalIds = [...new Set(attempts.map(attempt => attempt.test_id).filter(Boolean))];
+    if (historicalIds.length) {
+      const historicalTests = await supabase.from('practice_tests').select('id,title').in('id', historicalIds);
+      if (historicalTests.error) {
+        console.warn('Historical examination titles could not be loaded:', historicalTests.error);
+      } else {
+        historicalTestTitles = new Map((historicalTests.data || []).map(test => [test.id, test.title]));
+      }
+    }
+  }
 
   if (enrollments) {
     const courseIds = [...new Set(enrollments.map(row => row.course_id).filter(Boolean))];
@@ -1953,13 +2525,65 @@ async function loadDashboardLearningContent(session) {
     );
   }
 
-  if (attempts) setHTML('dashboardLearningHistory', attempts.length ? attempts.map(attempt =>
-    '<article class="dashboard-list-item"><div><strong>' + (attempt.passed ? 'Passed assessment' : 'Assessment attempt') + '</strong><small>' + escapeHTML(attempt.attempted_at ? new Date(attempt.attempted_at).toLocaleString('en-IN') : '') + '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0) + '% (' + Number(attempt.score || 0) + '/' + Number(attempt.total_marks || 0) + ')</span></article>'
-  ).join('') : empty('Your assessment history will appear here after your first test.'));
+  if (attempts) {
+    const completedAttempts = attempts.length;
+    const passedAttempts = attempts.filter(attempt => attempt.passed).length;
+    const averageScore = completedAttempts
+      ? attempts.reduce((total, attempt) => total + Number(attempt.score_percentage || 0), 0) / completedAttempts
+      : 0;
+    const bestScore = completedAttempts
+      ? Math.max(...attempts.map(attempt => Number(attempt.score_percentage || 0)))
+      : 0;
+    const passRate = completedAttempts ? passedAttempts / completedAttempts * 100 : 0;
+    const summary = completedAttempts
+      ? '<div class="dashboard-history-summary">' +
+        '<div><strong>' + completedAttempts + '</strong><span>Recent attempts</span></div>' +
+        '<div><strong>' + passedAttempts + '</strong><span>Passed</span></div>' +
+        '<div><strong>' + passRate.toFixed(1) + '%</strong><span>Pass rate</span></div>' +
+        '<div><strong>' + averageScore.toFixed(1) + '%</strong><span>Average score</span></div>' +
+        '<div><strong>' + bestScore.toFixed(1) + '%</strong><span>Best score</span></div>' +
+        '</div>'
+      : '';
+    const trend = completedAttempts
+      ? '<section class="dashboard-score-trend" aria-label="Recent assessment score trend">' +
+        '<div class="dashboard-score-trend-heading"><strong>Recent score trend</strong><span>Last ' + completedAttempts + ' attempts</span></div>' +
+        '<div class="dashboard-score-bars" role="list">' +
+        attempts.slice().reverse().map((attempt, index) => {
+          const score = Math.max(0, Math.min(100, Number(attempt.score_percentage || 0)));
+          const dateLabel = attempt.attempted_at
+            ? new Date(attempt.attempted_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+            : 'Date unavailable';
+          const title = historicalTestTitles.get(attempt.test_id) || 'Practice assessment';
+          return '<div class="dashboard-score-bar-item" role="listitem" aria-label="' +
+            escapeHTML(title + ': ' + score.toFixed(1) + ' percent on ' + dateLabel) + '">' +
+            '<strong>' + score.toFixed(0) + '%</strong><span class="dashboard-score-bar-track"><i style="height:' +
+            score + '%"></i></span><small>' + escapeHTML(dateLabel) + '</small></div>';
+        }).join('') + '</div></section>'
+      : '';
+    const rows = completedAttempts ? attempts.map(attempt =>
+      '<article class="dashboard-list-item dashboard-history-item"><div><strong>' +
+      escapeHTML(historicalTestTitles.get(attempt.test_id) || 'Practice assessment') +
+      '</strong><small>' + (attempt.passed ? 'Passed' : 'Not passed') + ' · ' +
+      escapeHTML(attempt.attempted_at ? new Date(attempt.attempted_at).toLocaleString('en-IN') : 'Date unavailable') +
+      '</small></div><span class="dashboard-meta">' + Number(attempt.score_percentage || 0).toFixed(1) +
+      '% <small>(' + Number(attempt.score || 0) + '/' + Number(attempt.total_marks || 0) + ')</small></span></article>'
+    ).join('') : empty('Your assessment history will appear here after your first test.');
+    setHTML('dashboardLearningHistory', summary + trend + rows);
+  }
 
   if (progress) {
     const completed = progress.filter(item => item.completed).length;
-    setHTML('dashboardLearningProgress', '<div class="dashboard-progress-summary"><strong>' + completed + '</strong><span>completed lesson' + (completed === 1 ? '' : 's') + ' recorded</span></div>' + empty(progress.length ? (progress.length - completed) + ' lesson(s) in progress or not completed.' : 'Your lesson progress will appear after you start an enrolled course.'));
+    const remaining = progress.length - completed;
+    const completionRate = progress.length ? Math.round(completed / progress.length * 100) : 0;
+    const progressVisual = progress.length
+      ? '<div class="dashboard-lesson-progress"><div class="dashboard-lesson-progress-top"><strong>' +
+        completionRate + '%</strong><span>Completion across latest ' + progress.length + ' lesson records</span></div>' +
+        '<div class="dashboard-lesson-progress-track" role="progressbar" aria-label="Recent lesson completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+        completionRate + '"><span style="width:' + completionRate + '%"></span></div>' +
+        '<div class="dashboard-lesson-progress-legend"><span>' + completed + ' completed</span><span>' +
+        remaining + ' in progress / not completed</span></div></div>'
+      : empty('Your lesson progress will appear after you start an enrolled course.');
+    setHTML('dashboardLearningProgress', '<div class="dashboard-progress-summary"><strong>' + completed + '</strong><span>completed lesson' + (completed === 1 ? '' : 's') + ' in latest records</span></div>' + progressVisual);
     setHTML('dashboardRecentActivity', progress.length ? progress.slice(0, 6).map(item =>
       '<article class="dashboard-list-item"><div><strong>' + (item.completed ? 'Lesson completed' : 'Lesson opened') + '</strong><small>' + escapeHTML(item.last_viewed_at ? new Date(item.last_viewed_at).toLocaleString('en-IN') : '') + '</small></div></article>'
     ).join('') : empty('No lesson activity yet.'));
@@ -2047,6 +2671,106 @@ function renderDailyStudyPlanner(userId) {
   render();
 }
 
+
+/* Student performance, competition and AI tools. All student records are scoped by RLS. */
+async function loadOfficialStudentJobs() {
+  const root = $('#studentOfficialJobs'); if (!root) return;
+  try {
+    const { data, error } = await supabase.from('crackmode_jobs')
+      .select('title,organization,notification_url,application_url,last_date,status')
+      .eq('status','published').order('last_date',{ascending:true}).limit(30);
+    if (error) throw error;
+    const rows = (data || []).filter(row => row.notification_url || row.application_url);
+    root.innerHTML = rows.length ? rows.map(row => {
+      const notice = row.notification_url ? '<a class="dashboard-content-link" href="'+safeURL(row.notification_url)+'" target="_blank" rel="noopener noreferrer">Official notification / PDF ↗</a>' : '<span class="dashboard-meta">Notification link not added</span>';
+      const apply = row.application_url ? '<a class="dashboard-content-link" href="'+safeURL(row.application_url)+'" target="_blank" rel="noopener noreferrer">Apply on official website ↗</a>' : '';
+      return '<article class="dashboard-list-item"><strong>'+escapeHTML(row.title)+'</strong><small>'+escapeHTML(row.organization || 'Recruitment')+(row.last_date?' · Last date: '+escapeHTML(row.last_date):'')+'</small><div class="cm-official-actions">'+notice+apply+'</div></article>';
+    }).join('') : '<p class="dashboard-empty">No published official links are available yet.</p>';
+  } catch(error) { console.warn('Official job links unavailable:',error); root.innerHTML='<p class="dashboard-empty">Official links could not be loaded. Please check again later.</p>'; }
+}
+
+async function loadPersonalPerformance(session) {
+  const root=$('#personalPerformanceSummary'); if(!root||!session?.user?.id)return;
+  const userId=session.user.id;
+  const dateInput=$('#studySessionForm [name="study_date"]');
+  if(dateInput&&!dateInput.value)dateInput.value=new Date().toLocaleDateString('en-CA');
+  try {
+    const [studyResult,attemptResult,testResult]=await Promise.all([
+      supabase.from('student_study_sessions').select('subject,study_date,duration_minutes').eq('student_id',userId).order('study_date',{ascending:false}).limit(500),
+      supabase.from('test_attempts').select('test_id,score_percentage,attempted_at').eq('student_id',userId).order('attempted_at',{ascending:false}).limit(500),
+      supabase.from('practice_tests').select('id,title,subject')
+    ]);
+    if(studyResult.error)throw studyResult.error;
+    if(attemptResult.error)throw attemptResult.error;
+    const tests=new Map((testResult.data||[]).map(test=>[test.id,test]));
+    const studies=studyResult.data||[], attempts=attemptResult.data||[];
+    const today=new Date().toLocaleDateString('en-CA'), weekStart=new Date(), monthStart=new Date();weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);monthStart.setDate(1);monthStart.setHours(0,0,0,0);
+    const todayMinutes=studies.filter(row=>row.study_date===today).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
+    const weekMinutes=studies.filter(row=>new Date(row.study_date+'T00:00:00')>=weekStart).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
+    const monthMinutes=studies.filter(row=>new Date(row.study_date+'T00:00:00')>=monthStart).reduce((sum,row)=>sum+Number(row.duration_minutes||0),0);
+    const bySubject=new Map();
+    attempts.forEach(row=>{const subject=tests.get(row.test_id)?.subject||'Uncategorised';const item=bySubject.get(subject)||{total:0,count:0,best:0};item.total+=Number(row.score_percentage||0);item.count++;item.best=Math.max(item.best,Number(row.score_percentage||0));bySubject.set(subject,item);});
+    const subjects=[...bySubject.entries()].map(([subject,item])=>({subject,average:item.total/item.count,count:item.count})).sort((a,b)=>a.average-b.average);
+    root.innerHTML='<div class="cm-performance-stat"><strong>'+Math.floor(todayMinutes/60)+'h '+todayMinutes%60+'m</strong><span>Studied today</span></div><div class="cm-performance-stat"><strong>'+Math.floor(weekMinutes/60)+'h '+weekMinutes%60+'m</strong><span>Last 7 days</span></div><div class="cm-performance-stat"><strong>'+Math.floor(monthMinutes/60)+'h '+monthMinutes%60+'m</strong><span>This month</span></div><div class="cm-performance-stat"><strong>'+attempts.length+'</strong><span>Test attempts</span></div><div class="cm-performance-stat"><strong>'+(attempts.length?(attempts.reduce((sum,row)=>sum+Number(row.score_percentage||0),0)/attempts.length).toFixed(1)+'%':'--')+'</strong><span>Average score</span></div><div class="cm-subject-performance"><h3>Subject-wise performance</h3>'+(subjects.length?subjects.map(item=>'<div class="cm-subject-row"><span>'+escapeHTML(item.subject)+'</span><strong>'+item.average.toFixed(1)+'%</strong><div class="study-planner-track"><span style="width:'+Math.max(0,Math.min(100,item.average))+'%"></span></div>'+(item.average<50?'<small class="cm-weak-topic">Needs revision</small>':'')+'</div>').join(''):'<p class="dashboard-empty">Subject analysis will appear after tests are tagged with a subject.</p>')+'</div><p class="dashboard-meta">Weekly and monthly totals are calculated from your saved study sessions. Subject scores use completed practice tests.</p>';
+  } catch(error){console.warn('Performance tracker unavailable:',error);root.innerHTML='<p class="dashboard-empty">Performance data is not ready. Apply the CrackMode performance SQL setup, then refresh.</p>';}
+}
+document.addEventListener('submit',async event=>{
+  if(event.target?.id!=='studySessionForm')return;
+  event.preventDefault();const form=event.target,status=$('#studySessionStatus'),data=new FormData(form);
+  if(!currentSession?.user?.id){if(status)status.textContent='Please sign in again.';return;}
+  const hours=Number(data.get('hours')),minutes=Number(data.get('minutes')),duration=hours*60+minutes;
+  if(duration<1||duration>960){if(status)status.textContent='Enter study time between 1 minute and 16 hours.';return;}
+  const button=form.querySelector('button[type="submit"]');if(button)button.disabled=true;
+  try{const {error}=await supabase.from('student_study_sessions').insert({student_id:currentSession.user.id,subject:String(data.get('subject')).trim(),study_date:data.get('study_date'),duration_minutes:duration});if(error)throw error;status.textContent='Study time saved.';form.reset();const dateInput=form.querySelector('[name="study_date"]');if(dateInput)dateInput.value=new Date().toLocaleDateString('en-CA');await loadPersonalPerformance(currentSession);}
+  catch(error){console.error('Study session save failed:',error);status.textContent=error.message||'Could not save study time. Apply the SQL setup first.';}
+  finally{if(button)button.disabled=false;}
+});
+
+async function loadCompetitionZone(session,period='daily') {
+ const root=$('#competitionLeaderboard');if(!root||!session?.user?.id)return;
+ root.innerHTML='<p class="dashboard-empty">Loading leaderboard...</p>';
+ try{
+  const {data,error}=await supabase.rpc('get_crackmode_leaderboard',{p_period:period});
+  if(error)throw error;
+  const rows=data||[];
+  root.innerHTML=rows.length?'<ol class="cm-leaderboard">'+rows.map(row=>'<li><span>#'+Number(row.rank)+'</span><strong>'+escapeHTML(row.display_name||'Student')+'</strong><small>'+escapeHTML(row.state||'')+' · '+Number(row.attempts||0)+' tests</small><b>'+Number(row.average_score||0).toFixed(1)+'%</b></li>').join('')+'</ol>':'<p class="dashboard-empty">No opted-in quiz scores have been recorded for this period yet.</p>';
+ }catch(error){console.warn('Competition leaderboard unavailable:',error);root.innerHTML='<p class="dashboard-empty">Leaderboard setup is incomplete. Apply supabase/add_student_features.sql and refresh.</p>';}
+}
+document.addEventListener('submit',async event=>{
+ if(event.target?.id!=='competitionProfileForm')return;
+ event.preventDefault();const form=event.target,data=new FormData(form),status=$('#competitionProfileStatus');
+ if(!currentSession?.user?.id)return;
+ try{
+  const {error}=await supabase.from('student_competition_profiles').upsert({student_id:currentSession.user.id,display_name:String(data.get('display_name')).trim(),state:String(data.get('state')),allow_public:data.get('allow_public')==='on'},{onConflict:'student_id'});
+  if(error)throw error;
+  if(status)status.textContent='Competition profile saved. Your public name and state are shown only if you opted in.';
+  await loadCompetitionZone(currentSession,'daily');
+ }catch(error){console.error('Competition profile save failed:',error);if(status)status.textContent=error.message||'Could not save competition profile. Apply the competition SQL setup first.';}
+});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#competitionZone [data-leaderboard-period]');if(!button)return;
+ document.querySelectorAll('#competitionZone [data-leaderboard-period]').forEach(item=>item.classList.toggle('is-active',item===button));
+ loadCompetitionZone(currentSession,button.dataset.leaderboardPeriod);
+});
+async function loadStudentAchievements(session){
+ const root=$('#studentAchievementBadges');if(!root||!session?.user?.id)return;
+ try{const {count,error}=await supabase.from('test_attempts').select('id',{count:'exact',head:true}).eq('student_id',session.user.id);if(error)throw error;
+ const badges=[{label:'First Attempt',earned:(count||0)>=1,icon:'🎯'},{label:'10 Tests',earned:(count||0)>=10,icon:'📘'},{label:'25 Tests',earned:(count||0)>=25,icon:'🏆'}];
+ root.innerHTML=badges.map(badge=>'<span class="cm-achievement '+(badge.earned?'is-earned':'')+'">'+badge.icon+' '+badge.label+(badge.earned?' · Earned':' · Locked')+'</span>').join('');
+ }catch(error){root.innerHTML='<p class="dashboard-empty">Achievement badges will appear after performance setup.</p>';}
+}
+document.addEventListener('submit',async event=>{
+ if(event.target?.id!=='aiStudyAssistantForm')return;
+ event.preventDefault();const input=$('#aiStudyQuestion'),reply=$('#aiStudyAssistantReply'),button=event.target.querySelector('button[type="submit"]'),question=String(input?.value||'').trim();
+ if(!currentSession?.user||!question)return;if(button){button.disabled=true;button.textContent='Thinking...';}reply.textContent='Preparing an explanation...';
+ try{const {data,error}=await supabase.functions.invoke('crackmode-study-assistant',{body:{question}});if(error)throw error;const answer=data?.answer||data?.message;if(!answer)throw new Error('The assistant did not return an answer.');reply.textContent=answer;}
+ catch(error){console.error('AI assistant error:',error);reply.textContent='AI assistant setup is not complete yet. The secure Supabase AI function and its API key must be deployed before answers can be generated.';}
+ finally{if(button){button.disabled=false;button.textContent='Ask AI assistant';}}
+});
+document.addEventListener('click',event=>{
+ const button=event.target.closest('#aiStudyAssistant [data-ai-prompt]');if(!button)return;const input=$('#aiStudyQuestion');if(input){input.value=button.dataset.aiPrompt;input.focus();}
+});
+
 /* Open the private student dashboard only after the student clicks My Dashboard. */
 function openStudentDashboard(session) {
   if (!session || !session.user || !dashboard) {
@@ -2094,6 +2818,8 @@ $('#dashboardAvatarForm')?.addEventListener('submit', async event => {
     currentSession={...currentSession,user:data.user};
     const img=$('#dashboardAvatarImage');if(img){img.src=urlData.publicUrl;img.hidden=false;}
     const fallback=$('#dashboardAvatarFallback');if(fallback)fallback.hidden=true;
+    const navAvatar=$('#navStudentAvatar');if(navAvatar){navAvatar.src=urlData.publicUrl;navAvatar.hidden=false;navAvatar.alt=(currentSession.user.user_metadata?.full_name||currentSession.user.user_metadata?.name||'Student')+' profile photo';}
+    const navFallback=$('#navStudentAvatarFallback');if(navFallback)navFallback.hidden=true;
     if(status)status.textContent='Profile photo updated successfully.';if(input)input.value='';
   }catch(error){console.error('Avatar upload error:',error);if(status)status.textContent=error.message||'Photo upload failed. Check storage setup.';}
   finally{if(button){button.disabled=false;button.textContent='Save photo';}}
@@ -2164,10 +2890,16 @@ function hideDashboard() {
   const loginButton = $('#mainNav button.nav-login');
 
   if (loginButton) {
-    loginButton.textContent = 'Student Login';
+    const label = loginButton.querySelector('.nav-login-label');
+    if (label) label.textContent = 'Student Login';
+    else loginButton.textContent = 'Student Login';
     loginButton.setAttribute('data-open-modal', 'loginModal');
     loginButton.onclick = null;
   }
+  const navAvatar = $('#navStudentAvatar');
+  if (navAvatar) { navAvatar.hidden = true; navAvatar.removeAttribute('src'); }
+  const navFallback = $('#navStudentAvatarFallback');
+  if (navFallback) navFallback.hidden = true;
 
   hideElement($('#navLogout'));
 }
@@ -2221,6 +2953,10 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     loadAdminStudents(true);
   });
 
+  $('#refreshAdminAssessmentResults')?.addEventListener('click', () => {
+    loadAdminAssessmentResults();
+  });
+
   $('#refreshCourseEnquiries')?.addEventListener('click', () => {
     loadAdminCourseEnquiries();
   });
@@ -2249,7 +2985,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
       const authNavButton = document.querySelector('#mainNav button.nav-login');
       if (authNavButton) {
-        authNavButton.textContent = session?.user ? 'My Dashboard' : 'Student Login';
+        const label = authNavButton.querySelector('.nav-login-label');
+        if (label) label.textContent = session?.user ? 'My Dashboard' : 'Student Login';
+        else authNavButton.textContent = session?.user ? 'My Dashboard' : 'Student Login';
       }
 
       if (session) {
@@ -2520,7 +3258,7 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
       if (summary) summary.textContent = data?.completed ? 'All 10 stages completed. Excellent work!' : 'Current stage: ' + current + ' of 10 · Perfect score required: 25/25';
       list.innerHTML = Array.from({length:10}, (_,i) => { const stage=i+1, done=passed.includes(stage), active=!data?.completed && stage===current, locked=!done&&!active; return '<article class="beginner-stage-card '+(done?'is-passed':active?'is-current':'is-locked')+'"><span class="beginner-stage-icon">'+(done?'🏆':locked?'🔒':'🌱')+'</span><div><small>BEGINNER STAGE '+String(stage).padStart(2,'0')+'</small><h3>Stage '+stage+'</h3><p>'+(done?'Passed':active?'Available now':'Locked until previous stage is passed')+'</p></div>'+(active?'<button class="btn btn-primary beginner-stage-open" data-stage="'+stage+'">Start test →</button>':'')+'</article>'; }).join('');
       list.querySelectorAll('.beginner-stage-open').forEach(button => button.addEventListener('click', () => { window.location.href='./beginner-test.html?stage='+button.dataset.stage; }));
-      if (data?.completed) list.insertAdjacentHTML('beforeend','<p class="beginner-complete-note">🎉 You completed all 10 Beginner stages with perfect scores.</p>');
+      if (data?.completed) list.insertAdjacentHTML('beforeend','<p class="beginner-complete-note">🎉 You completed all 10 Level Up stages with perfect scores.</p>');
     } catch (error) { console.error('Beginner progress error:',error); list.innerHTML='<p class="dashboard-empty">Could not load Beginner progress. Apply supabase/beginner_10_stage_system.sql in Supabase, then refresh. '+escapeHTML(error.message||'')+'</p>'; }
   }
 
@@ -2528,12 +3266,72 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
     const mount=$('#beginnerTestMount'), stage=Math.max(1,Math.min(10,Number(new URLSearchParams(window.location.search).get('stage'))||1)); if(!mount)return;
     mount.innerHTML='<p>Loading 50 questions...</p>';
     const {data,error}=await supabase.rpc('get_beginner_stage',{p_stage:stage});
-    if(error){mount.innerHTML='<p class="dashboard-empty">'+escapeHTML(error.message||'Could not open this stage.')+'</p><a class="btn btn-primary" href="./beginner.html">Return to Beginner stages</a>';return;}
+    if(error){mount.innerHTML='<p class="dashboard-empty">'+escapeHTML(error.message||'Could not open this stage.')+'</p><a class="btn btn-primary" href="./beginner.html">Return to Level Up</a>';return;}
     if(!data?.session_id||!Array.isArray(data.questions)||data.questions.length!==50){mount.innerHTML='<p class="dashboard-empty">This stage is not ready. It must contain 50 questions.</p>';return;}
     const subjects=['English','Reasoning','Arithmetic','Numerical Ability','General Knowledge'];
-    mount.innerHTML='<div class="beginner-test-summary"><strong>Stage '+stage+'</strong><span>50 questions</span><span>25 total marks</span><span>Pass: 25/25</span></div><form id="beginnerStageForm">'+subjects.map(subject=>'<section class="beginner-subject-section"><h2>'+escapeHTML(subject)+' <small>10 questions</small></h2>'+data.questions.filter(q=>q.subject===subject).map(q=>'<fieldset class="dashboard-question"><legend>'+q.position+'. '+escapeHTML(q.prompt)+'</legend>'+q.options.map((option,index)=>'<label class="dashboard-answer"><input type="radio" name="question_'+q.id+'" value="'+index+'" required><span>'+escapeHTML(option)+'</span></label>').join('')+'</fieldset>').join('')+'</section>').join('')+'<button class="btn btn-primary beginner-submit" type="submit">Submit Stage '+stage+'</button><p class="beginner-submit-status" role="status"></p></form>';
+    mount.innerHTML='<div class="beginner-test-summary"><strong>Stage '+stage+'</strong><span>50 questions</span><span>25 total marks</span><span>Pass: 25/25</span></div><section class="beginner-exam-progress" aria-label="Assessment progress"><div class="beginner-exam-progress-top"><strong>Answer progress</strong><span id="beginnerAnsweredCount" aria-live="polite">0 of 50 answered</span></div><div class="beginner-exam-progress-track"><span id="beginnerAnsweredBar"></span></div><div class="beginner-question-palette" aria-label="Jump to a question">'+Array.from({length:50},(_,i)=>'<button type="button" class="beginner-palette-item" data-question-number="'+(i+1)+'" aria-label="Go to question '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div><p class="beginner-palette-help">Select a number to jump to that question. Answered questions are highlighted.</p></section><form id="beginnerStageForm">'+subjects.map(subject=>'<section class="beginner-subject-section"><h2>'+escapeHTML(subject)+' <small>10 questions</small></h2>'+data.questions.filter(q=>q.subject===subject).map(q=>'<fieldset class="dashboard-question" id="beginner-question-'+escapeHTML(q.id)+'"><legend>'+q.position+'. '+escapeHTML(q.prompt)+'</legend>'+q.options.map((option,index)=>'<label class="dashboard-answer"><input type="radio" name="question_'+q.id+'" value="'+index+'" required><span>'+escapeHTML(option)+'</span></label>').join('')+'</fieldset>').join('')+'</section>').join('')+'<button class="btn btn-primary beginner-submit" type="submit">Submit Stage '+stage+'</button><p class="beginner-submit-status" role="status"></p></form>';
     const form=$('#beginnerStageForm',mount);
-    form?.addEventListener('submit',async event=>{event.preventDefault();const button=form.querySelector('.beginner-submit'),status=form.querySelector('.beginner-submit-status');const answers=data.questions.map(q=>{const selected=form.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked');return {question_id:q.id,selected_option:selected?Number(selected.value):null};});if(answers.some(a=>a.selected_option===null)){status.textContent='Please answer all 50 questions before submitting.';return;}button.disabled=true;button.textContent='Checking your answers...';status.textContent='Your score is being checked securely.';const result=await supabase.rpc('submit_beginner_stage',{p_session_id:data.session_id,p_answers:answers});if(result.error){status.textContent=result.error.message||'Submission failed.';button.disabled=false;button.textContent='Try submitting again';return;}const score=result.data;mount.innerHTML='<div class="beginner-result"><p class="dashboard-eyebrow">STAGE '+stage+' RESULT</p><h2>'+(score.passed?'🏆 Perfect score!':'Keep practising')+'</h2><p class="beginner-result-score">'+Number(score.score).toFixed(1)+' / 25 marks</p><p>'+score.correct_count+' correct out of 50 · '+(score.passed?'Passed':'Not passed')+'</p><p>'+(score.passed?(score.completed?'You have completed all 10 Beginner stages!':'Stage '+score.next_stage+' is now unlocked.'):'You did not score 25/25. Your Beginner journey has been reset to Stage 1.')+'</p><a class="btn btn-primary" href="./beginner.html">'+(score.passed?'Continue to stages':'Return to Stage 1')+'</a></div>';});
+    const answeredCount=$('#beginnerAnsweredCount',mount),answeredBar=$('#beginnerAnsweredBar',mount);
+    const paletteButtons=$('.beginner-palette-item',mount);
+    const updateExamProgress=()=>{
+      const answered=data.questions.filter(q=>form?.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked')).length;
+      if(answeredCount)answeredCount.textContent=answered+' of 50 answered';
+      if(answeredBar)answeredBar.style.width=(answered/50*100)+'%';
+      paletteButtons.forEach(button=>{
+        const question=data.questions.find(q=>Number(q.position)===Number(button.dataset.questionNumber));
+        const selected=question&&form?.querySelector('input[name="question_'+CSS.escape(question.id)+'"]:checked');
+        button.classList.toggle('is-answered',Boolean(selected));
+        button.setAttribute('aria-pressed',selected?'true':'false');
+      });
+    };
+    form?.addEventListener('change',updateExamProgress);
+    paletteButtons.forEach(button=>button.addEventListener('click',()=>{
+      const question=data.questions.find(q=>Number(q.position)===Number(button.dataset.questionNumber));
+      const target=question&&$('#beginner-question-'+CSS.escape(String(question.id)),mount);
+      target?.scrollIntoView({behavior:'smooth',block:'center'});
+    }));
+    updateExamProgress();
+    form?.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const button=form.querySelector('.beginner-submit');
+      const status=form.querySelector('.beginner-submit-status');
+      const answers=data.questions.map(q=>{
+        const selected=form.querySelector('input[name="question_'+CSS.escape(q.id)+'"]:checked');
+        return {question_id:q.id,selected_option:selected?Number(selected.value):null};
+      });
+      const unanswered=answers.filter(answer=>answer.selected_option===null);
+      if(unanswered.length){
+        status.textContent=unanswered.length+' question'+(unanswered.length===1?' is':'s are')+' still unanswered. Please complete every question before submitting.';
+        const firstMissing=data.questions.find(q=>answers.find(answer=>answer.question_id===q.id)?.selected_option===null);
+        const firstMissingField=firstMissing&&$('#beginner-question-'+CSS.escape(String(firstMissing.id)),mount);
+        firstMissingField?.scrollIntoView({behavior:'smooth',block:'center'});
+        firstMissingField?.querySelector('input')?.focus({preventScroll:true});
+        return;
+      }
+      if(!window.confirm('Submit Stage '+stage+' now? You have answered all 50 questions. Your answers will be checked securely.'))return;
+      button.disabled=true;
+      button.textContent='Checking your answers...';
+      status.textContent='Your score is being checked securely. Please keep this page open.';
+      try{
+        const result=await supabase.rpc('submit_beginner_stage',{p_session_id:data.session_id,p_answers:answers});
+        if(result.error)throw result.error;
+        const score=result.data;
+        if(!score||typeof score!=='object'||!Number.isFinite(Number(score.score))||!Number.isFinite(Number(score.correct_count))){
+          throw new Error('The server returned an invalid result. Please contact support before retrying.');
+        }
+        const passed=Boolean(score.passed);
+        const resultTitle=passed?'🏆 Perfect score!':'Keep practising';
+        const resultMessage=passed
+          ?(score.completed?'You have completed all 10 Level Up stages!':'Stage '+Number(score.next_stage)+' is now unlocked.')
+          :'You did not score 25/25. Your Beginner journey has been reset to Stage 1.';
+        mount.innerHTML='<div class="beginner-result"><p class="dashboard-eyebrow">STAGE '+stage+' RESULT</p><h2>'+resultTitle+'</h2><p class="beginner-result-score">'+Number(score.score).toFixed(1)+' / 25 marks</p><p>'+Number(score.correct_count)+' correct out of 50 · '+(passed?'Passed':'Not passed')+'</p><p>'+escapeHTML(resultMessage)+'</p><a class="btn btn-primary" href="./beginner.html">'+(passed?'Continue to stages':'Return to Stage 1')+'</a></div>';
+      }catch(error){
+        console.error('Beginner stage submission failed:',error);
+        status.textContent=error?.message||'Submission failed. Check your connection and try again.';
+        button.disabled=false;
+        button.textContent='Try submitting again';
+      }
+    });
   }
 
 
@@ -2791,7 +3589,9 @@ $('#dashboardLogout')?.addEventListener('click', logoutUser);
 
   const authNavButton = document.querySelector('#mainNav button.nav-login');
   if (authNavButton) {
-    authNavButton.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
+    const label = authNavButton.querySelector('.nav-login-label');
+    if (label) label.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
+    else authNavButton.textContent = currentSession?.user ? 'My Dashboard' : 'Student Login';
   }
 
   if (currentSession?.user) {
