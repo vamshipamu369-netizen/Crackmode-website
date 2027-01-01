@@ -171,6 +171,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const loginForm = $('#loginForm');
   const registerForm = $('#registerForm');
+  const registrationDobInput = registerForm?.querySelector('[name="date_of_birth"]');
+  if (registrationDobInput) registrationDobInput.max = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const resetPasswordForm = $('#resetPasswordForm');
 
   const loginSubmit = $('#loginSubmit');
