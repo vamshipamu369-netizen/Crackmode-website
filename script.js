@@ -1635,8 +1635,6 @@ if (loginForm) {
         <a href="#dashboardNotifications"><span>🔔</span><strong>Notifications</strong><small>Important updates</small></a>
         <a href="#dashboardRecentActivity"><span>▤</span><strong>Recent Activity</strong><small>Your latest actions</small></a>
         <a href="#officialNotificationLinks"><span>🔗</span><strong>Official Links</strong><small>Notices and applications</small></a>
-        <a href="#personalPerformanceTracker"><span>📊</span><strong>Performance</strong><small>Study time and scores</small></a>
-        <a href="#competitionZone"><span>🏆</span><strong>Competition</strong><small>Leaderboards and badges</small></a>
         <a href="#aiStudyAssistant"><span>🤖</span><strong>AI Assistant</strong><small>Ask and practise</small></a>
         <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
         <a href="./beginner.html"><span>🌱</span><strong>Level Up</strong><small>10 skill stages</small></a>
@@ -1658,8 +1656,6 @@ if (loginForm) {
           <a class="student-home-shortcut" href="#dashboardNotifications"><span>📩</span><strong>My Notifications</strong><small>Student updates</small><b>Open page ↗</b></a>
           <button type="button" class="student-home-shortcut" data-open-crackbuddy><span>🤖</span><strong>CrackBuddy AI</strong><small>Open your study assistant</small><b>Open assistant ↗</b></button>
         </div>
-        <div class="student-home-feature-heading"><div><p class="dashboard-eyebrow">YOUR LIVE LEARNING OVERVIEW</p><h2>Competition &amp; Performance</h2></div><span>Updates from your learning activity</span></div>
-        <div class="student-home-feature-grid" id="studentHomeFeatureGrid"></div>
       </section>
 
       <div class="dashboard-card dashboard-account" id="dashboardHome">
@@ -1957,32 +1953,30 @@ if (loginForm) {
   // are separate focused views. Competition and Performance remain visible on Home.
   const dashboardAccount = dashboard.querySelector('.dashboard-account');
   const studentHome = dashboard.querySelector('#studentHomeView');
-  const homeFeatureGrid = dashboard.querySelector('#studentHomeFeatureGrid');
+  const publicHomeFeatureGrid = document.querySelector('#publicHomeFeatureGrid');
+  const publicHomeFeatureSection = document.querySelector('#publicHomeFeatureSection');
   const dashboardSectionGrid = dashboard.querySelector('.dashboard-section-grid');
   const dashboardSectionLinks = [...dashboard.querySelectorAll('.dashboard-shortcuts a[href^="#"]')];
   const performanceCard = dashboard.querySelector('#personalPerformanceTracker');
   const competitionCard = dashboard.querySelector('#competitionZone');
-  // Keep the two overview cards in the Home section and control their
-  // visibility explicitly so dashboard feature-view styles cannot hide them.
-  if (homeFeatureGrid) {
-    [performanceCard, competitionCard].forEach(item => {
+  // These two live learning sections belong to the main website Home page,
+  // not the private Student Dashboard. Move the original nodes so their
+  // existing forms, IDs, delegated events and Supabase-backed updates survive.
+  if (publicHomeFeatureGrid) {
+    [competitionCard, performanceCard].forEach(item => {
       if (!item) return;
       item.hidden = false;
       item.style.removeProperty('display');
-      homeFeatureGrid.append(item);
+      item.classList.add('public-home-feature-card');
+      publicHomeFeatureGrid.append(item);
     });
   }
+  if (publicHomeFeatureSection) publicHomeFeatureSection.hidden = !publicHomeFeatureGrid?.children.length;
   const dashboardSectionCards = dashboardSectionGrid ? [...dashboardSectionGrid.children] : [];
   const showDashboardView = (card = null, activeLink = null, mode = 'home') => {
     const isHome = mode === 'home';
     if (studentHome) studentHome.style.display = isHome ? '' : 'none';
     if (dashboardAccount) dashboardAccount.style.display = mode === 'account' ? '' : 'none';
-    if (homeFeatureGrid) homeFeatureGrid.style.display = isHome ? 'grid' : 'none';
-    [performanceCard, competitionCard].forEach(item => {
-      if (!item) return;
-      item.hidden = !isHome;
-      item.style.display = isHome ? 'block' : 'none';
-    });
     if (dashboardSectionGrid) dashboardSectionGrid.style.display = mode === 'feature' ? '' : 'none';
     dashboardSectionCards.forEach(item => {
       item.style.display = mode === 'feature' && card === item ? '' : 'none';
