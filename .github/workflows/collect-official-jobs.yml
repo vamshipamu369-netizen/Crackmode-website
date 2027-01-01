@@ -1,8 +1,8 @@
 name: Collect official government job notifications
 
 on:
-  # Automatic collection paused until CrackMode jobs are reviewed and repaired.
-  # Manual runs remain available when the administrator is ready.
+  schedule:
+    - cron: "15 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - name: Install PDF text extraction dependency
         run: pip install pypdf
-      - name: Collect and enrich official recruitment links into pending approval
+      - name: Collect official jobs and expire closed listings
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
