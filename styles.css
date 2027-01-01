@@ -4285,12 +4285,22 @@ body.student-dashboard-open .site-header,
 body.student-dashboard-open .footer{display:none!important}
 body.student-dashboard-open #crackmodeDashboard{display:block!important}
 
-
-/* STUDENT DASHBOARD: account/profile only */
-/* Keep the private student dashboard limited to the student's own profile. */
-#crackmodeDashboard #studentHomeView,
-#crackmodeDashboard .dashboard-sidebar,
-#crackmodeDashboard .dashboard-section-grid{display:none!important}
-#crackmodeDashboard .dashboard-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important}
-#crackmodeDashboard .dashboard-content{width:100%!important;min-width:0!important}
-#crackmodeDashboard .dashboard-account{display:block!important;max-width:100%!important}
+/* STUDENT DASHBOARD: structurally account-only */
+#crackmodeDashboard .dashboard-account-only{width:min(900px,calc(100% - 32px));max-width:900px;margin:34px auto 56px}
+#crackmodeDashboard .dashboard-account-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid rgba(148,163,255,.2)}
+#crackmodeDashboard .dashboard-account-header a{color:#b8c5ff;text-decoration:none;font-size:13px;font-weight:700}
+#crackmodeDashboard .dashboard-account-header a:hover{text-decoration:underline}
+#crackmodeDashboard .dashboard-account-header span{color:#91a1d1;font-size:10px;font-weight:800;letter-spacing:.16em}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account{display:block!important;width:100%;max-width:none;margin:0;padding:clamp(18px,3vw,30px);border:1px solid #2b3767;border-radius:20px;background:linear-gradient(145deg,#151e42,#101832);color:#f4f5ff;box-shadow:0 14px 36px rgba(0,0,0,.24)}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-hero{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-grid p{margin:0;padding:14px;border:1px solid #2b3767;border-radius:12px;background:#0d1530}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-grid span{display:block;margin-bottom:6px;color:#aab5d4;font-size:11px}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-grid strong{display:block;overflow-wrap:anywhere;color:#f4f5ff;font-size:14px}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-avatar-form,#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-form{margin-top:16px;padding:16px;border:1px solid #2b3767;border-radius:12px;background:#0d1530}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-avatar-form label,#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-form label{display:block;margin-bottom:9px;color:#e7eaff;font-size:12px;font-weight:700}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account input{max-width:100%;background:#0b122b;color:#f4f5ff;border:1px solid #354272;border-radius:9px;padding:10px}
+#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-button{border:1px solid #654cff;border-radius:9px;background:linear-gradient(110deg,#5635e8,#286cff);color:#fff;padding:10px 16px;font-weight:700}
+#crackmodeDashboard .dashboard-account-only>#adminDashboard{display:none}
+@media(max-width:600px){#crackmodeDashboard .dashboard-account-only{width:calc(100% - 24px);margin:18px auto 36px}#crackmodeDashboard .dashboard-account-only>.dashboard-account .dashboard-profile-grid{grid-template-columns:1fr}#crackmodeDashboard .dashboard-account-header{align-items:flex-start}}
