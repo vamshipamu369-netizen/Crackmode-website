@@ -34,8 +34,11 @@ create policy "Students manage own competition profile" on public.student_compet
  for all to authenticated using (student_id=(select auth.uid()))
  with check (student_id=(select auth.uid()));
 
-create or replace function public.get_crackmode_leaderboard(p_period text default 'daily')
-returns table(rank bigint,display_name text,state text,average_score numeric,attempts bigint)
+alter table public.student_competition_profiles add column if not exists avatar_url text;
+drop function if exists public.get_crackmode_leaderboard(text);
+
+create function public.get_crackmode_leaderboard(p_period text default 'daily')
+returns table(rank bigint,display_name text,state text,average_score numeric,attempts bigint,avatar_url text)
 language plpgsql stable security definer set search_path=public,pg_temp
 as $$
 declare
@@ -61,10 +64,10 @@ begin
   group by a.student_id
  ), ranked as (
   select row_number() over(order by s.avg_score desc,s.attempt_count desc)::bigint pos,
-   p.display_name,p.state,s.avg_score,s.attempt_count
+   p.display_name,p.state,s.avg_score,s.attempt_count,p.avatar_url
   from scores s join public.student_competition_profiles p on p.student_id=s.student_id
  )
- select r.pos,r.display_name,r.state,r.avg_score,r.attempt_count
+ select r.pos,r.display_name,r.state,r.avg_score,r.attempt_count,r.avatar_url
  from ranked r order by r.pos limit 50;
 end; $$;
 revoke all on function public.get_crackmode_leaderboard(text) from public;
