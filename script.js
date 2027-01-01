@@ -1532,7 +1532,7 @@ if (loginForm) {
       <div class="dashboard-homebar"><a href="./index.html" id="dashboardBackToHome">← Back to CrackMode home</a><span>MY LEARNING HUB</span></div>
       <div class="dashboard-layout"><aside class="dashboard-sidebar"><div class="dashboard-sidebar-brand"><span class="dashboard-sidebar-mark">CM</span><span>CrackMode<small>STUDENT PORTAL</small></span></div>
       <nav class="dashboard-shortcuts" aria-label="Student dashboard sections">
-        <a href="#dashboardHome" data-dashboard-home><span>⌂</span><strong>Dashboard Home</strong><small>Your student details</small></a>
+        <a href="#dashboardHome" data-dashboard-account><span>⌂</span><strong>Student Dashboard</strong><small>Your account details</small></a>
         <a href="#dailyStudyPlanner"><span>◷</span><strong>Daily Planner</strong><small>Plan today's study</small></a>
         <a href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt and review</small></a>
         <a href="#dashboardCourses"><span>🎓</span><strong>My Courses</strong><small>Your enrolled courses</small></a>
@@ -1549,6 +1549,27 @@ if (loginForm) {
         <a href="#dashboardAchievements"><span>🏅</span><strong>Achievements</strong><small>Your milestones</small></a>
         <a href="./beginner.html"><span>🌱</span><strong>Level Up</strong><small>10 skill stages</small></a>
       </nav></aside><div class="dashboard-content">
+      <section class="dashboard-student-home" id="studentHomeView">
+        <div class="student-home-heading">
+          <div><p class="dashboard-eyebrow">CRACKMODE STUDENT HUB</p><h1>Student Home</h1><p>Choose a shortcut to open a dedicated learning page.</p></div>
+          <button type="button" class="dashboard-button" data-student-account>Student Dashboard ↗</button>
+        </div>
+        <div class="student-home-shortcuts" aria-label="Student feature shortcuts">
+          <a class="student-home-shortcut" href="./index.html?view=jobs"><span>💼</span><strong>Government Jobs</strong><small>Recruitment and vacancies</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dashboardPracticeTests"><span>📝</span><strong>Practice Tests</strong><small>Attempt tests and review scores</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dashboardUpcomingClasses"><span>🎓</span><strong>Recorded Classes</strong><small>Continue your lessons</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#officialNotificationLinks"><span>🔔</span><strong>Official Notifications</strong><small>Verified notices and links</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dashboardStudyMaterials"><span>📚</span><strong>Study Resources</strong><small>Notes and learning materials</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dailyStudyPlanner"><span>🗓️</span><strong>Daily Study Planner</strong><small>Plan your study routine</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dashboardCourses"><span>🎯</span><strong>My Courses</strong><small>Your enrolled courses</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dashboardLearningProgress"><span>📈</span><strong>My Progress</strong><small>Review learning progress</small><b>Open page ↗</b></a>
+          <a class="student-home-shortcut" href="#dashboardNotifications"><span>📩</span><strong>My Notifications</strong><small>Student updates</small><b>Open page ↗</b></a>
+          <button type="button" class="student-home-shortcut" data-open-crackbuddy><span>🤖</span><strong>CrackBuddy AI</strong><small>Open your study assistant</small><b>Open assistant ↗</b></button>
+        </div>
+        <div class="student-home-feature-heading"><div><p class="dashboard-eyebrow">YOUR LIVE LEARNING OVERVIEW</p><h2>Competition &amp; Performance</h2></div><span>Updates from your learning activity</span></div>
+        <div class="student-home-feature-grid" id="studentHomeFeatureGrid"></div>
+      </section>
+
       <div class="dashboard-card dashboard-account">
         <div class="dashboard-profile-hero"><div class="dashboard-avatar"><span id="dashboardAvatarFallback">S</span><img id="dashboardAvatarImage" alt="Student profile photo" hidden></div><div><p class="dashboard-eyebrow">YOUR PROFILE</p><h2>Welcome, <strong id="dashboardStudentName">Student</strong></h2><p class="dashboard-empty">Your CrackMode learning account</p></div></div>
         <form id="dashboardAvatarForm" class="dashboard-avatar-form"><label for="dashboardAvatarInput">Upload profile photo</label><div class="dashboard-profile-actions"><input type="file" id="dashboardAvatarInput" accept="image/png,image/jpeg,image/webp"><button type="submit" class="dashboard-button">Save photo</button></div><p id="dashboardAvatarStatus" role="status" aria-live="polite">JPG, PNG or WebP, up to 2 MB.</p></form>
@@ -1840,16 +1861,25 @@ if (loginForm) {
     }));
   }, true);
 
-  // Show one dashboard view at a time. The landing view contains only the
-  // student's profile; each learning feature opens as its own focused view.
+  // Student Home is the landing view. Account details and each learning feature
+  // are separate focused views. Competition and Performance remain visible on Home.
   const dashboardAccount = dashboard.querySelector('.dashboard-account');
+  const studentHome = dashboard.querySelector('#studentHomeView');
+  const homeFeatureGrid = dashboard.querySelector('#studentHomeFeatureGrid');
   const dashboardSectionGrid = dashboard.querySelector('.dashboard-section-grid');
   const dashboardSectionLinks = [...dashboard.querySelectorAll('.dashboard-shortcuts a[href^="#"]')];
+  const performanceCard = dashboard.querySelector('#personalPerformanceTracker');
+  const competitionCard = dashboard.querySelector('#competitionZone');
+  if (homeFeatureGrid && performanceCard && competitionCard) {
+    homeFeatureGrid.append(performanceCard, competitionCard);
+  }
   const dashboardSectionCards = dashboardSectionGrid ? [...dashboardSectionGrid.children] : [];
-  const showDashboardView = (card = null, activeLink = null) => {
-    if (dashboardAccount) dashboardAccount.style.display = card ? 'none' : '';
+  const showDashboardView = (card = null, activeLink = null, mode = 'home') => {
+    if (studentHome) studentHome.style.display = mode === 'home' ? '' : 'none';
+    if (dashboardAccount) dashboardAccount.style.display = mode === 'account' ? '' : 'none';
+    if (dashboardSectionGrid) dashboardSectionGrid.style.display = mode === 'feature' ? '' : 'none';
     dashboardSectionCards.forEach(item => {
-      item.style.display = card === item ? '' : 'none';
+      item.style.display = mode === 'feature' && card === item ? '' : 'none';
     });
     dashboardSectionLinks.forEach(link => {
       const active = link === activeLink;
@@ -1857,26 +1887,41 @@ if (loginForm) {
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
-    if (!card) dashboardAccount?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (mode === 'feature' && card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
     else dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   dashboardSectionLinks.forEach(link => {
     link.addEventListener('click', event => {
       const href = link.getAttribute('href');
-      if (link.hasAttribute('data-dashboard-home')) {
+      if (link.hasAttribute('data-dashboard-account')) {
         event.preventDefault();
-        showDashboardView(null, link);
+        showDashboardView(null, link, 'account');
         return;
       }
       const target = href ? dashboard.querySelector(href) : null;
       const card = target?.closest('.dashboard-card');
       if (!card || !dashboardSectionGrid?.contains(card)) return;
       event.preventDefault();
-      showDashboardView(card, link);
+      showDashboardView(card, link, 'feature');
     });
   });
-  showDashboardView(null, dashboard.querySelector('[data-dashboard-home]'));
+  dashboard.querySelectorAll('[data-student-home]').forEach(button => {
+    button.addEventListener('click', () => showDashboardView(null, null, 'home'));
+  });
+  dashboard.querySelectorAll('[data-student-account]').forEach(button => {
+    button.addEventListener('click', () => showDashboardView(null, null, 'account'));
+  });
+  dashboard.querySelectorAll('.student-home-shortcut[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = dashboard.querySelector(link.getAttribute('href'));
+      const card = target?.closest('.dashboard-card');
+      if (!card || !dashboardSectionGrid?.contains(card)) return;
+      event.preventDefault();
+      showDashboardView(card, null, 'feature');
+    });
+  });
+  showDashboardView(null, null, 'home');
 
   // Floating CrackBuddy assistant: available from the dashboard home without
   // taking up a full page section. The existing secure AI form is reused.
@@ -1903,6 +1948,7 @@ if (loginForm) {
       aiCard.classList.add('is-open');
       aiCard.querySelector('textarea')?.focus();
     });
+    dashboard.querySelector('[data-open-crackbuddy]')?.addEventListener('click', () => assistantLauncher.click());
     aiCard.querySelector('.cm-assistant-close')?.addEventListener('click', closeAssistant);
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && aiCard.classList.contains('is-open')) closeAssistant();
