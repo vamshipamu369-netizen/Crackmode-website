@@ -2255,11 +2255,11 @@ function showDashboard(session) {
 
   showElement($('#navLogout'));
   if (document.body.classList.contains('dashboard-page')) renderDailyStudyPlanner(user.id);
-  if (document.body.classList.contains('dashboard-page')) {
-    loadOfficialStudentJobs();
+  // Competition and Performance now live on the public Home page.
+  // Load their signed-in data when those Home sections are present.
+  if (document.querySelector('#personalPerformanceTracker')) {
     loadPersonalPerformance(session);
     loadCompetitionZone(session, 'daily');
-    loadStudentAchievements(session);
   }
   loadDashboardLevels(session);
   if (document.body.classList.contains("dashboard-page")) {
