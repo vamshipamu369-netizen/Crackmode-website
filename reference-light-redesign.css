@@ -1005,3 +1005,40 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(160,105,255,.3)!i
 #crackmodeDashboard .cm-weak-topic{color:#ffc86a}
 @media(max-width:900px){.shortcut-home .shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:620px){.shortcut-home .shortcut-grid{grid-template-columns:1fr!important}.shortcut-home .shortcut-card{min-height:90px}.resources-section .resource-item{padding:13px!important}#crackmodeDashboard .cm-watch-rings{gap:7px}#crackmodeDashboard .cm-watch-ring{width:min(100%,104px);padding:7px}#crackmodeDashboard .cm-watch-ring-inner strong{font-size:13px}#crackmodeDashboard .cm-watch-ring-inner small{font-size:9px}#crackmodeDashboard .cm-watch-metrics{grid-template-columns:1fr 1fr}#crackmodeDashboard .cm-leaderboard-head,#crackmodeDashboard .cm-leaderboard li{grid-template-columns:42px minmax(0,1fr) 42px 64px;gap:7px;padding:10px 8px}#crackmodeDashboard .cm-topper{grid-template-columns:34px minmax(0,1fr);gap:7px}#crackmodeDashboard .cm-topper-avatar{width:34px;height:34px}#crackmodeDashboard .cm-topper-attempts{font-size:10px}#crackmodeDashboard .cm-topper-score{font-size:12px}#crackmodeDashboard .cm-rank-medal{font-size:20px}}
+
+
+/* Student Home: shortcuts first, with Competition and Performance visible below. */
+#crackmodeDashboard .dashboard-layout{grid-template-columns:minmax(0,1fr)!important}
+#crackmodeDashboard .dashboard-sidebar{display:none!important}
+#crackmodeDashboard .dashboard-content{min-width:0}
+#crackmodeDashboard .dashboard-homebar{justify-content:flex-start}
+#crackmodeDashboard .dashboard-homebar [data-student-home]{border:1px solid #46518b;border-radius:999px;padding:8px 13px;background:#172044;color:#e9edff;font:700 12px "DM Sans",sans-serif;cursor:pointer}
+#crackmodeDashboard .dashboard-student-home{display:block}
+#crackmodeDashboard .student-home-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 22px;padding:25px 28px;border:1px solid #344276;border-radius:20px;background:linear-gradient(115deg,#111b3d,#1b2450 58%,#29215a);box-shadow:0 16px 38px rgba(0,0,0,.18)}
+#crackmodeDashboard .student-home-heading h1{margin:4px 0 7px;color:#fff;font:800 clamp(25px,3vw,34px) Manrope,sans-serif;letter-spacing:-.04em}
+#crackmodeDashboard .student-home-heading p:last-child{margin:0;color:#c3cbea;font-size:13px}
+#crackmodeDashboard .student-home-heading .dashboard-button{white-space:nowrap}
+#crackmodeDashboard .student-home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 28px}
+#crackmodeDashboard .student-home-shortcut{display:flex;min-width:0;min-height:138px;flex-direction:column;align-items:flex-start;gap:6px;padding:17px;border:1px solid #344276;border-radius:16px;background:linear-gradient(145deg,#111a38,#151f45);color:#f4f6ff;text-align:left;text-decoration:none;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+#crackmodeDashboard .student-home-shortcut:hover,#crackmodeDashboard .student-home-shortcut:focus-visible{transform:translateY(-2px);border-color:#788bff;box-shadow:0 12px 28px rgba(31,51,130,.22);outline:none}
+#crackmodeDashboard .student-home-shortcut>span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#252e66;color:#d8dfff;font-size:19px}
+#crackmodeDashboard .student-home-shortcut strong{font-size:14px;font-weight:800}
+#crackmodeDashboard .student-home-shortcut small{color:#aeb9dc;font-size:11px;line-height:1.4}
+#crackmodeDashboard .student-home-shortcut b{margin-top:auto;color:#91a6ff;font-size:10px;font-weight:800;letter-spacing:.03em}
+#crackmodeDashboard .student-home-feature-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:0 0 13px}
+#crackmodeDashboard .student-home-feature-heading h2{margin:3px 0 0;color:#f3f5ff;font:800 22px Manrope,sans-serif}
+#crackmodeDashboard .student-home-feature-heading>span{color:#aab5d6;font-size:11px}
+#crackmodeDashboard .student-home-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#crackmodeDashboard .student-home-feature-grid>.dashboard-card{min-width:0;margin:0!important}
+#crackmodeDashboard .dashboard-content>.dashboard-section-grid{display:grid}
+@media(max-width:900px){#crackmodeDashboard .student-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ #crackmodeDashboard .student-home-heading{align-items:flex-start;flex-direction:column;padding:20px}
+ #crackmodeDashboard .student-home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #crackmodeDashboard .student-home-shortcut{min-height:132px;padding:13px}
+ #crackmodeDashboard .student-home-feature-heading{align-items:flex-start;flex-direction:column}
+ #crackmodeDashboard .student-home-feature-grid{grid-template-columns:1fr}
+ #crackmodeDashboard .dashboard-homebar{flex-wrap:wrap}
+ #crackmodeDashboard .dashboard-homebar span{margin-left:auto}
+}
+@media(max-width:390px){#crackmodeDashboard .student-home-shortcuts{grid-template-columns:1fr}}
